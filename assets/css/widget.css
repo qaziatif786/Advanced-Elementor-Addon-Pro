@@ -1,0 +1,952 @@
+/*
+|--------------------------------------------------------------------------
+| CONTENT WRAPPER
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-content{
+    width: 100%;
+}
+
+/*
+|--------------------------------------------------------------------------
+| GRID LAYOUT
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-grid {
+    display: grid;
+    gap: 30px;
+}
+
+.amna-core-grid.columns-1 {
+    grid-template-columns: repeat(1, 1fr);
+}
+
+.amna-core-grid.columns-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.amna-core-grid.columns-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.amna-core-grid.columns-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/*
+|--------------------------------------------------------------------------
+| RESPONSIVE
+|--------------------------------------------------------------------------
+*/
+
+@media(max-width:1024px){
+
+    .amna-core-grid.columns-3,
+    .amna-core-grid.columns-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:767px){
+
+    .amna-core-grid.columns-2,
+    .amna-core-grid.columns-3,
+    .amna-core-grid.columns-4 {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| SWIPER VARIABLES
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-swiper{
+
+    --amna-arrow-size: 40px;
+    --amna-arrow-radius: 0px;
+    --amna-arrow-horizontal: 0px;
+    --amna-arrow-vertical: 0px;
+}
+
+/*
+|--------------------------------------------------------------------------
+| SWIPER FIX
+|--------------------------------------------------------------------------
+*/
+.amna-core-swiper {
+    width: 100%;
+    overflow: hidden;
+	position: static;
+}
+
+.amna-core-swiper .swiper-wrapper {
+    display: flex;
+}
+
+.amna-core-swiper .swiper-slide {
+    flex-shrink: 0;
+    height: auto;
+    box-sizing: border-box;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| CARD
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-card {
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.amna-core-card.has-bg-image {
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+}
+
+.amna-core-card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    transition: all .3s ease;
+    pointer-events: none;
+}
+
+.amna-core-card > *:not(.amna-core-card-overlay) {
+    position: relative;
+    z-index: 2;
+}
+
+/*
+|--------------------------------------------------------------------------
+| NAVIGATION
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-swiper .swiper-button-prev,
+.amna-core-swiper .swiper-button-next {
+    width: 40px;
+    height: 40px;
+}
+
+.amna-core-swiper .swiper-button-prev:after,
+.amna-core-swiper .swiper-button-next:after {
+    font-size: calc(var(--amna-arrow-size) / 2.2);
+}
+
+/*
+|--------------------------------------------------------------------------
+| ARROWS BASE
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-swiper .swiper-button-prev,
+.amna-core-swiper .swiper-button-next {
+
+    width: var(--amna-arrow-size);
+    height: var(--amna-arrow-size);
+    border-radius: var(--amna-arrow-radius);
+    margin-top: var(--amna-arrow-vertical);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .3s ease;
+}
+
+/*
+|--------------------------------------------------------------------------
+| OUTSIDE POSITION
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-swiper.arrow-position-outside{
+
+    width: calc(100% - 60px);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.amna-core-swiper.arrow-position-outside .swiper-button-prev{
+    left: calc(-5px - var(--amna-arrow-horizontal));
+}
+
+.amna-core-swiper.arrow-position-outside .swiper-button-next{
+    right: calc(-5px - var(--amna-arrow-horizontal));
+}
+
+@media(max-width:767px){
+
+    .amna-core-swiper.arrow-position-outside{
+
+        width: calc(100% - 80px);
+    }
+
+    .amna-core-swiper.arrow-position-outside .swiper-button-prev{
+        left: -40px;
+    }
+
+    .amna-core-swiper.arrow-position-outside .swiper-button-next{
+        right: -40px;
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| INSIDE POSITION
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-swiper.arrow-inside{
+
+    width: 100%;
+}
+
+.amna-core-swiper.arrow-inside .swiper-button-prev{
+    left: 10px;
+}
+
+.amna-core-swiper.arrow-inside .swiper-button-next{
+    right: 10px;
+}
+
+/*
+|--------------------------------------------------------------------------
+| OUTSIDE POSITION
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-swiper.arrow-outside{
+
+    width: calc(100% - 60px);
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/*
+|--------------------------------------------------------------------------
+| TOP LEFT
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-swiper.arrow-position-top-left .swiper-button-prev,
+.amna-core-swiper.arrow-position-top-left .swiper-button-next {
+
+    top: 0;
+    bottom: auto;
+}
+
+.amna-core-swiper.arrow-position-top-left .swiper-button-prev {
+    left: 0;
+}
+
+.amna-core-swiper.arrow-position-top-left .swiper-button-next {
+    left: 50px;
+}
+
+/*
+|--------------------------------------------------------------------------
+| TOP CENTER
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-swiper.arrow-position-top-center .swiper-button-prev,
+.amna-core-swiper.arrow-position-top-center .swiper-button-next {
+
+    top: 0;
+    bottom: auto;
+}
+
+.amna-core-swiper.arrow-position-top-center .swiper-button-prev {
+    left: calc(50% - 45px);
+}
+
+.amna-core-swiper.arrow-position-top-center .swiper-button-next {
+    left: calc(50% + 5px);
+}
+
+/*
+|--------------------------------------------------------------------------
+| TOP RIGHT
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-swiper.arrow-position-top-right .swiper-button-prev,
+.amna-core-swiper.arrow-position-top-right .swiper-button-next {
+
+    top: 0;
+    bottom: auto;
+}
+
+.amna-core-swiper.arrow-position-top-right .swiper-button-prev {
+    right: 50px;
+    left: auto;
+}
+
+.amna-core-swiper.arrow-position-top-right .swiper-button-next {
+    right: 0;
+}
+
+/*
+|--------------------------------------------------------------------------
+| BOTTOM LEFT
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-swiper.arrow-position-bottom-left .swiper-button-prev,
+.amna-core-swiper.arrow-position-bottom-left .swiper-button-next {
+
+    top: auto;
+    bottom: 0;
+}
+
+.amna-core-swiper.arrow-position-bottom-left .swiper-button-prev {
+    left: 0;
+}
+
+.amna-core-swiper.arrow-position-bottom-left .swiper-button-next {
+    left: 50px;
+}
+
+/*
+|--------------------------------------------------------------------------
+| BOTTOM CENTER
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-swiper.arrow-position-bottom-center .swiper-button-prev,
+.amna-core-swiper.arrow-position-bottom-center .swiper-button-next {
+
+    top: auto;
+    bottom: 0;
+}
+
+.amna-core-swiper.arrow-position-bottom-center .swiper-button-prev {
+    left: calc(50% - 45px);
+}
+
+.amna-core-swiper.arrow-position-bottom-center .swiper-button-next {
+    left: calc(50% + 5px);
+}
+
+/*
+|--------------------------------------------------------------------------
+| BOTTOM RIGHT
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-swiper.arrow-position-bottom-right .swiper-button-prev,
+.amna-core-swiper.arrow-position-bottom-right .swiper-button-next {
+
+    top: auto;
+    bottom: 0;
+}
+
+.amna-core-swiper.arrow-position-bottom-right .swiper-button-prev {
+    right: 50px;
+    left: auto;
+}
+
+.amna-core-swiper.arrow-position-bottom-right .swiper-button-next {
+    right: 0;
+}
+/*
+|--------------------------------------------------------------------------
+| BUTTON ICON
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.amna-core-button i,
+.amna-core-button svg {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+/*
+|--------------------------------------------------------------------------
+| TRANSITIONS
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-title,
+.amna-core-excerpt,
+.amna-core-date,
+.amna-core-custom-text,
+.amna-core-meta-item,
+.amna-core-button,
+.amna-core-image img,
+.amna-core-card {
+    transition: all .3s ease;
+}
+/*
+|--------------------------------------------------------------------------
+| BUTTON FLEX
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+/*
+|--------------------------------------------------------------------------
+| ARROWS
+|--------------------------------------------------------------------------
+*/
+
+.swiper-button-prev,
+.swiper-button-next {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: all .3s ease;
+}
+/*
+|--------------------------------------------------------------------------
+| PAGINATION
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-pagination{
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 40px;
+}
+
+.amna-core-pagination .page-numbers{
+
+    min-width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+
+    transition: all .3s ease;
+}
+
+.amna-core-pagination .current{
+
+    font-weight: 700;
+}
+/*
+|--------------------------------------------------------------------------
+| SWIPER PAGINATION
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-swiper .swiper-pagination{
+
+    position: relative;
+
+    margin-top: 30px;
+}
+
+.amna-core-swiper .swiper-pagination-bullet{
+
+    opacity: 1;
+
+    transition: all .3s ease;
+}
+
+.amna-core-swiper .swiper-pagination-bullet-active{
+
+    border-radius: 100px;
+}
+
+/*
+|--------------------------------------------------------------------------
+| WHOLE CARD LINK OVERLAY/WRAPPER
+|--------------------------------------------------------------------------
+*/
+.amna-core-card-link-wrapper {
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    height: 100%;
+}
+
+/*
+|--------------------------------------------------------------------------
+| EXCERPT MORE
+|--------------------------------------------------------------------------
+*/
+.amna-core-excerpt-more {
+    display: inline-block;
+    margin-left: 5px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.amna-core-excerpt-more:hover {
+    text-decoration: underline;
+}
+
+/*
+|--------------------------------------------------------------------------
+| POST CONTENT
+|--------------------------------------------------------------------------
+*/
+.amna-core-post-content {
+    width: 100%;
+}
+
+/*
+|--------------------------------------------------------------------------
+| IMAGE ALIGNMENT OVERRIDES
+|--------------------------------------------------------------------------
+*/
+.amna-core-image {
+    display: block;
+    width: 100%;
+}
+
+.amna-core-image img {
+    display: inline-block !important;
+}
+
+/*
+|--------------------------------------------------------------------------
+| ADVANCED DYNAMIC CAROUSEL
+|--------------------------------------------------------------------------
+*/
+.amna-advanced-carousel-wrapper {
+    position: relative;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.amna-advanced-swiper {
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+}
+
+.amna-advanced-swiper-slide {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    transition: all 0.5s ease;
+}
+
+/* Slide elements styling */
+.amna-slide-element {
+    width: 100%;
+    margin: 0 0 15px 0;
+}
+.amna-slide-element:last-child {
+    margin-bottom: 0;
+}
+
+.amna-slide-media img {
+    max-width: 100%;
+    height: auto;
+}
+
+.amna-slide-media i,
+.amna-slide-media svg {
+    display: inline-block;
+}
+
+.amna-slide-heading {
+    margin: 0 0 10px 0;
+}
+
+.amna-slide-desc {
+    margin: 0 0 15px 0;
+}
+
+.amna-slide-divider hr {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin: 0;
+}
+
+.amna-slide-button {
+    display: inline-block;
+    padding: 10px 20px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* Equal Height option */
+.amna-carousel-equal-height .swiper-wrapper {
+    display: flex;
+    align-items: stretch;
+}
+.amna-carousel-equal-height .swiper-slide {
+    height: auto;
+    display: flex;
+}
+.amna-carousel-equal-height .amna-advanced-swiper-slide {
+    height: 100%;
+    flex: 1;
+}
+
+/* Arrows Position Presets
+   !important + full resets on every rule to defeat Swiper's own
+   .swiper-button-prev/next CSS that sets left/right/top defaults */
+.amna-advanced-carousel-wrapper .amna-carousel-prev,
+.amna-advanced-carousel-wrapper .amna-carousel-next {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+/* Middle Sides (default) */
+.amna-advanced-carousel-wrapper.arrow-pos-middle-left .amna-carousel-prev {
+    left: 10px !important; right: auto !important;
+    top: 50% !important;   bottom: auto !important;
+    transform: translateY(-50%) !important;
+}
+.amna-advanced-carousel-wrapper.arrow-pos-middle-left .amna-carousel-next {
+    right: 10px !important; left: auto !important;
+    top: 50% !important;    bottom: auto !important;
+    transform: translateY(-50%) !important;
+}
+
+/* Top Left */
+.amna-advanced-carousel-wrapper.arrow-pos-top-left .amna-carousel-prev {
+    left: 10px !important; right: auto !important;
+    top: 10px !important;  bottom: auto !important;
+    transform: none !important;
+}
+.amna-advanced-carousel-wrapper.arrow-pos-top-left .amna-carousel-next {
+    left: 60px !important; right: auto !important;
+    top: 10px !important;  bottom: auto !important;
+    transform: none !important;
+}
+
+/* Top Center */
+.amna-advanced-carousel-wrapper.arrow-pos-top-center .amna-carousel-prev {
+    left: calc(50% - 50px) !important; right: auto !important;
+    top: 10px !important;               bottom: auto !important;
+    transform: none !important;
+}
+.amna-advanced-carousel-wrapper.arrow-pos-top-center .amna-carousel-next {
+    left: calc(50% + 10px) !important; right: auto !important;
+    top: 10px !important;               bottom: auto !important;
+    transform: none !important;
+}
+
+/* Top Right */
+.amna-advanced-carousel-wrapper.arrow-pos-top-right .amna-carousel-prev {
+    right: 60px !important; left: auto !important;
+    top: 10px !important;   bottom: auto !important;
+    transform: none !important;
+}
+.amna-advanced-carousel-wrapper.arrow-pos-top-right .amna-carousel-next {
+    right: 10px !important; left: auto !important;
+    top: 10px !important;   bottom: auto !important;
+    transform: none !important;
+}
+
+/* Bottom Left */
+.amna-advanced-carousel-wrapper.arrow-pos-bottom-left .amna-carousel-prev {
+    left: 10px !important; right: auto !important;
+    bottom: 10px !important; top: auto !important;
+    transform: none !important;
+}
+.amna-advanced-carousel-wrapper.arrow-pos-bottom-left .amna-carousel-next {
+    left: 60px !important; right: auto !important;
+    bottom: 10px !important; top: auto !important;
+    transform: none !important;
+}
+
+/* Bottom Center */
+.amna-advanced-carousel-wrapper.arrow-pos-bottom-center .amna-carousel-prev {
+    left: calc(50% - 50px) !important; right: auto !important;
+    bottom: 10px !important; top: auto !important;
+    transform: none !important;
+}
+.amna-advanced-carousel-wrapper.arrow-pos-bottom-center .amna-carousel-next {
+    left: calc(50% + 10px) !important; right: auto !important;
+    bottom: 10px !important; top: auto !important;
+    transform: none !important;
+}
+
+/* Bottom Right */
+.amna-advanced-carousel-wrapper.arrow-pos-bottom-right .amna-carousel-prev {
+    right: 60px !important; left: auto !important;
+    bottom: 10px !important; top: auto !important;
+    transform: none !important;
+}
+.amna-advanced-carousel-wrapper.arrow-pos-bottom-right .amna-carousel-next {
+    right: 10px !important; left: auto !important;
+    bottom: 10px !important; top: auto !important;
+    transform: none !important;
+}
+
+/* Custom — controlled by Elementor selectors (arrow_pos_top / left / right) */
+.amna-advanced-carousel-wrapper.arrow-pos-custom .amna-carousel-prev,
+.amna-advanced-carousel-wrapper.arrow-pos-custom .amna-carousel-next {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Pagination Position Presets */
+.amna-advanced-carousel-wrapper .amna-carousel-pagination {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    width: auto;
+    --amna-pag-x: 0px;
+    --amna-pag-y: 0px;
+}
+
+.amna-advanced-carousel-wrapper.pag-pos-bottom-center .amna-carousel-pagination {
+    bottom: calc(15px - var(--amna-pag-y));
+    left: calc(50% + var(--amna-pag-x));
+    transform: translateX(-50%);
+    width: 100% !important;
+}
+.amna-advanced-carousel-wrapper.pag-pos-bottom-left .amna-carousel-pagination {
+    bottom: calc(15px - var(--amna-pag-y));
+    left: calc(15px + var(--amna-pag-x));
+}
+.amna-advanced-carousel-wrapper.pag-pos-bottom-right .amna-carousel-pagination {
+    bottom: calc(15px - var(--amna-pag-y));
+    right: calc(15px - var(--amna-pag-x));
+}
+.amna-advanced-carousel-wrapper.pag-pos-top-left .amna-carousel-pagination {
+    top: calc(15px + var(--amna-pag-y));
+    left: calc(15px + var(--amna-pag-x));
+}
+.amna-advanced-carousel-wrapper.pag-pos-top-center .amna-carousel-pagination {
+    top: calc(15px + var(--amna-pag-y));
+    left: calc(50% + var(--amna-pag-x));
+    transform: translateX(-50%);
+    width: 100% !important;
+}
+.amna-advanced-carousel-wrapper.pag-pos-top-right .amna-carousel-pagination {
+    top: calc(15px + var(--amna-pag-y));
+    right: calc(15px - var(--amna-pag-x));
+}
+
+/* Slide Numbers Presets — num-pos-* classes on wrapper, numbers inside swiper
+   (swiper has position:relative, so absolute values are relative to swiper area)
+   Use !important to defeat Swiper's own CSS defaults */
+.amna-carousel-numbers {
+    position: absolute;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.amna-advanced-carousel-wrapper.num-pos-top-left .amna-carousel-numbers {
+    top: 15px !important; left: 15px !important;
+    right: auto !important; bottom: auto !important;
+    transform: none !important;
+}
+.amna-advanced-carousel-wrapper.num-pos-top-center .amna-carousel-numbers {
+    top: 15px !important; left: 50% !important;
+    right: auto !important; bottom: auto !important;
+    transform: translateX(-50%) !important;
+}
+.amna-advanced-carousel-wrapper.num-pos-top-right .amna-carousel-numbers {
+    top: 15px !important; right: 15px !important;
+    left: auto !important; bottom: auto !important;
+    transform: none !important;
+}
+.amna-advanced-carousel-wrapper.num-pos-bottom-left .amna-carousel-numbers {
+    bottom: 15px !important; left: 15px !important;
+    right: auto !important; top: auto !important;
+    transform: none !important;
+}
+.amna-advanced-carousel-wrapper.num-pos-bottom-center .amna-carousel-numbers {
+    bottom: 15px !important; left: 50% !important;
+    right: auto !important; top: auto !important;
+    transform: translateX(-50%) !important;
+}
+.amna-advanced-carousel-wrapper.num-pos-bottom-right .amna-carousel-numbers {
+    bottom: 15px !important; right: 15px !important;
+    left: auto !important; top: auto !important;
+    transform: none !important;
+}
+.amna-advanced-carousel-wrapper.num-pos-custom .amna-carousel-numbers {
+    top: auto; right: auto; bottom: auto; left: auto;
+}
+
+/* Default Bullets */
+.amna-carousel-pagination .swiper-pagination-bullet {
+    transition: all 0.3s ease !important;
+}
+
+/* Editor-specific styles for Advanced Dynamic Carousel */
+.elementor-editor-active .amna-advanced-swiper {
+    overflow: hidden !important;
+    width: 100% !important;
+}
+
+.elementor-editor-active .amna-advanced-swiper-wrapper {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: var(--amna-editor-gap, 20px) !important;
+    transition: transform 0.3s ease-in-out !important;
+    width: 100% !important;
+}
+
+/* Style each slide container as a distinct, editable card in the editor */
+.elementor-editor-active .amna-advanced-swiper-wrapper > .elementor-element {
+    /* Layout — !important required to enforce horizontal grid */
+    display: flex !important;
+    flex-direction: column !important;
+    width: calc((100% - (var(--amna-editor-spv, 3) - 1) * var(--amna-editor-gap, 20px)) / var(--amna-editor-spv, 3)) !important;
+    max-width: 100% !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Slide container visual defaults with zero specificity so Elementor per-element CSS can override */
+:where(.elementor-editor-active .amna-advanced-swiper-wrapper > .elementor-element) {
+    min-height: 150px;
+    margin-bottom: 0;
+    border: 2px dashed rgba(0, 0, 0, 0.12);
+    background-color: transparent;
+    border-radius: 4px;
+}
+
+/* Empty helper state visual feedback */
+.elementor-editor-active .amna-advanced-swiper-wrapper > .elementor-element:empty,
+.elementor-editor-active .amna-advanced-swiper-wrapper > .elementor-element > .elementor-empty-view {
+    min-height: 150px !important;
+}
+:where(.elementor-editor-active .amna-advanced-swiper-wrapper > .elementor-element:empty),
+:where(.elementor-editor-active .amna-advanced-swiper-wrapper > .elementor-element > .elementor-empty-view) {
+    border-color: #d4008e; /* highlight active editing zone border color */
+    background-color: rgba(212, 0, 142, 0.02);
+}
+
+/* Editor selection helpers for the parent carousel widget */
+.elementor-editor-active .amna-advanced-carousel-wrapper {
+    position: relative !important;
+    overflow: visible !important;
+}
+
+/* Parent carousel wrapper visual defaults with zero specificity so Elementor controls can override */
+:where(.elementor-editor-active .amna-advanced-carousel-wrapper) {
+    border: 2px dashed rgba(212, 0, 142, 0.25);
+    border-radius: 8px;
+    margin-top: 56px;
+    margin-bottom: 10px;
+    background-color: rgba(212, 0, 142, 0.01);
+}
+
+/* Label bar floats ABOVE the carousel using negative top — gives visible spacing */
+.elementor-editor-active .amna-advanced-carousel-wrapper::before {
+    content: "\2630  Advanced Carousel  —  click here to edit settings" !important;
+    position: absolute !important;
+    top: -48px !important;
+    left: -2px !important;
+    right: -2px !important;
+    height: 42px !important;
+    background: linear-gradient(135deg, rgba(212,0,142,0.12) 0%, rgba(100,0,212,0.10) 100%) !important;
+    border: 1px dashed rgba(212, 0, 142, 0.55) !important;
+    border-bottom: 2px solid rgba(212, 0, 142, 0.3) !important;
+    color: #c0006e !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.3px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 6px 6px 0 0 !important;
+    cursor: pointer !important;
+    z-index: 200 !important;
+    pointer-events: auto !important;
+}
+
+:where(.elementor-editor-active .amna-advanced-carousel-wrapper:hover) {
+    border-color: rgba(212, 0, 142, 0.5);
+    background-color: rgba(212, 0, 142, 0.03);
+}
+
+/* Disable default Swiper ::after icons */
+.amna-carousel-prev::after,
+.amna-carousel-next::after {
+    content: '' !important;
+    display: none !important;
+}
+
+/*
+ * Editor arrow STRUCTURAL styles — always enforced.
+ * Only display, cursor, z-index enforced with !important.
+ * Width/height are set by user's arrow_box_width control (which also uses !important).
+ */
+.elementor-editor-active .amna-advanced-carousel-wrapper .amna-carousel-prev,
+.elementor-editor-active .amna-advanced-carousel-wrapper .amna-carousel-next {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 101 !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+}
+
+/*
+ * Editor arrow VISUAL defaults — :where() gives zero specificity so
+ * Elementor's per-widget CSS (.elementor-element-XXXXX .amna-carousel-prev)
+ * overrides these instantly when the user changes any style control.
+ */
+:where(.elementor-editor-active .amna-advanced-carousel-wrapper) .amna-carousel-prev,
+:where(.elementor-editor-active .amna-advanced-carousel-wrapper) .amna-carousel-next {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    color: #333;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    font-size: 16px;
+}
+
+:where(.elementor-editor-active .amna-advanced-carousel-wrapper) .amna-carousel-prev:hover,
+:where(.elementor-editor-active .amna-advanced-carousel-wrapper) .amna-carousel-next:hover {
+    background-color: #d4008e;
+    color: #fff;
+    border-color: #d4008e;
+    box-shadow: 0 4px 12px rgba(212, 0, 142, 0.35);
+}

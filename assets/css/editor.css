@@ -1,0 +1,62 @@
+/*
+|--------------------------------------------------------------------------
+| WIDGET CORNER BADGES
+|--------------------------------------------------------------------------
+*/
+.elementor-element-amna_dynamic_post_grid,
+.elementor-element-amna-dynamic-post-grid,
+.elementor-element-amna_dynamic_post_carousel,
+.elementor-element-amna-dynamic-post-carousel,
+.elementor-widget-amna_dynamic_post_grid,
+.elementor-widget-amna-dynamic-post-grid,
+.elementor-widget-amna_dynamic_post_carousel,
+.elementor-widget-amna-dynamic-post-carousel,
+.amna_dynamic_post_grid,
+.amna-dynamic-post-grid,
+.amna_dynamic_post_carousel,
+.amna-dynamic-post-carousel,
+.elementor-element[data-element_type="amna_dynamic_post_grid"],
+.elementor-element[data-element_type="amna_dynamic_post_carousel"],
+.elementor-element[data-element_type="amna_advanced_dynamic_carousel"],
+.elementor-element[data-library-element-type="amna_dynamic_post_grid"],
+.elementor-element[data-library-element-type="amna_dynamic_post_carousel"],
+.elementor-element[data-library-element-type="amna_dynamic_posts"],
+.elementor-element[data-library-element-type="amna_advanced_dynamic_carousel"] {
+    position: relative;
+}
+
+.elementor-element-amna_dynamic_post_grid::after,
+.elementor-element-amna-dynamic-post-grid::after,
+.elementor-element-amna_dynamic_post_carousel::after,
+.elementor-element-amna-dynamic-post-carousel::after,
+.elementor-widget-amna_dynamic_post_grid::after,
+.elementor-widget-amna-dynamic-post-grid::after,
+.elementor-widget-amna_dynamic_post_carousel::after,
+.elementor-widget-amna-dynamic-post-carousel::after,
+.amna_dynamic_post_grid::after,
+.amna-dynamic-post-grid::after,
+.amna_dynamic_post_carousel::after,
+.amna-dynamic-post-carousel::after,
+.elementor-element[data-element_type="amna_dynamic_post_grid"]::after,
+.elementor-element[data-element_type="amna_dynamic_post_carousel"]::after,
+.elementor-element[data-element_type="amna_advanced_dynamic_carousel"]::after,
+.elementor-element[data-library-element-type="amna_dynamic_post_grid"]::after,
+.elementor-element[data-library-element-type="amna_dynamic_post_carousel"]::after,
+.elementor-element[data-library-element-type="amna_dynamic_posts"]::after,
+.elementor-element[data-library-element-type="amna_advanced_dynamic_carousel"]::after {
+    content: "Amna";
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    font-size: 8px;
+    font-weight: 700;
+    background-color: #d4008e; /* primary brand accent color */
+    color: #fff;
+    padding: 2px 4px;
+    border-radius: 3px;
+    line-height: 1;
+    z-index: 99999; /* Higher z-index to overlay editor panels elements */
+    pointer-events: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
