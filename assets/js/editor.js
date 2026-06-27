@@ -24,6 +24,131 @@
 
         // Register the Nested Element
         registerNestedCarousel();
+
+        // ---------------------------------------------------------------
+        // AMNA HOVER BIND — Editor JS
+        // ---------------------------------------------------------------
+
+        /**
+         * Collect all containers that have amna_hover_bind_enabled = 'yes'
+         * Returns array of { id, label }
+         */
+        var getEnabledHoverContainers = function() {
+            var results = [];
+            var added   = new Set();
+
+            if (!window.elementor || !elementor.elements || !elementor.elements.models) {
+                return results;
+            }
+
+            var traverse = function(models) {
+                models.forEach(function(el) {
+                    if (!el) return;
+                    var elType   = typeof el.get === 'function' ? el.get('elType') : el.elType;
+                    var elId     = typeof el.get === 'function' ? el.get('id')     : el.id;
+                    var settings = typeof el.get === 'function' ? el.get('settings') : el.settings;
+
+                    if (elType === 'container' && settings) {
+                        var enabled = typeof settings.get === 'function'
+                            ? settings.get('amna_hover_bind_enabled')
+                            : settings.amna_hover_bind_enabled;
+
+                        if (enabled === 'yes' && elId && !added.has(elId)) {
+                            added.add(elId);
+                            results.push({ id: elId, label: elId });
+                        }
+                    }
+
+                    var children = typeof el.get === 'function' ? el.get('elements') : el.elements;
+                    if (children) {
+                        if (children.models)         traverse(children.models);
+                        else if (Array.isArray(children)) traverse(children);
+                    }
+                });
+            };
+
+            traverse(elementor.elements.models);
+            return results;
+        };
+
+        /**
+         * Rebuild options of the hover-bind dropdown for widgets
+         */
+        jQuery(document).on('focus mousedown', 'select[data-setting="amna_element_hover_bind_to"]', function() {
+            var $select      = jQuery(this);
+            var currentValue = $select.val();
+            var containers   = getEnabledHoverContainers();
+
+            $select.empty();
+            $select.append(jQuery('<option>').val('').text('Select Container...'));
+
+            containers.forEach(function(c) {
+                var $opt = jQuery('<option>').val(c.id).text(c.label);
+                if (c.id === currentValue) $opt.prop('selected', true);
+                $select.append($opt);
+            });
+
+            // If saved value not in list, add it so it's retained
+            if (currentValue && !containers.find(function(c){ return c.id === currentValue; })) {
+                $select.prepend(jQuery('<option>').val(currentValue).text(currentValue).prop('selected', true));
+            }
+        });
+
+        /**
+         * Show the container's element ID inside the "Hover Bind" info box
+         * whenever the panel is re-rendered for a container element.
+         */
+        var updateContainerIdDisplay = function() {
+            var $infoBox = jQuery('.amna-container-element-id');
+            if (!$infoBox.length) return;
+
+            // Get the currently edited model from the Elementor panel
+            var editedElement = elementor.getPanelView &&
+                                elementor.getPanelView().getCurrentPageView &&
+                                elementor.getPanelView().getCurrentPageView().getOption &&
+                                elementor.getPanelView().getCurrentPageView().getOption('editedElementView');
+
+            if (!editedElement || !editedElement.model) return;
+
+            var elId = editedElement.model.get('id');
+            if (elId) {
+                $infoBox.text(elId);
+            }
+        };
+
+        // Re-run when panel content changes (tab switch, section open, etc.)
+        jQuery(document).on('mouseenter', '.amna-hover-bind-info', function() {
+            updateContainerIdDisplay();
+        });
+
+        // Run whenever Elementor opens/changes the panel
+        if (window.elementor && elementor.channels && elementor.channels.editor) {
+            elementor.channels.editor.on('change', function(controlView) {
+                if (!controlView || !controlView.model) return;
+
+                var controlName = controlView.model.get('name');
+
+                // When hover bind toggle is changed, refresh the info box
+                if (controlName === 'amna_hover_bind_enabled') {
+                    setTimeout(updateContainerIdDisplay, 100);
+                }
+            });
+        }
+
+        // Hook into panel render to inject the element ID
+        if (window.elementor) {
+            elementor.on('panel:open', function() {
+                setTimeout(updateContainerIdDisplay, 200);
+            });
+
+            jQuery(document).on('click', '.elementor-panel-navigation-tab', function() {
+                setTimeout(updateContainerIdDisplay, 200);
+            });
+
+            jQuery(document).on('click', '.elementor-control-section__toggle', function() {
+                setTimeout(updateContainerIdDisplay, 150);
+            });
+        }
     };
 
     // Helper to patch elementsManager

@@ -98,3 +98,57 @@
     color: #fff;
 }
 
+/*
+|--------------------------------------------------------------------------
+| HOVER BIND — Info Box (Editor Panel)
+|--------------------------------------------------------------------------
+*/
+.amna-hover-bind-info {
+    padding: 4px 0 8px;
+}
+
+.amna-hover-id-box {
+    background: linear-gradient(135deg, #eef3ff 0%, #f0f4ff 100%);
+    border: 1px solid #c7d2fe;
+    border-left: 4px solid #4f46e5;
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+}
+
+.amna-hover-id-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #4338ca;
+    margin-bottom: 5px;
+}
+
+.amna-container-element-id {
+    display: block;
+    background: #fff;
+    border: 1px solid #c7d2fe;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-family: 'Courier New', monospace;
+    color: #1e1b4b;
+    word-break: break-all;
+    user-select: all;
+    cursor: text;
+}
+
+.amna-hover-id-desc {
+    margin: 0;
+    font-size: 11px;
+    color: #6b7280;
+    line-height: 1.6;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 8px;
+}
+
+.amna-hover-id-desc strong {
+    color: #374151;
+}
