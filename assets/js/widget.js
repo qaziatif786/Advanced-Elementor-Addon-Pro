@@ -166,6 +166,72 @@
 
     /*
     |--------------------------------------------------------------------------
+    | LOAD MORE AJAX HANDLER
+    |--------------------------------------------------------------------------
+    */
+    $(document).on('click', '.amna-core-load-more-btn', function (e) {
+        e.preventDefault();
+        
+        const $btn = $(this);
+        if ($btn.hasClass('loading')) {
+            return;
+        }
+
+        const widgetType = $btn.data('widget-type');
+        const maxPages = parseInt($btn.data('max-pages')) || 1;
+        let currentPage = parseInt($btn.data('current-page')) || 1;
+        const settings = $btn.data('settings');
+
+        const nextPage = currentPage + 1;
+        const originalText = $btn.text();
+
+        $btn.addClass('loading').text('Loading...');
+
+        const ajaxUrl = (typeof elementorFrontendConfig !== 'undefined' && elementorFrontendConfig.urls && elementorFrontendConfig.urls.ajaxurl)
+            ? elementorFrontendConfig.urls.ajaxurl
+            : (typeof ajaxurl !== 'undefined' ? ajaxurl : '/wp-admin/admin-ajax.php');
+
+        $.ajax({
+            url: ajaxUrl,
+            type: 'POST',
+            data: {
+                action: 'amna_core_load_more',
+                page: nextPage,
+                widget_type: widgetType,
+                settings: settings
+            },
+            success: function (response) {
+                $btn.removeClass('loading');
+                if (response.success && response.data && response.data.html) {
+                    const $grid = $btn.closest('.elementor-widget-container').find('.amna-core-grid');
+                    if ($grid.length) {
+                        $grid.append(response.data.html);
+                    }
+                    
+                    $btn.data('current-page', nextPage);
+                    $btn.text(originalText);
+                    
+                    if (nextPage >= maxPages) {
+                        $btn.parent('.amna-core-load-more-wrap').remove();
+                    }
+                } else {
+                    $btn.text('No more posts');
+                    setTimeout(() => {
+                        $btn.parent('.amna-core-load-more-wrap').remove();
+                    }, 2000);
+                }
+            },
+            error: function () {
+                $btn.removeClass('loading').text('Error loading posts');
+                setTimeout(() => {
+                    $btn.text(originalText);
+                }, 2000);
+            }
+        });
+    });
+
+    /*
+    |--------------------------------------------------------------------------
     | ADVANCED DYNAMIC CAROUSEL SWIPER
     |--------------------------------------------------------------------------
     | Supports Coverflow, Fade, Cube, Flip, Cards, Creative transitions,

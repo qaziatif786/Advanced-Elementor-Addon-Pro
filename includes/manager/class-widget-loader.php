@@ -6,6 +6,9 @@ class Amna_Core_Widget_Loader {
 
     public function __construct() {
 
+        require_once AMNA_CORE_PATH . 'includes/helpers/class-hover-binder.php';
+        new \Amna_Core_Hover_Binder();
+
         add_action(
             'elementor/widgets/register',
             [$this, 'register_widgets']
@@ -26,7 +29,7 @@ class Amna_Core_Widget_Loader {
         |-------------------------------------
         | HELPERS
         |-------------------------------------
-        */
+        |*/
 
         require_once AMNA_CORE_PATH . 'includes/helpers/class-render-helper.php';
 

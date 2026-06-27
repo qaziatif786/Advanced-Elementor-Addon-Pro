@@ -27,10 +27,12 @@ final class Amna_Core {
         require_once AMNA_CORE_PATH . 'includes/manager/class-assets.php';
         require_once AMNA_CORE_PATH . 'includes/manager/class-category.php';
         require_once AMNA_CORE_PATH . 'includes/manager/class-widget-loader.php';
+        require_once AMNA_CORE_PATH . 'includes/manager/class-ajax-handler.php';
 
         new Amna_Core_Assets();
         new Amna_Core_Category();
         new Amna_Core_Widget_Loader();
+        new Amna_Core_Ajax();
     }
 }
 

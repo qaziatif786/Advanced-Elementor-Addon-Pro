@@ -2289,4 +2289,159 @@ public static function register_category_controls($widget) {
 
 		$widget->end_controls_section();
 	}
+
+	public static function register_load_more_controls($widget) {
+
+		$widget->start_controls_section(
+			'load_more_style_section',
+			[
+				'label' => 'Load More Button',
+				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'enable_pagination' => 'yes',
+					'pagination_type' => 'load_more',
+				],
+			]
+		);
+
+		$widget->add_group_control(
+			\Elementor\Group_Control_Typography::get_type(),
+			[
+				'name' => 'load_more_typography',
+				'selector' => '{{WRAPPER}} .amna-core-load-more-btn',
+			]
+		);
+
+		$widget->start_controls_tabs('load_more_tabs');
+
+		$widget->start_controls_tab(
+			'load_more_normal_tab',
+			[
+				'label' => 'Normal',
+			]
+		);
+
+		$widget->add_control(
+			'load_more_text_color',
+			[
+				'label' => 'Text Color',
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-load-more-btn' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$widget->add_control(
+			'load_more_bg_color',
+			[
+				'label' => 'Background Color',
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-load-more-btn' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$widget->end_controls_tab();
+
+		$widget->start_controls_tab(
+			'load_more_hover_tab',
+			[
+				'label' => 'Hover',
+			]
+		);
+
+		$widget->add_control(
+			'load_more_hover_text_color',
+			[
+				'label' => 'Text Color',
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-load-more-btn:hover' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$widget->add_control(
+			'load_more_hover_bg_color',
+			[
+				'label' => 'Background Color',
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-load-more-btn:hover' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$widget->add_control(
+			'load_more_hover_border_color',
+			[
+				'label' => 'Border Color',
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-load-more-btn:hover' => 'border-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$widget->end_controls_tab();
+
+		$widget->end_controls_tabs();
+
+		$widget->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name' => 'load_more_border',
+				'selector' => '{{WRAPPER}} .amna-core-load-more-btn',
+				'separator' => 'before',
+			]
+		);
+
+		$widget->add_responsive_control(
+			'load_more_border_radius',
+			[
+				'label' => 'Border Radius',
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', '%'],
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-load-more-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$widget->add_responsive_control(
+			'load_more_padding',
+			[
+				'label' => 'Padding',
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', 'em', '%'],
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-load-more-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$widget->add_responsive_control(
+			'load_more_margin',
+			[
+				'label' => 'Margin',
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', 'em', '%'],
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-load-more-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$widget->add_group_control(
+			\Elementor\Group_Control_Box_Shadow::get_type(),
+			[
+				'name' => 'load_more_shadow',
+				'selector' => '{{WRAPPER}} .amna-core-load-more-btn',
+			]
+		);
+
+		$widget->end_controls_section();
+	}
 }

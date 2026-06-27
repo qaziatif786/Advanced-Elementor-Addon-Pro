@@ -533,6 +533,7 @@
 
 .amna-core-image img {
     display: inline-block !important;
+    vertical-align: middle;
 }
 
 /*
@@ -1079,4 +1080,44 @@
     height: 1em;
     fill: currentColor;
     line-height: 1;
+}
+
+/*
+|--------------------------------------------------------------------------
+| LOAD MORE BUTTON
+|--------------------------------------------------------------------------
+*/
+.amna-core-load-more-wrap {
+    text-align: center;
+    margin-top: 40px;
+    width: 100%;
+}
+.amna-core-load-more-btn {
+    background-color: #d4008e;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+}
+.amna-core-load-more-btn:hover {
+    background-color: #b00075;
+    transform: translateY(-2px);
+}
+.amna-core-load-more-btn:active {
+    transform: translateY(1px);
+}
+.amna-core-load-more-btn.loading {
+    background-color: #e07bb9;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
 }

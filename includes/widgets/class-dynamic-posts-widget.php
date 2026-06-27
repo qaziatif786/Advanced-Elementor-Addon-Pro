@@ -485,6 +485,38 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'pagination_type',
+			[
+				'label' => 'Pagination Type',
+				'type' => \Elementor\Controls_Manager::SELECT,
+				'default' => 'numbers',
+				'options' => [
+					'numbers' => 'Page Numbers',
+					'load_more' => 'Load More Button',
+				],
+				'condition' => [
+					'layout_type' => 'grid',
+					'enable_pagination' => 'yes',
+				],
+			]
+		);
+
+		$this->add_control(
+			'load_more_text',
+			[
+				'label' => 'Load More Button Text',
+				'type' => \Elementor\Controls_Manager::TEXT,
+				'default' => 'Load More',
+				'placeholder' => 'Load More',
+				'condition' => [
+					'layout_type' => 'grid',
+					'enable_pagination' => 'yes',
+					'pagination_type' => 'load_more',
+				],
+			]
+		);
+
         $this->end_controls_section();
 
         /*
@@ -1097,6 +1129,8 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
         Amna_Core_Style_Controls::register_button_controls($this);
 		
 		Amna_Core_Style_Controls::register_arrow_controls($this);
+
+		Amna_Core_Style_Controls::register_load_more_controls($this);
     }
 
     /*
@@ -1229,558 +1263,7 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 				echo '<div class="swiper-slide">';
 			}
 
-			/*
-			|--------------------------------------------------------------------------
-			| CARD
-			|--------------------------------------------------------------------------
-			*/
-
-			echo '<div class="amna-core-card">';
-
-			$content_open = false;
-			$open_containers_count = 0;
-
-			foreach ($settings['content_items'] as $item) {
-
-				$custom_class = !empty($item['custom_class'])
-					? $item['custom_class']
-					: '';
-
-				$item_style = '';
-				if (!empty($item['position']) && $item['position'] !== 'static') {
-					$item_style .= 'position: ' . esc_attr($item['position']) . ';';
-					if ($item['position'] === 'absolute') {
-						$item_style .= 'z-index: 10;';
-						if (isset($item['pos_top']) && $item['pos_top'] !== '') {
-							$item_style .= 'top: ' . esc_attr($item['pos_top']) . ';';
-						}
-						if (isset($item['pos_bottom']) && $item['pos_bottom'] !== '') {
-							$item_style .= 'bottom: ' . esc_attr($item['pos_bottom']) . ';';
-						}
-						if (isset($item['pos_left']) && $item['pos_left'] !== '') {
-							$item_style .= 'left: ' . esc_attr($item['pos_left']) . ';';
-						}
-						if (isset($item['pos_right']) && $item['pos_right'] !== '') {
-							$item_style .= 'right: ' . esc_attr($item['pos_right']) . ';';
-						}
-					}
-				}
-				$style_attr = !empty($item_style) ? ' style="' . $item_style . '"' : '';
-				
-				/*
-				|--------------------------------------------------------------------------
-				| CONTENT WRAPPER
-				|--------------------------------------------------------------------------
-				*/
-
-				if (
-					$item['item_type'] !== 'image' &&
-					!$content_open
-				) {
-
-					echo '<div class="amna-core-content">';
-
-					$content_open = true;
-				}
-
-				$link_start = '';
-				$link_end = '';
-
-				if (!empty($item['enable_link'])) {
-
-					$link_start = '<a href="' . get_permalink() . '">';
-					$link_end = '</a>';
-				}
-
-				switch ($item['item_type']) {
-
-					case 'container_start':
-						$dir = !empty($item['container_direction']) ? $item['container_direction'] : 'column';
-						$align = !empty($item['container_align']) ? $item['container_align'] : 'stretch';
-						$justify = !empty($item['container_justify']) ? $item['container_justify'] : 'flex-start';
-						$gap = isset($item['container_gap']) ? intval($item['container_gap']) : 10;
-						$width = !empty($item['container_width']) ? $item['container_width'] : '';
-						$padding = !empty($item['container_padding']) ? $item['container_padding'] : [];
-						$bg = !empty($item['container_bg']) ? $item['container_bg'] : '';
-						$border_style = !empty($item['container_border_style']) ? $item['container_border_style'] : 'none';
-						$border_width = !empty($item['container_border_width']) ? $item['container_border_width'] : [];
-						$border_color = !empty($item['container_border_color']) ? $item['container_border_color'] : '';
-						$border_radius = !empty($item['container_border_radius']) ? $item['container_border_radius'] : [];
-						$margin = !empty($item['container_margin']) ? $item['container_margin'] : [];
-
-						$container_style = 'display: flex; box-sizing: border-box; max-width: 100%;';
-						$container_style .= 'flex-direction: ' . esc_attr($dir) . ';';
-						$container_style .= 'align-items: ' . esc_attr($align) . ';';
-						$container_style .= 'justify-content: ' . esc_attr($justify) . ';';
-						$container_style .= 'gap: ' . esc_attr($gap) . 'px;';
-						
-						if ($width) {
-							$container_style .= 'width: ' . esc_attr($width) . ';';
-							if ($width !== 'auto' && strpos($width, '%') === false) {
-								$container_style .= 'flex: 0 0 ' . esc_attr($width) . ';';
-							}
-						}
-						if (!empty($padding) && is_array($padding)) {
-							if (isset($padding['top']) && $padding['top'] !== '') {
-								$container_style .= 'padding-top: ' . esc_attr($padding['top'] . $padding['unit']) . ';';
-							}
-							if (isset($padding['right']) && $padding['right'] !== '') {
-								$container_style .= 'padding-right: ' . esc_attr($padding['right'] . $padding['unit']) . ';';
-							}
-							if (isset($padding['bottom']) && $padding['bottom'] !== '') {
-								$container_style .= 'padding-bottom: ' . esc_attr($padding['bottom'] . $padding['unit']) . ';';
-							}
-							if (isset($padding['left']) && $padding['left'] !== '') {
-								$container_style .= 'padding-left: ' . esc_attr($padding['left'] . $padding['unit']) . ';';
-							}
-						}
-						if ($bg) {
-							$container_style .= 'background-color: ' . esc_attr($bg) . ';';
-						}
-						if ($border_style !== 'none') {
-							$container_style .= 'border-style: ' . esc_attr($border_style) . ';';
-							if (!empty($border_width) && is_array($border_width)) {
-								if (isset($border_width['top']) && $border_width['top'] !== '') {
-									$container_style .= 'border-top-width: ' . esc_attr($border_width['top'] . $border_width['unit']) . ';';
-								}
-								if (isset($border_width['right']) && $border_width['right'] !== '') {
-									$container_style .= 'border-right-width: ' . esc_attr($border_width['right'] . $border_width['unit']) . ';';
-								}
-								if (isset($border_width['bottom']) && $border_width['bottom'] !== '') {
-									$container_style .= 'border-bottom-width: ' . esc_attr($border_width['bottom'] . $border_width['unit']) . ';';
-								}
-								if (isset($border_width['left']) && $border_width['left'] !== '') {
-									$container_style .= 'border-left-width: ' . esc_attr($border_width['left'] . $border_width['unit']) . ';';
-								}
-							}
-							if ($border_color) {
-								$container_style .= 'border-color: ' . esc_attr($border_color) . ';';
-							}
-						}
-						if (!empty($border_radius) && is_array($border_radius)) {
-							if (isset($border_radius['top']) && $border_radius['top'] !== '') {
-								$container_style .= 'border-top-left-radius: ' . esc_attr($border_radius['top'] . $border_radius['unit']) . ';';
-							}
-							if (isset($border_radius['right']) && $border_radius['right'] !== '') {
-								$container_style .= 'border-top-right-radius: ' . esc_attr($border_radius['right'] . $border_radius['unit']) . ';';
-							}
-							if (isset($border_radius['bottom']) && $border_radius['bottom'] !== '') {
-								$container_style .= 'border-bottom-right-radius: ' . esc_attr($border_radius['bottom'] . $border_radius['unit']) . ';';
-							}
-							if (isset($border_radius['left']) && $border_radius['left'] !== '') {
-								$container_style .= 'border-bottom-left-radius: ' . esc_attr($border_radius['left'] . $border_radius['unit']) . ';';
-							}
-						}
-						if (!empty($margin) && is_array($margin)) {
-							if (isset($margin['top']) && $margin['top'] !== '') {
-								$container_style .= 'margin-top: ' . esc_attr($margin['top'] . $margin['unit']) . ';';
-							}
-							if (isset($margin['right']) && $margin['right'] !== '') {
-								$container_style .= 'margin-right: ' . esc_attr($margin['right'] . $margin['unit']) . ';';
-							}
-							if (isset($margin['bottom']) && $margin['bottom'] !== '') {
-								$container_style .= 'margin-bottom: ' . esc_attr($margin['bottom'] . $margin['unit']) . ';';
-							}
-							if (isset($margin['left']) && $margin['left'] !== '') {
-								$container_style .= 'margin-left: ' . esc_attr($margin['left'] . $margin['unit']) . ';';
-							}
-						}
-
-						if (!empty($item_style)) {
-							$container_style .= $item_style;
-						}
-
-						echo '<div class="amna-core-container ' . esc_attr($custom_class) . '" style="' . esc_attr($container_style) . '">';
-						$open_containers_count++;
-					break;
-
-					case 'container_end':
-						if ($open_containers_count > 0) {
-							echo '</div>';
-							$open_containers_count--;
-						}
-					break;
-
-					/*
-					|--------------------------------------------------------------------------
-					| TITLE
-					|--------------------------------------------------------------------------
-					*/
-
-					case 'title':
-
-						echo '<div class="amna-core-title-wrap"' . $style_attr . '>';
-
-						echo $link_start;
-
-						echo '<h3 class="amna-core-title ' . esc_attr($custom_class) . '">';
-
-						the_title();
-
-						echo '</h3>';
-
-						echo $link_end;
-
-						echo '</div>';
-
-					break;
-
-					/*
-					|--------------------------------------------------------------------------
-					| IMAGE
-					|--------------------------------------------------------------------------
-					*/
-
-					case 'image':
-
-						echo '<div class="amna-core-image-wrap"' . $style_attr . '>';
-
-						echo $link_start;
-
-						echo '<div class="amna-core-image ' . esc_attr($custom_class) . '">';
-
-						if (has_post_thumbnail()) {
-							the_post_thumbnail($settings['image_size']);
-						} else {
-							$placeholder_url = \Elementor\Utils::get_placeholder_image_src();
-							echo '<img src="' . esc_url($placeholder_url) . '" alt="' . esc_attr(get_the_title()) . '" class="amna-core-image-placeholder" />';
-						}
-
-						echo '</div>';
-
-						echo $link_end;
-
-						echo '</div>';
-
-					break;
-
-					/*
-					|--------------------------------------------------------------------------
-					| EXCERPT
-					|--------------------------------------------------------------------------
-					*/
-
-					case 'excerpt':
-
-						$excerpt = wp_trim_words(
-							get_the_excerpt(),
-							$item['excerpt_length'],
-							''
-						);
-
-						echo '<div class="amna-core-excerpt-wrap"' . $style_attr . '>';
-
-						echo '<div class="amna-core-excerpt ' . esc_attr($custom_class) . '">';
-
-						echo esc_html($excerpt);
-
-						if (!empty($item['excerpt_more_text'])) {
-							$more_text = esc_html($item['excerpt_more_text']);
-							if (!empty($item['excerpt_more_link']) && 'yes' === $item['excerpt_more_link']) {
-								echo ' <a href="' . esc_url(get_permalink()) . '" class="amna-core-excerpt-more">' . $more_text . '</a>';
-							} else {
-								echo ' <span class="amna-core-excerpt-more">' . $more_text . '</span>';
-							}
-						}
-
-						echo '</div>';
-
-						echo '</div>';
-
-					break;
-
-					case 'content':
-
-						echo '<div class="amna-core-post-content-wrap"' . $style_attr . '>';
-
-						echo '<div class="amna-core-post-content ' . esc_attr($custom_class) . '">';
-
-						the_content();
-
-						echo '</div>';
-
-						echo '</div>';
-
-					break;
-
-					/*
-					|--------------------------------------------------------------------------
-					| DATE
-					|--------------------------------------------------------------------------
-					*/
-
-					case 'date':
-
-						echo '<div class="amna-core-date-wrap"' . $style_attr . '>';
-
-						echo '<div class="amna-core-date ' . esc_attr($custom_class) . '">';
-
-						if (!empty($item['date_icon']['value']) && (empty($item['date_icon_position']) || $item['date_icon_position'] === 'left')) {
-							\Elementor\Icons_Manager::render_icon($item['date_icon'], [ 'aria-hidden' => 'true', 'class' => 'amna-date-icon-left' ]);
-							echo ' ';
-						}
-
-						echo get_the_date($item['date_format']);
-
-						if (!empty($item['date_icon']['value']) && !empty($item['date_icon_position']) && $item['date_icon_position'] === 'right') {
-							echo ' ';
-							\Elementor\Icons_Manager::render_icon($item['date_icon'], [ 'aria-hidden' => 'true', 'class' => 'amna-date-icon-right' ]);
-						}
-
-						echo '</div>';
-
-						echo '</div>';
-
-					break;
-
-					/*
-					|--------------------------------------------------------------------------
-					| READING TIME
-					|--------------------------------------------------------------------------
-					*/
-
-					case 'reading_time':
-
-						echo '<div class="amna-core-reading-time-wrap"' . $style_attr . '>';
-
-						echo '<div class="amna-core-reading-time ' . esc_attr($custom_class) . '">';
-
-						if (!empty($item['reading_time_icon']['value']) && (empty($item['reading_time_icon_position']) || $item['reading_time_icon_position'] === 'left')) {
-							\Elementor\Icons_Manager::render_icon($item['reading_time_icon'], [ 'aria-hidden' => 'true', 'class' => 'amna-reading-time-icon-left' ]);
-							echo ' ';
-						}
-
-						$content = get_post_field('post_content', get_the_ID());
-						$clean_content = strip_tags(strip_shortcodes($content));
-						$word_count = str_word_count($clean_content);
-						$reading_time = ceil($word_count / 200);
-
-						$prefix = isset($item['reading_time_prefix']) ? $item['reading_time_prefix'] : '';
-						$suffix = isset($item['reading_time_suffix']) ? $item['reading_time_suffix'] : ' min read';
-
-						echo esc_html($prefix . $reading_time . $suffix);
-
-						if (!empty($item['reading_time_icon']['value']) && !empty($item['reading_time_icon_position']) && $item['reading_time_icon_position'] === 'right') {
-							echo ' ';
-							\Elementor\Icons_Manager::render_icon($item['reading_time_icon'], [ 'aria-hidden' => 'true', 'class' => 'amna-reading-time-icon-right' ]);
-						}
-
-						echo '</div>';
-
-						echo '</div>';
-
-					break;
-					
-					/*
-					|--------------------------------------------------------------------------
-					| CATEGORY
-					|--------------------------------------------------------------------------
-					*/
-
-					case 'category':
-
-						$taxonomy = !empty($item['category_taxonomy'])
-							? $item['category_taxonomy']
-							: 'category';
-
-						$terms = get_the_terms(get_the_ID(), $taxonomy);
-
-						if ($terms && !is_wp_error($terms)) {
-
-							echo '<div class="amna-core-category-wrap"' . $style_attr . '>';
-
-							echo '<div class="amna-core-category ' . esc_attr($custom_class) . '">';
-
-							foreach ($terms as $index => $term) {
-
-								echo '<span class="amna-core-category-item">';
-
-								if (!empty($item['enable_link'])) {
-
-									echo '<a href="' . esc_url(get_term_link($term)) . '">';
-								}
-
-								echo esc_html($term->name);
-
-								if (!empty($item['enable_link'])) {
-
-									echo '</a>';
-								}
-
-								echo '</span>';
-
-								if ($index !== array_key_last($terms)) {
-
-									echo '<span class="amna-core-category-separator">, </span>';
-								}
-							}
-
-							echo '</div>';
-
-							echo '</div>';
-						}
-
-					break;
-
-					/*
-					|--------------------------------------------------------------------------
-					| CUSTOM FIELD
-					|--------------------------------------------------------------------------
-					*/
-
-					case 'custom_field':
-
-						$value = get_post_meta(
-							get_the_ID(),
-							$item['meta_key'],
-							true
-						);
-
-						if ($value) {
-
-							echo '<div class="amna-core-meta-item-wrap"' . $style_attr . '>';
-
-							echo '<div class="amna-core-meta-item ' . esc_attr($custom_class) . '">';
-
-							echo esc_html($value);
-
-							echo '</div>';
-
-							echo '</div>';
-						}
-
-					break;
-
-					/*
-					|--------------------------------------------------------------------------
-					| RATING
-					|--------------------------------------------------------------------------
-					*/
-
-					case 'rating':
-
-						$rating = get_post_meta(
-							get_the_ID(),
-							$item['meta_key'],
-							true
-						);
-
-						if ($rating) {
-
-							echo '<div class="amna-core-rating-wrap"' . $style_attr . '>';
-
-							echo '<div class="amna-core-rating ' . esc_attr($custom_class) . '">';
-
-							for ($i = 1; $i <= 5; $i++) {
-
-								if ($i <= $rating) {
-
-									echo '<span class="amna-core-star filled">★</span>';
-
-								} else {
-
-									echo '<span class="amna-core-star empty">★</span>';
-								}
-							}
-
-							echo '</div>';
-
-							echo '</div>';
-						}
-
-					break;
-
-					/*
-					|--------------------------------------------------------------------------
-					| BUTTON
-					|--------------------------------------------------------------------------
-					*/
-
-					case 'button':
-
-						echo '<div class="amna-core-button-wrap"' . $style_attr . '>';
-
-						echo '<a href="' . get_permalink() . '" class="amna-core-button ' . esc_attr($custom_class) . '">';
-
-						/*
-						|--------------------------------------------------------------------------
-						| ICON LEFT
-						|--------------------------------------------------------------------------
-						*/
-
-						if (
-							!empty($item['button_icon']['value']) &&
-							$item['button_icon_position'] === 'left'
-						) {
-
-							\Elementor\Icons_Manager::render_icon(
-								$item['button_icon'],
-								['aria-hidden' => 'true']
-							);
-						}
-
-						echo '<span class="amna-core-button-text">';
-
-						echo esc_html($item['button_text']);
-
-						echo '</span>';
-
-						/*
-						|--------------------------------------------------------------------------
-						| ICON RIGHT
-						|--------------------------------------------------------------------------
-						*/
-
-						if (
-							!empty($item['button_icon']['value']) &&
-							$item['button_icon_position'] === 'right'
-						) {
-
-							\Elementor\Icons_Manager::render_icon(
-								$item['button_icon'],
-								['aria-hidden' => 'true']
-							);
-						}
-
-						echo '</a>';
-
-						echo '</div>';
-
-					break;
-
-					/*
-					|--------------------------------------------------------------------------
-					| CUSTOM TEXT
-					|--------------------------------------------------------------------------
-					*/
-
-					case 'custom_text':
-
-						echo '<div class="amna-core-custom-text-wrap"' . $style_attr . '>';
-
-						echo '<div class="amna-core-custom-text ' . esc_attr($custom_class) . '">';
-
-						echo wp_kses_post($item['custom_text']);
-
-						echo '</div>';
-
-						echo '</div>';
-
-					break;
-				}
-			}
-
-			while ($open_containers_count > 0) {
-				echo '</div>';
-				$open_containers_count--;
-			}
-			
-			if ($content_open) {
-
-				echo '</div>';
-			}
-
-			echo '</div>';
+			$this->render_post_card($settings);
 
 			/*
 			|--------------------------------------------------------------------------
@@ -1823,30 +1306,472 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 			$settings['layout_type'] === 'grid' &&
 			!empty($settings['enable_pagination'])
 		) {
-
-			echo '<div class="amna-core-pagination">';
-
-			echo paginate_links([
-
-				'base' => add_query_arg(
-					'amna_page',
-					'%#%'
-				),
-
-				'format' => '',
-
-				'current' => $paged,
-
-				'total' => $query->max_num_pages,
-
-				'prev_text' => '«',
-
-				'next_text' => '»',
-			]);
-
-			echo '</div>';
+			if (empty($settings['pagination_type']) || $settings['pagination_type'] === 'numbers') {
+				echo '<div class="amna-core-pagination">';
+				echo paginate_links([
+					'base' => add_query_arg(
+						'amna_page',
+						'%#%'
+					),
+					'format' => '',
+					'current' => $paged,
+					'total' => $query->max_num_pages,
+					'prev_text' => '«',
+					'next_text' => '»',
+				]);
+				echo '</div>';
+			} elseif ($settings['pagination_type'] === 'load_more' && $query->max_num_pages > 1) {
+				$load_more_text = !empty($settings['load_more_text']) ? $settings['load_more_text'] : 'Load More';
+				echo '<div class="amna-core-load-more-wrap">';
+				echo '<button class="amna-core-load-more-btn" ';
+				echo 'data-widget-type="' . esc_attr($this->get_name()) . '" ';
+				echo 'data-max-pages="' . esc_attr($query->max_num_pages) . '" ';
+				echo 'data-current-page="' . esc_attr($paged) . '" ';
+				echo 'data-settings="' . esc_attr(wp_json_encode($settings)) . '">';
+				echo esc_html($load_more_text);
+				echo '</button>';
+				echo '</div>';
+			}
 		}
 
 		wp_reset_postdata();
 	}
+
+	public function render_post_card($item_settings) {
+		$settings = $this->get_settings_for_display();
+		$card_style = '';
+		$card_classes = ['amna-core-card'];
+
+		$use_featured_bg = !empty($settings['card_use_featured_image_bg']) && ('yes' === $settings['card_use_featured_image_bg'] || true === $settings['card_use_featured_image_bg'] || '1' === $settings['card_use_featured_image_bg']);
+
+		if ($use_featured_bg) {
+			if (has_post_thumbnail()) {
+				$bg_url = get_the_post_thumbnail_url(get_the_ID(), 'full');
+				if ($bg_url) {
+					$card_style = ' style="background-image: url(\'' . esc_url($bg_url) . '\');"';
+					$card_classes[] = 'has-bg-image';
+				}
+			}
+		} elseif (!empty($settings['card_bg_image']['url'])) {
+			$card_classes[] = 'has-bg-image';
+		}
+
+		$card_use_bg_val = isset($settings['card_use_featured_image_bg']) ? $settings['card_use_featured_image_bg'] : 'not_set';
+		$has_thumb_val = has_post_thumbnail() ? 'yes' : 'no';
+		$thumb_url_val = get_the_post_thumbnail_url(get_the_ID(), 'full');
+
+		$is_linked = !empty($settings['link_whole_card']) && 'yes' === $settings['link_whole_card'];
+		if ($is_linked) {
+			echo '<div class="amna-core-card-link-wrapper" data-link="' . esc_url(get_permalink()) . '">';
+		}
+
+		echo '<div class="' . esc_attr(implode(' ', $card_classes)) . '"' . $card_style . ' data-debug-use-bg="' . esc_attr(var_export($card_use_bg_val, true)) . '" data-debug-has-thumb="' . esc_attr($has_thumb_val) . '" data-debug-thumb-url="' . esc_attr($thumb_url_val) . '">';
+		echo '<div class="amna-core-card-overlay"></div>';
+
+		$content_open = false;
+		$open_containers_count = 0;
+
+		foreach ($settings['content_items'] as $item) {
+
+			$custom_class = !empty($item['custom_class'])
+				? $item['custom_class']
+				: '';
+
+			$item_style = '';
+			if (!empty($item['position']) && $item['position'] !== 'static') {
+				$item_style .= 'position: ' . esc_attr($item['position']) . ';';
+				if (isset($item['position_top']) && $item['position_top'] !== '') {
+					$item_style .= 'top: ' . esc_attr($item['position_top'] . $item['position_top_unit']) . ';';
+				}
+				if (isset($item['position_right']) && $item['position_right'] !== '') {
+					$item_style .= 'right: ' . esc_attr($item['position_right'] . $item['position_right_unit']) . ';';
+				}
+				if (isset($item['position_bottom']) && $item['position_bottom'] !== '') {
+					$item_style .= 'bottom: ' . esc_attr($item['position_bottom'] . $item['position_bottom_unit']) . ';';
+				}
+				if (isset($item['position_left']) && $item['position_left'] !== '') {
+					$item_style .= 'left: ' . esc_attr($item['position_left'] . $item['position_left_unit']) . ';';
+				}
+				if (isset($item['z_index']) && $item['z_index'] !== '') {
+					$item_style .= 'z-index: ' . intval($item['z_index']) . ';';
+				}
+			}
+
+			$style_attr = !empty($item_style) ? ' style="' . esc_attr($item_style) . '"' : '';
+
+			if (
+				$item['item_type'] !== 'image' &&
+				!$content_open
+			) {
+
+				echo '<div class="amna-core-content">';
+
+				$content_open = true;
+			}
+
+			$link_start = '';
+			$link_end = '';
+
+			if (!empty($item['enable_link'])) {
+
+				$link_start = '<a href="' . get_permalink() . '">';
+				$link_end = '</a>';
+			}
+
+			switch ($item['item_type']) {
+
+				case 'container_start':
+					$dir = !empty($item['container_direction']) ? $item['container_direction'] : 'column';
+					$align = !empty($item['container_align']) ? $item['container_align'] : 'stretch';
+					$justify = !empty($item['container_justify']) ? $item['container_justify'] : 'flex-start';
+					$gap = isset($item['container_gap']) ? intval($item['container_gap']) : 10;
+					$width = !empty($item['container_width']) ? $item['container_width'] : '';
+					$padding = !empty($item['container_padding']) ? $item['container_padding'] : [];
+					$bg = !empty($item['container_bg']) ? $item['container_bg'] : '';
+					$border_style = !empty($item['container_border_style']) ? $item['container_border_style'] : 'none';
+					$border_width = !empty($item['container_border_width']) ? $item['container_border_width'] : [];
+					$border_color = !empty($item['container_border_color']) ? $item['container_border_color'] : '';
+					$border_radius = !empty($item['container_border_radius']) ? $item['container_border_radius'] : [];
+					$margin = !empty($item['container_margin']) ? $item['container_margin'] : [];
+
+					$container_style = 'display: flex; box-sizing: border-box; max-width: 100%;';
+					$container_style .= 'flex-direction: ' . esc_attr($dir) . ';';
+					$container_style .= 'align-items: ' . esc_attr($align) . ';';
+					$container_style .= 'justify-content: ' . esc_attr($justify) . ';';
+					$container_style .= 'gap: ' . esc_attr($gap) . 'px;';
+					
+					if ($width) {
+						$container_style .= 'width: ' . esc_attr($width) . ';';
+						if ($width !== 'auto' && strpos($width, '%') === false) {
+							$container_style .= 'flex: 0 0 ' . esc_attr($width) . ';';
+						}
+					}
+					if (!empty($padding) && is_array($padding)) {
+						if (isset($padding['top']) && $padding['top'] !== '') {
+							$container_style .= 'padding-top: ' . esc_attr($padding['top'] . $padding['unit']) . ';';
+						}
+						if (isset($padding['right']) && $padding['right'] !== '') {
+							$container_style .= 'padding-right: ' . esc_attr($padding['right'] . $padding['unit']) . ';';
+						}
+						if (isset($padding['bottom']) && $padding['bottom'] !== '') {
+							$container_style .= 'padding-bottom: ' . esc_attr($padding['bottom'] . $padding['unit']) . ';';
+						}
+						if (isset($padding['left']) && $padding['left'] !== '') {
+							$container_style .= 'padding-left: ' . esc_attr($padding['left'] . $padding['unit']) . ';';
+						}
+					}
+					if ($bg) {
+						$container_style .= 'background-color: ' . esc_attr($bg) . ';';
+					}
+					if ($border_style !== 'none') {
+						$container_style .= 'border-style: ' . esc_attr($border_style) . ';';
+						if (!empty($border_width) && is_array($border_width)) {
+							if (isset($border_width['top']) && $border_width['top'] !== '') {
+								$container_style .= 'border-top-width: ' . esc_attr($border_width['top'] . $border_width['unit']) . ';';
+							}
+							if (isset($border_width['right']) && $border_width['right'] !== '') {
+								$container_style .= 'border-right-width: ' . esc_attr($border_width['right'] . $border_width['unit']) . ';';
+							}
+							if (isset($border_width['bottom']) && $border_width['bottom'] !== '') {
+								$container_style .= 'border-bottom-width: ' . esc_attr($border_width['bottom'] . $border_width['unit']) . ';';
+							}
+							if (isset($border_width['left']) && $border_width['left'] !== '') {
+								$container_style .= 'border-left-width: ' . esc_attr($border_width['left'] . $border_width['unit']) . ';';
+							}
+						}
+						if ($border_color) {
+							$container_style .= 'border-color: ' . esc_attr($border_color) . ';';
+						}
+					}
+					if (!empty($border_radius) && is_array($border_radius)) {
+						if (isset($border_radius['top']) && $border_radius['top'] !== '') {
+							$container_style .= 'border-top-left-radius: ' . esc_attr($border_radius['top'] . $border_radius['unit']) . ';';
+						}
+						if (isset($border_radius['right']) && $border_radius['right'] !== '') {
+							$container_style .= 'border-top-right-radius: ' . esc_attr($border_radius['right'] . $border_radius['unit']) . ';';
+						}
+						if (isset($border_radius['bottom']) && $border_radius['bottom'] !== '') {
+							$container_style .= 'border-bottom-right-radius: ' . esc_attr($border_radius['bottom'] . $border_radius['unit']) . ';';
+						}
+						if (isset($border_radius['left']) && $border_radius['left'] !== '') {
+							$container_style .= 'border-bottom-left-radius: ' . esc_attr($border_radius['left'] . $border_radius['unit']) . ';';
+						}
+					}
+					if (!empty($margin) && is_array($margin)) {
+						if (isset($margin['top']) && $margin['top'] !== '') {
+							$container_style .= 'margin-top: ' . esc_attr($margin['top'] . $margin['unit']) . ';';
+						}
+						if (isset($margin['right']) && $margin['right'] !== '') {
+							$container_style .= 'margin-right: ' . esc_attr($margin['right'] . $margin['unit']) . ';';
+						}
+						if (isset($margin['bottom']) && $margin['bottom'] !== '') {
+							$container_style .= 'margin-bottom: ' . esc_attr($margin['bottom'] . $margin['unit']) . ';';
+						}
+						if (isset($margin['left']) && $margin['left'] !== '') {
+							$container_style .= 'margin-left: ' . esc_attr($margin['left'] . $margin['unit']) . ';';
+						}
+					}
+
+					if (!empty($item_style)) {
+						$container_style .= $item_style;
+					}
+
+					echo '<div class="amna-core-container ' . esc_attr($custom_class) . '" style="' . esc_attr($container_style) . '">';
+					$open_containers_count++;
+				break;
+
+				case 'container_end':
+					if ($open_containers_count > 0) {
+						echo '</div>';
+						$open_containers_count--;
+					}
+				break;
+
+				case 'title':
+					echo '<div class="amna-core-title-wrap"' . $style_attr . '>';
+					echo $link_start;
+					echo '<h3 class="amna-core-title ' . esc_attr($custom_class) . '">';
+					the_title();
+					echo '</h3>';
+					echo $link_end;
+					echo '</div>';
+				break;
+
+				case 'image':
+					echo '<div class="amna-core-image-wrap"' . $style_attr . '>';
+					echo $link_start;
+					echo '<div class="amna-core-image ' . esc_attr($custom_class) . '">';
+					if (has_post_thumbnail()) {
+						the_post_thumbnail($settings['image_size']);
+					} else {
+						$placeholder_url = \Elementor\Utils::get_placeholder_image_src();
+						echo '<img src="' . esc_url($placeholder_url) . '" alt="' . esc_attr(get_the_title()) . '" class="amna-core-image-placeholder" />';
+					}
+					echo '</div>';
+					echo $link_end;
+					echo '</div>';
+				break;
+
+				case 'excerpt':
+					$excerpt = wp_trim_words(
+						get_the_excerpt(),
+						$item['excerpt_length'],
+						''
+					);
+					echo '<div class="amna-core-excerpt-wrap"' . $style_attr . '>';
+					echo '<div class="amna-core-excerpt ' . esc_attr($custom_class) . '">';
+					echo esc_html($excerpt);
+					if (!empty($item['excerpt_more_text'])) {
+						$more_text = esc_html($item['excerpt_more_text']);
+						if (!empty($item['excerpt_more_link']) && 'yes' === $item['excerpt_more_link']) {
+							echo ' <a href="' . esc_url(get_permalink()) . '" class="amna-core-excerpt-more">' . $more_text . '</a>';
+						} else {
+							echo ' <span class="amna-core-excerpt-more">' . $more_text . '</span>';
+						}
+					}
+					echo '</div>';
+					echo '</div>';
+				break;
+
+				case 'content':
+					echo '<div class="amna-core-post-content-wrap"' . $style_attr . '>';
+					echo '<div class="amna-core-post-content ' . esc_attr($custom_class) . '">';
+					the_content();
+					echo '</div>';
+					echo '</div>';
+				break;
+
+				case 'date':
+					echo '<div class="amna-core-date-wrap"' . $style_attr . '>';
+					echo '<div class="amna-core-date ' . esc_attr($custom_class) . '">';
+					if (!empty($item['date_icon']['value']) && (empty($item['date_icon_position']) || $item['date_icon_position'] === 'left')) {
+						\Elementor\Icons_Manager::render_icon($item['date_icon'], [ 'aria-hidden' => 'true', 'class' => 'amna-date-icon-left' ]);
+						echo ' ';
+					}
+					echo get_the_date($item['date_format']);
+					if (!empty($item['date_icon']['value']) && !empty($item['date_icon_position']) && $item['date_icon_position'] === 'right') {
+						echo ' ';
+						\Elementor\Icons_Manager::render_icon($item['date_icon'], [ 'aria-hidden' => 'true', 'class' => 'amna-date-icon-right' ]);
+					}
+					echo '</div>';
+					echo '</div>';
+				break;
+
+				case 'reading_time':
+					echo '<div class="amna-core-reading-time-wrap"' . $style_attr . '>';
+					echo '<div class="amna-core-reading-time ' . esc_attr($custom_class) . '">';
+					if (!empty($item['reading_time_icon']['value']) && (empty($item['reading_time_icon_position']) || $item['reading_time_icon_position'] === 'left')) {
+						\Elementor\Icons_Manager::render_icon($item['reading_time_icon'], [ 'aria-hidden' => 'true', 'class' => 'amna-reading-time-icon-left' ]);
+						echo ' ';
+					}
+					$content = get_post_field('post_content', get_the_ID());
+					$clean_content = strip_tags(strip_shortcodes($content));
+					$word_count = str_word_count($clean_content);
+					$reading_time = ceil($word_count / 200);
+					$prefix = isset($item['reading_time_prefix']) ? $item['reading_time_prefix'] : '';
+					$suffix = isset($item['reading_time_suffix']) ? $item['reading_time_suffix'] : ' min read';
+					echo esc_html($prefix . $reading_time . $suffix);
+					if (!empty($item['reading_time_icon']['value']) && !empty($item['reading_time_icon_position']) && $item['reading_time_icon_position'] === 'right') {
+						echo ' ';
+						\Elementor\Icons_Manager::render_icon($item['reading_time_icon'], [ 'aria-hidden' => 'true', 'class' => 'amna-reading-time-icon-right' ]);
+					}
+					echo '</div>';
+					echo '</div>';
+				break;
+				
+				case 'category':
+					$taxonomy = !empty($item['category_taxonomy']) ? $item['category_taxonomy'] : 'category';
+					$terms = get_the_terms(get_the_ID(), $taxonomy);
+					if ($terms && !is_wp_error($terms)) {
+						echo '<div class="amna-core-category-wrap"' . $style_attr . '>';
+						echo '<div class="amna-core-category ' . esc_attr($custom_class) . '">';
+						foreach ($terms as $index => $term) {
+							$term_link = get_term_link($term);
+							if (!is_wp_error($term_link)) {
+								echo '<a href="' . esc_url($term_link) . '">' . esc_html($term->name) . '</a>';
+							} else {
+								echo '<span>' . esc_html($term->name) . '</span>';
+							}
+							if ($index !== array_key_last($terms)) {
+								echo '<span class="amna-core-category-separator">, </span>';
+							}
+						}
+						echo '</div>';
+						echo '</div>';
+					}
+				break;
+
+				case 'custom_field':
+					$value = get_post_meta(get_the_ID(), $item['meta_key'], true);
+					if ($value) {
+						echo '<div class="amna-core-meta-item-wrap"' . $style_attr . '>';
+						echo '<div class="amna-core-meta-item ' . esc_attr($custom_class) . '">';
+						echo esc_html($value);
+						echo '</div>';
+						echo '</div>';
+					}
+				break;
+
+				case 'rating':
+					$rating = get_post_meta(get_the_ID(), $item['meta_key'], true);
+					if ($rating) {
+						echo '<div class="amna-core-rating-wrap"' . $style_attr . '>';
+						echo '<div class="amna-core-rating ' . esc_attr($custom_class) . '">';
+						for ($i = 1; $i <= 5; $i++) {
+							if ($i <= intval($rating)) {
+								echo '<span class="star-filled">★</span>';
+							} else {
+								echo '<span class="star-empty">☆</span>';
+							}
+						}
+						echo '</div>';
+						echo '</div>';
+					}
+				break;
+
+				case 'button':
+					echo '<div class="amna-core-button-wrap"' . $style_attr . '>';
+					echo '<a href="' . get_permalink() . '" class="amna-core-button ' . esc_attr($custom_class) . '">';
+					if (!empty($item['button_icon']['value']) && $item['button_icon_position'] === 'left') {
+						\Elementor\Icons_Manager::render_icon($item['button_icon'], [ 'aria-hidden' => 'true' ]);
+					}
+					echo esc_html($item['button_text']);
+					if (!empty($item['button_icon']['value']) && $item['button_icon_position'] === 'right') {
+						\Elementor\Icons_Manager::render_icon($item['button_icon'], [ 'aria-hidden' => 'true' ]);
+					}
+					echo '</a>';
+					echo '</div>';
+				break;
+
+				case 'custom_text':
+					echo '<div class="amna-core-custom-text-wrap"' . $style_attr . '>';
+					echo '<div class="amna-core-custom-text ' . esc_attr($custom_class) . '">';
+					echo wp_kses_post($item['custom_text']);
+					echo '</div>';
+					echo '</div>';
+				break;
+			}
+		}
+
+		while ($open_containers_count > 0) {
+			echo '</div>';
+			$open_containers_count--;
+		}
+		
+		if ($content_open) {
+			echo '</div>';
+		}
+
+		echo '</div>'; // card
+
+		if ($is_linked) {
+			echo '</div>'; // card-link-wrapper
+		}
+	}
+
+	public function render_ajax_cards($paged) {
+		$settings = $this->get_settings_for_display();
+		$query_args = [
+			'post_type' => $settings['post_type'],
+			'posts_per_page' => $settings['posts_per_page'],
+			'paged' => $paged,
+		];
+
+		if (!empty($settings['query_offset'])) {
+			$offset = intval($settings['query_offset']);
+			if ($paged > 1) {
+				$query_args['offset'] = $offset + ( ($paged - 1) * intval($settings['posts_per_page']) );
+			} else {
+				$query_args['offset'] = $offset;
+			}
+		}
+
+		if (!empty($settings['orderby'])) {
+			$query_args['orderby'] = $settings['orderby'];
+		}
+
+		if (!empty($settings['order'])) {
+			$query_args['order'] = $settings['order'];
+		}
+
+		if ($settings['post_type'] === 'post' && !empty($settings['categories'])) {
+			$query_args['category_name'] = implode(',', $settings['categories']);
+		}
+
+		if ($settings['post_type'] === 'post' && !empty($settings['exclude_categories'])) {
+			if (!isset($query_args['tax_query'])) {
+				$query_args['tax_query'] = [];
+			}
+			$query_args['tax_query'][] = [
+				'taxonomy' => 'category',
+				'field' => 'slug',
+				'terms' => $settings['exclude_categories'],
+				'operator' => 'NOT IN',
+			];
+		}
+
+		if (!empty($settings['include_post_ids'])) {
+			$include_ids = array_map('intval', explode(',', $settings['include_post_ids']));
+			$query_args['post__in'] = $include_ids;
+		}
+
+		if (!empty($settings['exclude_post_ids'])) {
+			$exclude_ids = array_map('intval', explode(',', $settings['exclude_post_ids']));
+			$query_args['post__not_in'] = $exclude_ids;
+		}
+
+		if (!empty($settings['search_term'])) {
+			$query_args['s'] = sanitize_text_field($settings['search_term']);
+		}
+
+		$query = new \WP_Query($query_args);
+
+		while ($query->have_posts()) {
+			$query->the_post();
+			$this->render_post_card($settings);
+		}
+		
+		wp_reset_postdata();
+	}
+
 }
