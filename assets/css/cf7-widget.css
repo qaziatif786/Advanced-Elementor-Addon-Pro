@@ -29,6 +29,10 @@
     width: 100%;
 }
 
+.amna-cf7-label-text {
+    display: block;
+}
+
 /* Inputs & Textareas Base Styles */
 .amna-cf7-container input[type="text"],
 .amna-cf7-container input[type="email"],
@@ -137,10 +141,39 @@
     width: 100%;
 }
 
+/* Submit Button & Wrapper */
 .amna-cf7-container .wpcf7-submit {
     cursor: pointer;
     outline: none;
     transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Submit Button Width Layouts */
+.amna-cf7-submit-width-full .wpcf7-submit {
+    width: 100%;
+    display: flex;
+}
+
+.amna-cf7-submit-width-auto .wpcf7-submit {
+    width: auto;
+    display: inline-flex;
+}
+
+/* Submit Image Button resets */
+.amna-cf7-submit-image .wpcf7-submit {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+.amna-cf7-submit-image .wpcf7-submit img {
+    display: block;
+    height: auto;
+    margin: 0 auto;
 }
 
 /* Submit Button Hover Animations */
@@ -405,4 +438,21 @@
 
 .amna-cf7-icon-position-right input {
     padding-right: var(--amna-icon-padding, 40px) !important;
+}
+
+/* Submit Button Icon Styling */
+.amna-submit-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    line-height: 1;
+}
+
+.amna-submit-icon svg,
+.amna-submit-icon i {
+    width: 1em;
+    height: 1em;
+    display: block;
+    fill: currentColor;
 }

@@ -276,6 +276,22 @@
             };
             swiperConfig.slidesPerView = columns;
             swiperConfig.spaceBetween = gap;
+            
+            swiperConfig.breakpoints = {
+                0: {
+                    slidesPerView: columnsMobile === 'auto' ? 'auto' : columnsMobile,
+                    spaceBetween: gapMobile,
+                },
+                768: {
+                    slidesPerView: columnsTablet === 'auto' ? 'auto' : columnsTablet,
+                    spaceBetween: gapTablet,
+                },
+                1024: {
+                    slidesPerView: columns,
+                    spaceBetween: gap,
+                }
+            };
+            
             easingValue = 'linear'; // Continuous scrolling requires linear transition
         } else {
             // Equal/Adaptive heights
@@ -862,25 +878,59 @@
         // This fires for EVERY control change in the panel (no template re-render needed).
         let editorChannelHandler = null;
         if (window.elementor && elementor.channels && elementor.channels.editor) {
-            editorChannelHandler = function() {
-                scheduleUpdateLayout();
+            editorChannelHandler = function(controlView) {
+                if (!controlView || !controlView.container) {
+                    scheduleUpdateLayout();
+                    return;
+                }
+                
+                const changedId = controlView.container.id;
+                if (changedId === widgetId) {
+                    scheduleUpdateLayout();
+                    return;
+                }
+                
+                // Traverse parents to see if this change belongs to a slide inside our widget
+                let current = controlView.container;
+                let isChild = false;
+                while (current) {
+                    if (current.parent) {
+                        if (current.parent.id === widgetId) {
+                            isChild = true;
+                            break;
+                        }
+                        current = current.parent;
+                    } else {
+                        break;
+                    }
+                }
+                
+                if (isChild) {
+                    scheduleUpdateLayout();
+                }
             };
             elementor.channels.editor.on('change', editorChannelHandler);
         }
 
-        // 1. Observe class changes anywhere inside the wrapper (subtree) and slide list mutations
+        // 1. Observe class changes on direct children (slides) and slide list mutations to prevent subtree hover noise
         observer = new MutationObserver(function(mutations) {
             let shouldUpdate = false;
             mutations.forEach(function(mutation) {
                 if (mutation.type === 'childList') {
-                    shouldUpdate = true;
+                    // Only trigger layout updates if direct slides are added/removed
+                    if (mutation.target === $wrapper[0]) {
+                        shouldUpdate = true;
+                    }
                 } else if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
                     const target = mutation.target;
-                    const hasActiveNow = target && target.classList && target.classList.contains('elementor-active');
-                    const oldValue = mutation.oldValue || '';
-                    const hadActiveBefore = oldValue.split(/\s+/).indexOf('elementor-active') !== -1;
-                    if (hasActiveNow !== hadActiveBefore) {
-                        shouldUpdate = true;
+                    // Only trigger layout updates if class changes on a direct child of the swiper wrapper (the slide itself)
+                    if (target && target.parentNode === $wrapper[0]) {
+                        const hasActiveNow = target.classList && target.classList.contains('elementor-active');
+                        const oldValue = mutation.oldValue || '';
+                        const hadActiveBefore = oldValue.split(/\s+/).indexOf('elementor-active') !== -1;
+                        if (hasActiveNow !== hadActiveBefore) {
+                            shouldUpdate = true;
+                        }
                     }
                 }
             });
@@ -888,8 +938,7 @@
                 scheduleUpdateLayout();
             }
         });
-        const $editorWidget = $scope.closest('.elementor-element');
-        observerTarget = $editorWidget.length ? $editorWidget[0] : $wrapper[0];
+        observerTarget = $wrapper[0];
 
         // 2. Window Resize Handler
         const onResizeHandler = function() {

@@ -950,3 +950,133 @@
     border-color: #d4008e;
     box-shadow: 0 4px 12px rgba(212, 0, 142, 0.35);
 }
+
+/*
+|--------------------------------------------------------------------------
+| CATEGORY STYLES
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-category {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.amna-core-category-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .3s ease;
+}
+
+.amna-core-category-item a {
+    color: inherit;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.amna-core-category-separator {
+    color: inherit;
+    opacity: 0.8;
+}
+
+/* Badge Style Preset Defaults */
+.amna-category-style-badge .amna-core-category-separator {
+    display: none;
+}
+
+.amna-category-style-badge .amna-core-category-item {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.amna-category-style-badge .amna-core-category-item:hover {
+    background-color: #e2e8f0;
+    color: #1e293b;
+}
+
+/*
+|--------------------------------------------------------------------------
+| CUSTOM NESTED CONTAINERS & ORIENTATION STYLES
+|--------------------------------------------------------------------------
+*/
+
+.amna-core-container {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+/* Horizontal layout (Orientation) */
+.amna-card-dir-horizontal .amna-core-grid {
+    grid-template-columns: 1fr !important;
+}
+
+.amna-card-dir-horizontal .amna-core-card {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.amna-card-dir-horizontal .amna-core-image-wrap {
+    flex: 0 0 45%;
+    width: 45%;
+    overflow: hidden;
+}
+
+.amna-card-dir-horizontal .amna-core-image {
+    height: 100%;
+    margin-bottom: 0 !important;
+}
+
+.amna-card-dir-horizontal .amna-core-image img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+.amna-card-dir-horizontal .amna-core-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+@media(max-width: 767px) {
+    .amna-card-dir-horizontal .amna-core-card {
+        flex-direction: column;
+    }
+    
+    .amna-card-dir-horizontal .amna-core-image-wrap {
+        width: 100% !important;
+        flex: 0 0 auto !important;
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| DATE & READING TIME ICONS
+|--------------------------------------------------------------------------
+*/
+.amna-core-date,
+.amna-core-reading-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.amna-core-date svg,
+.amna-core-reading-time svg,
+.amna-core-date i,
+.amna-core-reading-time i {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+    line-height: 1;
+}

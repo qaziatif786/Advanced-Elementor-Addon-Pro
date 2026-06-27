@@ -31,85 +31,127 @@
                 if (!$button.parent().hasClass('wpcf7-submit-wrapper')) {
                     $button.wrap('<div class="wpcf7-submit-wrapper"></div>');
                 }
+
+                // If image button is selected, output the image inside the button
+                if ($container.hasClass('amna-cf7-submit-image')) {
+                    var imageUrl = $container.attr('data-submit-image-url');
+                    if (imageUrl) {
+                        $button.html('<img src="' + imageUrl + '" alt="Submit" class="amna-cf7-submit-img-element">');
+                    }
+                } else {
+                    // Regular button with potential icon
+                    var submitIcon = $container.attr('data-submit-icon');
+                    var submitIconPosition = $container.attr('data-submit-icon-position') || 'left';
+                    if (submitIcon && !$button.find('.amna-submit-icon').length) {
+                        var iconClass = 'amna-submit-icon amna-submit-icon-' + submitIconPosition;
+                        var iconHTML = '<span class="' + iconClass + '">' + submitIcon + '</span>';
+                        var currentText = $button.html();
+                        if (submitIconPosition === 'left') {
+                            $button.html(iconHTML + currentText);
+                        } else {
+                            $button.html(currentText + iconHTML);
+                        }
+                    }
+                }
             });
 
-            // 2. Initialize Floating Labels
-            if ($container.hasClass('amna-cf7-floating-labels')) {
-                this.initFloatingLabels($form);
-            }
-
-            // 3. Initialize Input Icons
-            if ($container.hasClass('amna-cf7-has-icons')) {
-                this.initInputIcons($container, $form);
-            }
-        },
-
-        initFloatingLabels: function($form) {
+            // 2. Initialize Label Text Wrapping & Floating Labels
             $form.find('label').each(function() {
                 var $label = $(this);
-                var $input = $label.find('input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="url"], input[type="password"], textarea');
+                var $input = $label.find('input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="url"], input[type="password"], textarea, select');
                 
                 if ($input.length) {
-                    if ($label.hasClass('amna-floated-processed')) {
+                    if ($label.hasClass('amna-label-wrapped') || $label.hasClass('amna-floated-processed')) {
                         return;
                     }
 
-                    // Extract text content of the label (excluding nested form controls and line breaks)
-                    var labelText = $label.contents().filter(function() {
-                        return this.nodeType === 3 && $.trim(this.nodeValue) !== '';
-                    }).text().trim();
-
-                    if (labelText) {
-                        // Remove raw text nodes and <br> elements from the label
-                        $label.contents().filter(function() {
-                            return this.nodeType === 3;
-                        }).remove();
-                        $label.find('br').remove();
-
-                        // Wrap the label text in an active floating span
-                        var $floatingSpan = $('<span class="amna-cf7-floating-label-active">' + labelText + '</span>');
-                        $label.prepend($floatingSpan);
-                        $label.css('position', 'relative');
-                        $label.addClass('amna-floated-processed');
-
-                        // Event binding
-                        $input.on('focus', function() {
-                            $floatingSpan.addClass('floated');
-                        }).on('blur', function() {
-                            if ($input.val() === '') {
-                                $floatingSpan.removeClass('floated');
+                    var $formControl = $label.find('.wpcf7-form-control-wrap, input, select, textarea').first();
+                    if ($formControl.length) {
+                        var contents = $label.contents();
+                        var beforeNodes = [];
+                        
+                        var controlDirectChild = $formControl;
+                        while (controlDirectChild.parent()[0] !== $label[0] && controlDirectChild.parent().length) {
+                            controlDirectChild = controlDirectChild.parent();
+                        }
+                        
+                        var controlIndex = contents.index(controlDirectChild);
+                        if (controlIndex >= 0) {
+                            for (var i = 0; i < controlIndex; i++) {
+                                beforeNodes.push(contents[i]);
                             }
-                        });
+                            
+                            // Filter out line breaks
+                            beforeNodes = beforeNodes.filter(function(node) {
+                                return !(node.nodeName && node.nodeName.toLowerCase() === 'br');
+                            });
+                            
+                            if (beforeNodes.length) {
+                                var $span;
+                                if ($container.hasClass('amna-cf7-floating-labels')) {
+                                    $span = $('<span class="amna-cf7-floating-label-active"></span>');
+                                } else {
+                                    $span = $('<span class="amna-cf7-label-text"></span>');
+                                }
+                                
+                                controlDirectChild.before($span);
+                                $(beforeNodes).appendTo($span);
+                                
+                                if ($container.hasClass('amna-cf7-floating-labels')) {
+                                    $label.addClass('amna-floated-processed');
+                                    $label.css('position', 'relative');
+                                    
+                                    $input.on('focus', function() {
+                                        $span.addClass('floated');
+                                    }).on('blur', function() {
+                                        if ($input.val() === '') {
+                                            $span.removeClass('floated');
+                                        }
+                                    });
 
-                        // Set initial state
-                        if ($input.val() !== '') {
-                            $floatingSpan.addClass('floated');
+                                    if ($input.val() !== '') {
+                                        $span.addClass('floated');
+                                    }
+                                } else {
+                                    $label.addClass('amna-label-wrapped');
+                                }
+                            }
                         }
                     }
                 } else {
                     // Non-nested label handling
                     var labelFor = $label.attr('for');
-                    var $targetInput = labelFor ? $form.find('#' + labelFor) : $label.next().find('input, textarea');
+                    var $targetInput = labelFor ? $form.find('#' + labelFor) : $label.next().find('input, textarea, select');
                     
-                    if ($targetInput.length && !$label.hasClass('amna-floated-processed')) {
-                        $label.addClass('amna-cf7-floating-label-active');
-                        $label.parent().css('position', 'relative');
-                        $label.addClass('amna-floated-processed');
+                    if ($targetInput.length && !$label.hasClass('amna-label-wrapped') && !$label.hasClass('amna-floated-processed')) {
+                        if ($container.hasClass('amna-cf7-floating-labels')) {
+                            $label.addClass('amna-cf7-floating-label-active');
+                            $label.parent().css('position', 'relative');
+                            $label.addClass('amna-floated-processed');
 
-                        $targetInput.on('focus', function() {
-                            $label.addClass('floated');
-                        }).on('blur', function() {
-                            if ($targetInput.val() === '') {
-                                $label.removeClass('floated');
+                            $targetInput.on('focus', function() {
+                                $label.addClass('floated');
+                            }).on('blur', function() {
+                                if ($targetInput.val() === '') {
+                                    $label.removeClass('floated');
+                                }
+                            });
+
+                            if ($targetInput.val() !== '') {
+                                $label.addClass('floated');
                             }
-                        });
-
-                        if ($targetInput.val() !== '') {
-                            $label.addClass('floated');
+                        } else {
+                            $label.addClass('amna-cf7-label-text');
+                            $label.addClass('amna-label-wrapped');
                         }
                     }
                 }
             });
+
+            // 3. Initialize Input Icons
+            if ($container.hasClass('amna-cf7-has-icons')) {
+                this.initInputIcons($container, $form);
+            }
         },
 
         initInputIcons: function($container, $form) {

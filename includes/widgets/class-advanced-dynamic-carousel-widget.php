@@ -403,6 +403,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Direction',
                 'type' => \Elementor\Controls_Manager::SELECT,
                 'default' => 'horizontal',
+                'render_type' => 'template',
                 'options' => [
                     'horizontal' => 'Horizontal',
                     'vertical' => 'Vertical',
@@ -432,7 +433,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     'auto' => 'Auto',
                 ],
                 'condition' => [
-                    'carousel_type!' => ['fade', 'marquee'],
+                    'carousel_type!' => 'fade',
                 ],
             ]
         );
@@ -445,6 +446,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'default' => '1',
                 'tablet_default' => '1',
                 'mobile_default' => '1',
+                'render_type' => 'template',
                 'options' => [
                     '1' => '1',
                     '2' => '2',
@@ -488,6 +490,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Equal Height',
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'default' => 'no',
+                'render_type' => 'template',
             ]
         );
 
@@ -497,6 +500,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Adaptive Height',
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'default' => 'no',
+                'render_type' => 'template',
                 'condition' => [
                     'direction' => 'horizontal',
                 ],
@@ -509,6 +513,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Infinite Loop',
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'default' => 'yes',
+                'render_type' => 'template',
                 'condition' => [
                     'carousel_type!' => 'marquee',
                 ],
@@ -521,6 +526,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Rewind',
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'default' => 'no',
+                'render_type' => 'template',
                 'condition' => [
                     'loop' => 'no',
                     'carousel_type!' => 'marquee',
@@ -549,6 +555,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Enable Autoplay',
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'default' => 'yes',
+                'render_type' => 'template',
                 'condition' => [
                     'carousel_type!' => 'marquee',
                 ],
@@ -563,6 +570,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'default' => 3000,
                 'min' => 500,
                 'step' => 100,
+                'render_type' => 'template',
                 'condition' => [
                     'autoplay' => 'yes',
                     'carousel_type!' => 'marquee',
@@ -576,6 +584,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Pause On Hover',
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'default' => 'yes',
+                'render_type' => 'template',
                 'condition' => [
                     'autoplay' => 'yes',
                     'carousel_type!' => 'marquee',
@@ -589,6 +598,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Pause On Interaction',
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'default' => 'yes',
+                'render_type' => 'template',
                 'condition' => [
                     'autoplay' => 'yes',
                     'carousel_type!' => 'marquee',
@@ -602,6 +612,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Reverse Direction',
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'default' => 'no',
+                'render_type' => 'template',
             ]
         );
 
@@ -611,6 +622,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Stop On Last Slide',
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'default' => 'no',
+                'render_type' => 'template',
                 'condition' => [
                     'autoplay' => 'yes',
                     'loop' => 'no',
@@ -640,6 +652,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Transition Effect',
                 'type' => \Elementor\Controls_Manager::SELECT,
                 'default' => 'slide',
+                'render_type' => 'template',
                 'options' => [
                     'slide' => 'Slide',
                     'fade' => 'Fade',
@@ -663,6 +676,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'default' => 600,
                 'min' => 100,
                 'step' => 50,
+                'render_type' => 'template',
             ]
         );
 
@@ -672,6 +686,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Easing',
                 'type' => \Elementor\Controls_Manager::SELECT,
                 'default' => 'ease',
+                'render_type' => 'template',
                 'options' => [
                     'linear' => 'Linear',
                     'ease' => 'Ease',
@@ -690,6 +705,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'type' => \Elementor\Controls_Manager::TEXT,
                 'default' => '0.25, 0.1, 0.25, 1.0',
                 'placeholder' => '0.25, 0.1, 0.25, 1.0',
+                'render_type' => 'template',
                 'condition' => [
                     'easing' => 'custom',
                 ],
@@ -717,6 +733,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Mouse Drag',
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'default' => 'yes',
+                'render_type' => 'template',
             ]
         );
 
@@ -726,6 +743,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Touch Drag',
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'default' => 'yes',
+                'render_type' => 'template',
             ]
         );
 
@@ -736,6 +754,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'type' => \Elementor\Controls_Manager::NUMBER,
                 'default' => 5,
                 'min' => 0,
+                'render_type' => 'template',
             ]
         );
 
@@ -745,6 +764,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Free Mode',
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'default' => 'no',
+                'render_type' => 'template',
                 'condition' => [
                     'carousel_type!' => 'marquee',
                 ],
@@ -757,6 +777,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Momentum',
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'default' => 'yes',
+                'render_type' => 'template',
                 'condition' => [
                     'free_mode' => 'yes',
                     'carousel_type!' => 'marquee',
@@ -770,6 +791,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Centered Slides',
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'default' => 'no',
+                'render_type' => 'template',
                 'condition' => [
                     'carousel_type!' => 'marquee',
                 ],
@@ -783,6 +805,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'type' => \Elementor\Controls_Manager::NUMBER,
                 'default' => 0,
                 'min' => 0,
+                'render_type' => 'template',
                 'condition' => [
                     'carousel_type!' => 'marquee',
                 ],
@@ -827,6 +850,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     'value' => 'fas fa-chevron-left',
                     'library' => 'fa-solid',
                 ],
+                'render_type' => 'template',
                 'condition' => [
                     'show_arrows' => 'yes',
                     'carousel_type!' => 'marquee',
@@ -843,6 +867,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     'value' => 'fas fa-chevron-right',
                     'library' => 'fa-solid',
                 ],
+                'render_type' => 'template',
                 'condition' => [
                     'show_arrows' => 'yes',
                     'carousel_type!' => 'marquee',
@@ -953,6 +978,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Arrow Flex Alignment',
                 'type' => \Elementor\Controls_Manager::SELECT,
                 'default' => 'center',
+                'render_type' => 'template',
                 'options' => [
                     'start' => 'Start',
                     'center' => 'Center',
@@ -971,6 +997,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Arrows Z-Index',
                 'type' => \Elementor\Controls_Manager::NUMBER,
                 'default' => 10,
+                'render_type' => 'template',
                 'selectors' => [
                     '{{WRAPPER}} .amna-carousel-prev, {{WRAPPER}} .amna-carousel-next' => 'z-index: {{VALUE}};',
                 ],
@@ -1037,6 +1064,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                         'max' => 500,
                     ],
                 ],
+                'render_type' => 'template',
                 'condition' => [
                     'pagination_type!' => 'none',
                     'pagination_position_preset' => 'custom',
@@ -1060,6 +1088,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                         'max' => 500,
                     ],
                 ],
+                'render_type' => 'template',
                 'condition' => [
                     'pagination_type!' => 'none',
                     'pagination_position_preset' => 'custom',
@@ -1091,6 +1120,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Number Format',
                 'type' => \Elementor\Controls_Manager::SELECT,
                 'default' => 'fraction',
+                'render_type' => 'template',
                 'options' => [
                     'fraction' => '1 / 10',
                     'padded' => '01 / 10',
@@ -1139,6 +1169,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                         'max' => 500,
                     ],
                 ],
+                'render_type' => 'template',
                 'condition' => [
                     'show_slide_numbers' => 'yes',
                     'number_position_preset' => 'custom',
@@ -1162,6 +1193,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                         'max' => 500,
                     ],
                 ],
+                'render_type' => 'template',
                 'condition' => [
                     'show_slide_numbers' => 'yes',
                     'number_position_preset' => 'custom',
@@ -1184,7 +1216,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
         $this->start_controls_section(
             'section_style_arrows',
             [
-                'label' => 'Arrows Style',
+                'label' => 'Arrow/Navigation Style',
                 'tab' => \Elementor\Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'carousel_type!' => 'marquee',
@@ -2119,6 +2151,45 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 ],
                 'selectors' => [
                     '{{WRAPPER}} .amna-advanced-swiper' => 'overflow: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'enable_fade_edges',
+            [
+                'label' => 'Fade Edges (Shadow Effect)',
+                'type' => \Elementor\Controls_Manager::SWITCHER,
+                'default' => 'no',
+                'render_type' => 'template',
+                'selectors' => [
+                    '{{WRAPPER}} .amna-advanced-swiper' => '-webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,1) var(--amna-fade-width, 10%), rgba(0,0,0,1) calc(100% - var(--amna-fade-width, 10%)), rgba(0,0,0,0)); mask-image: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,1) var(--amna-fade-width, 10%), rgba(0,0,0,1) calc(100% - var(--amna-fade-width, 10%)), rgba(0,0,0,0));',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'fade_width',
+            [
+                'label' => 'Fade Width (%)',
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['%'],
+                'range' => [
+                    '%' => [
+                        'min' => 0,
+                        'max' => 50,
+                    ],
+                ],
+                'default' => [
+                    'unit' => '%',
+                    'size' => 10,
+                ],
+                'render_type' => 'template',
+                'condition' => [
+                    'enable_fade_edges' => 'yes',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .amna-advanced-swiper' => '--amna-fade-width: {{SIZE}}%;',
                 ],
             ]
         );

@@ -68,11 +68,13 @@ class Amna_Core_Assets {
             .elementor-element-amna_dynamic_post_carousel,
             .elementor-element-amna-dynamic-post-carousel,
             .elementor-element-amna_advanced_cf7,
+            .elementor-element-amna_timeline,
             .elementor-widget-amna_dynamic_post_grid,
             .elementor-widget-amna-dynamic-post-grid,
             .elementor-widget-amna_dynamic_post_carousel,
             .elementor-widget-amna-dynamic-post-carousel,
             .elementor-widget-amna_advanced_cf7,
+            .elementor-widget-amna_timeline,
             .amna_dynamic_post_grid,
             .amna-dynamic-post-grid,
             .amna_dynamic_post_carousel,
@@ -80,17 +82,20 @@ class Amna_Core_Assets {
             .amna_advanced_cf7,
             .amna_dynamic_heading,
             .amna-dynamic-heading,
+            .amna_timeline,
             .elementor-element[data-element_type="amna_dynamic_post_grid"],
             .elementor-element[data-element_type="amna_dynamic_post_carousel"],
             .elementor-element[data-element_type="amna_advanced_dynamic_carousel"],
             .elementor-element[data-element_type="amna_advanced_cf7"],
             .elementor-element[data-element_type="amna_dynamic_heading"],
+            .elementor-element[data-element_type="amna_timeline"],
             .elementor-element[data-library-element-type="amna_dynamic_post_grid"],
             .elementor-element[data-library-element-type="amna_dynamic_post_carousel"],
             .elementor-element[data-library-element-type="amna_dynamic_posts"],
             .elementor-element[data-library-element-type="amna_advanced_dynamic_carousel"],
             .elementor-element[data-library-element-type="amna_advanced_cf7"],
-            .elementor-element[data-library-element-type="amna_dynamic_heading"] {
+            .elementor-element[data-library-element-type="amna_dynamic_heading"],
+            .elementor-element[data-library-element-type="amna_timeline"] {
                 position: relative !important;
             }
 
@@ -99,11 +104,13 @@ class Amna_Core_Assets {
             .elementor-element-amna_dynamic_post_carousel::after,
             .elementor-element-amna-dynamic-post-carousel::after,
             .elementor-element-amna_advanced_cf7::after,
+            .elementor-element-amna_timeline::after,
             .elementor-widget-amna_dynamic_post_grid::after,
             .elementor-widget-amna-dynamic-post-grid::after,
             .elementor-widget-amna_dynamic_post_carousel::after,
             .elementor-widget-amna-dynamic-post-carousel::after,
             .elementor-widget-amna_advanced_cf7::after,
+            .elementor-widget-amna_timeline::after,
             .amna_dynamic_post_grid::after,
             .amna-dynamic-post-grid::after,
             .amna_dynamic_post_carousel::after,
@@ -111,17 +118,20 @@ class Amna_Core_Assets {
             .amna_advanced_cf7::after,
             .amna_dynamic_heading::after,
             .amna-dynamic-heading::after,
+            .amna_timeline::after,
             .elementor-element[data-element_type="amna_dynamic_post_grid"]::after,
             .elementor-element[data-element_type="amna_dynamic_post_carousel"]::after,
             .elementor-element[data-element_type="amna_advanced_dynamic_carousel"]::after,
             .elementor-element[data-element_type="amna_advanced_cf7"]::after,
             .elementor-element[data-element_type="amna_dynamic_heading"]::after,
+            .elementor-element[data-element_type="amna_timeline"]::after,
             .elementor-element[data-library-element-type="amna_dynamic_post_grid"]::after,
             .elementor-element[data-library-element-type="amna_dynamic_post_carousel"]::after,
             .elementor-element[data-library-element-type="amna_dynamic_posts"]::after,
             .elementor-element[data-library-element-type="amna_advanced_dynamic_carousel"]::after,
             .elementor-element[data-library-element-type="amna_advanced_cf7"]::after,
-            .elementor-element[data-library-element-type="amna_dynamic_heading"]::after {
+            .elementor-element[data-library-element-type="amna_dynamic_heading"]::after,
+            .elementor-element[data-library-element-type="amna_timeline"]::after {
                 content: "Amna" !important;
                 position: absolute !important;
                 top: 5px !important;
@@ -198,6 +208,14 @@ class Amna_Core_Assets {
             time()
         );
 
+        wp_register_style(
+            'amna-core-timeline',
+            AMNA_CORE_URL . 'assets/css/timeline.css',
+            [],
+            time()
+        );
+
+
         /*
         |--------------------------------------------------------------------------
         | WIDGET JS
@@ -219,5 +237,14 @@ class Amna_Core_Assets {
             time(),
             true
         );
+
+        wp_register_script(
+            'amna-core-timeline',
+            AMNA_CORE_URL . 'assets/js/timeline.js',
+            ['jquery', 'elementor-frontend'],
+            time(),
+            true
+        );
+
     }
 }

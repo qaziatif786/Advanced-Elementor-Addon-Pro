@@ -297,7 +297,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
                     'unit' => 'deg',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-dynamic-heading' => 'background-image: linear-gradient({{SIZE}}deg, {{global_grad_color1.VALUE}} {{global_grad_location1.SIZE}}%, {{global_grad_color2.VALUE}} {{global_grad_location2.SIZE}}%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; display: inline-block;',
+                    '{{WRAPPER}} .amna-dynamic-heading' => 'background-image: linear-gradient({{SIZE}}deg, {{global_grad_color1.VALUE}} {{global_grad_location1.SIZE}}%, {{global_grad_color2.VALUE}} {{global_grad_location2.SIZE}}%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;',
                 ],
                 'condition' => [
                     'global_color_type' => 'gradient',
@@ -460,7 +460,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
                     'unit' => 'deg',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-dynamic-heading-part-1' => 'background-image: linear-gradient({{SIZE}}deg, {{part_1_grad_color1.VALUE}} {{part_1_grad_location1.SIZE}}%, {{part_1_grad_color2.VALUE}} {{part_1_grad_location2.SIZE}}%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; display: inline-block;',
+                    '{{WRAPPER}} .amna-dynamic-heading-part-1' => 'background-image: linear-gradient({{SIZE}}deg, {{part_1_grad_color1.VALUE}} {{part_1_grad_location1.SIZE}}%, {{part_1_grad_color2.VALUE}} {{part_1_grad_location2.SIZE}}%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;',
                 ],
                 'condition' => [
                     'part_1_color_type' => 'gradient',
@@ -641,7 +641,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
                     'unit' => 'deg',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-dynamic-heading-part-2' => 'background-image: linear-gradient({{SIZE}}deg, {{part_2_grad_color1.VALUE}} {{part_2_grad_location1.SIZE}}%, {{part_2_grad_color2.VALUE}} {{part_2_grad_location2.SIZE}}%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; display: inline-block;',
+                    '{{WRAPPER}} .amna-dynamic-heading-part-2' => 'background-image: linear-gradient({{SIZE}}deg, {{part_2_grad_color1.VALUE}} {{part_2_grad_location1.SIZE}}%, {{part_2_grad_color2.VALUE}} {{part_2_grad_location2.SIZE}}%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;',
                 ],
                 'condition' => [
                     'part_2_color_type' => 'gradient',
@@ -822,7 +822,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
                     'unit' => 'deg',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-dynamic-heading-part-3' => 'background-image: linear-gradient({{SIZE}}deg, {{part_3_grad_color1.VALUE}} {{part_3_grad_location1.SIZE}}%, {{part_3_grad_color2.VALUE}} {{part_3_grad_location2.SIZE}}%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; display: inline-block;',
+                    '{{WRAPPER}} .amna-dynamic-heading-part-3' => 'background-image: linear-gradient({{SIZE}}deg, {{part_3_grad_color1.VALUE}} {{part_3_grad_location1.SIZE}}%, {{part_3_grad_color2.VALUE}} {{part_3_grad_location2.SIZE}}%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;',
                 ],
                 'condition' => [
                     'part_3_color_type' => 'gradient',

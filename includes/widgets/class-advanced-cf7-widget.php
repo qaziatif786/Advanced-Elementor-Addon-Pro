@@ -560,6 +560,8 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'px' => ['min' => 0, 'max' => 100],
                 ],
                 'selectors' => [
+                    '{{WRAPPER}} .amna-cf7-container label .amna-cf7-label-text' => 'margin-bottom: {{SIZE}}{{UNIT}} !important; display: block;',
+                    '{{WRAPPER}} .amna-cf7-container .amna-cf7-floating-label-active' => 'margin-bottom: {{SIZE}}{{UNIT}} !important; display: block;',
                     '{{WRAPPER}} .amna-cf7-container label' => 'margin-bottom: {{SIZE}}{{UNIT}};',
                     '{{WRAPPER}} .amna-cf7-container label span.wpcf7-form-control-wrap' => 'margin-top: {{SIZE}}{{UNIT}};',
                 ],
@@ -1691,6 +1693,49 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
         );
 
         $this->add_control(
+            'submit_type',
+            [
+                'label' => 'Submit Type',
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'default' => 'button',
+                'options' => [
+                    'button' => 'Default Button',
+                    'image' => 'Image Button',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'submit_image',
+            [
+                'label' => 'Choose Image',
+                'type' => \Elementor\Controls_Manager::MEDIA,
+                'condition' => [
+                    'submit_type' => 'image',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'submit_image_width',
+            [
+                'label' => 'Image Width',
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', '%', 'em'],
+                'range' => [
+                    'px' => ['min' => 10, 'max' => 1000],
+                    '%' => ['min' => 1, 'max' => 100],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .amna-cf7-container .wpcf7-submit img' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'submit_type' => 'image',
+                ],
+            ]
+        );
+
+        $this->add_control(
             'submit_width_type',
             [
                 'label' => 'Width',
@@ -1759,6 +1804,9 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'default' => \Elementor\Core\Kits\Documents\Tabs\Global_Typography::TYPOGRAPHY_ACCENT,
                 ],
                 'selector' => '{{WRAPPER}} .amna-cf7-container .wpcf7-submit',
+                'condition' => [
+                    'submit_type' => 'button',
+                ],
             ]
         );
 
@@ -1952,6 +2000,58 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 ],
                 'selectors' => [
                     '{{WRAPPER}} .amna-cf7-container .wpcf7-submit' => 'height: {{SIZE}}{{UNIT}}; line-height: {{SIZE}}{{UNIT}}; padding-top: 0 !important; padding-bottom: 0 !important;',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'submit_icon',
+            [
+                'label' => esc_html__( 'Icon', 'amna-core' ),
+                'type' => \Elementor\Controls_Manager::ICONS,
+                'separator' => 'before',
+                'condition' => [
+                    'submit_type' => 'button',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'submit_icon_position',
+            [
+                'label' => esc_html__( 'Icon Position', 'amna-core' ),
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'default' => 'left',
+                'options' => [
+                    'left' => esc_html__( 'Before', 'amna-core' ),
+                    'right' => esc_html__( 'After', 'amna-core' ),
+                ],
+                'condition' => [
+                    'submit_type' => 'button',
+                    'submit_icon[value]!' => '',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'submit_icon_spacing',
+            [
+                'label' => esc_html__( 'Icon Spacing', 'amna-core' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em', 'rem' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 50,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .amna-submit-icon-left' => 'margin-right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .amna-submit-icon-right' => 'margin-left: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'submit_type' => 'button',
+                    'submit_icon[value]!' => '',
                 ],
             ]
         );
@@ -2534,6 +2634,19 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             $container_classes[] = 'amna-cf7-stack-' . esc_attr($settings['mobile_stack_breakpoint']);
         }
 
+        // Submit Button Width Class
+        if (!empty($settings['submit_width_type'])) {
+            $container_classes[] = 'amna-cf7-submit-width-' . esc_attr($settings['submit_width_type']);
+        }
+
+        // Submit Button Type
+        if (!empty($settings['submit_type'])) {
+            $container_classes[] = 'amna-cf7-submit-type-' . esc_attr($settings['submit_type']);
+            if ($settings['submit_type'] === 'image' && !empty($settings['submit_image']['url'])) {
+                $container_classes[] = 'amna-cf7-submit-image';
+            }
+        }
+
         // Prepare Icon settings data
         $icon_settings = [];
         if (!empty($settings['enable_input_icons']) && $settings['enable_input_icons'] === 'yes') {
@@ -2546,6 +2659,20 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             ];
         }
 
+        $submit_image_url = '';
+        if (!empty($settings['submit_type']) && $settings['submit_type'] === 'image' && !empty($settings['submit_image']['url'])) {
+            $submit_image_url = $settings['submit_image']['url'];
+        }
+
+        $submit_icon_html = '';
+        $submit_icon_position = 'left';
+        if (!empty($settings['submit_type']) && $settings['submit_type'] === 'button') {
+            if (!empty($settings['submit_icon']['value'])) {
+                $submit_icon_html = $this->get_render_icon_html($settings['submit_icon']);
+                $submit_icon_position = !empty($settings['submit_icon_position']) ? $settings['submit_icon_position'] : 'left';
+            }
+        }
+
         // Outputs Form Wrapper
         echo '<div 
             class="' . esc_attr(implode(' ', $container_classes)) . '" 
@@ -2553,15 +2680,35 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             data-spinner-type="' . esc_attr($settings['spinner_type']) . '"
             data-loading-text="' . esc_attr($settings['submit_loading_text']) . '"';
 
+        if (!empty($submit_image_url)) {
+            echo ' data-submit-image-url="' . esc_url($submit_image_url) . '"';
+        }
+
+        if (!empty($submit_icon_html)) {
+            echo ' data-submit-icon="' . esc_attr($submit_icon_html) . '"';
+            echo ' data-submit-icon-position="' . esc_attr($submit_icon_position) . '"';
+        }
+
         if (!empty($icon_settings)) {
             echo ' data-icon-settings="' . esc_attr(wp_json_encode($icon_settings)) . '"';
         }
 
         echo '>';
 
+        // Disable Contact Form 7 autop filter to prevent auto-generated p/br tags
+        add_filter('wpcf7_autop_or_not', '__return_false');
+
         // Render the contact form
         $cf7_shortcode = '[contact-form-7 id="' . esc_attr($settings['cf7_form_id']) . '"]';
-        echo do_shortcode($cf7_shortcode);
+        $form_html = do_shortcode($cf7_shortcode);
+
+        // Restore default autop behavior
+        remove_filter('wpcf7_autop_or_not', '__return_false');
+
+        // Strip any remaining p tags from the output HTML
+        $form_html = preg_replace('/<\/?p[^>]*>/i', '', $form_html);
+
+        echo $form_html;
 
         echo '</div>';
     }

@@ -60,3 +60,41 @@
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
+
+/*
+|--------------------------------------------------------------------------
+| REPEATER TITLES CAPITALIZATION & ROW HIGHLIGHTING
+|--------------------------------------------------------------------------
+*/
+[class^="amna-repeater-title-"] {
+    font-size: 0 !important;
+}
+[class^="amna-repeater-title-"]::before {
+    font-size: 12px !important;
+}
+.amna-repeater-title-title::before { content: "Title"; }
+.amna-repeater-title-excerpt::before { content: "Excerpt"; }
+.amna-repeater-title-content::before { content: "Content"; }
+.amna-repeater-title-image::before { content: "Featured Image"; }
+.amna-repeater-title-date::before { content: "Date"; }
+.amna-repeater-title-reading_time::before { content: "Reading Time"; }
+.amna-repeater-title-category::before { content: "Category"; }
+.amna-repeater-title-custom_field::before { content: "Custom Field"; }
+.amna-repeater-title-rating::before { content: "Rating"; }
+.amna-repeater-title-button::before { content: "Button"; }
+.amna-repeater-title-custom_text::before { content: "Custom Text"; }
+.amna-repeater-title-container_start::before {
+    letter-spacing: 0.5px;
+    content: "Container Start";
+    background: #d4008e;
+    padding: 5px;
+    color: #fff;
+}
+.amna-repeater-title-container_end::before {
+    content: "Container End";
+    letter-spacing: 0.5px;
+   background: #d4008e;
+    padding: 5px;
+    color: #fff;
+}
+

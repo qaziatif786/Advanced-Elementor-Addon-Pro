@@ -39,9 +39,9 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
         */
 
         $this->start_controls_section(
-            'content_section',
+            'settings_section',
             [
-                'label' => 'Content',
+                'label' => 'Settings',
             ]
         );
 
@@ -95,6 +95,18 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 			'wp_font_family',
 
 			'wp_font_face',
+
+			'anonymous_post',
+
+			'anonymous-post',
+
+			'anonymous_posts',
+
+			'anonymous',
+
+			'elementor-hf',
+
+			'elementor_hf',
 		];
 
 		/*
@@ -121,6 +133,119 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
                 'default' => 'post',
             ]
         );
+
+		$categories = get_categories([
+			'hide_empty' => false,
+		]);
+
+		$category_options = [];
+
+		foreach ($categories as $category) {
+			$category_options[$category->slug] = $category->name;
+		}
+
+		$this->add_control(
+			'categories',
+			[
+				'label' => 'Filter by Categories',
+				'type' => \Elementor\Controls_Manager::SELECT2,
+				'options' => $category_options,
+				'multiple' => true,
+				'label_block' => true,
+				'condition' => [
+					'post_type' => 'post',
+				],
+			]
+		);
+
+		$this->add_control(
+			'exclude_categories',
+			[
+				'label' => 'Exclude Categories',
+				'type' => \Elementor\Controls_Manager::SELECT2,
+				'options' => $category_options,
+				'multiple' => true,
+				'label_block' => true,
+				'condition' => [
+					'post_type' => 'post',
+				],
+			]
+		);
+
+		$this->add_control(
+			'include_post_ids',
+			[
+				'label' => 'Include Post IDs',
+				'type' => \Elementor\Controls_Manager::TEXT,
+				'placeholder' => 'e.g. 12, 34, 56',
+				'label_block' => true,
+				'description' => 'Enter a comma-separated list of post IDs to include.',
+			]
+		);
+
+		$this->add_control(
+			'exclude_post_ids',
+			[
+				'label' => 'Exclude Post IDs',
+				'type' => \Elementor\Controls_Manager::TEXT,
+				'placeholder' => 'e.g. 12, 34, 56',
+				'label_block' => true,
+				'description' => 'Enter a comma-separated list of post IDs to exclude.',
+			]
+		);
+
+		$this->add_control(
+			'search_term',
+			[
+				'label' => 'Search Query',
+				'type' => \Elementor\Controls_Manager::TEXT,
+				'placeholder' => 'Search posts...',
+				'label_block' => true,
+				'description' => 'Retrieve posts matching the search query.',
+			]
+		);
+
+		$this->add_control(
+			'orderby',
+			[
+				'label' => 'Order By',
+				'type' => \Elementor\Controls_Manager::SELECT,
+				'default' => 'date',
+				'options' => [
+					'date' => 'Date',
+					'title' => 'Title',
+					'ID' => 'ID',
+					'menu_order' => 'Menu Order',
+					'rand' => 'Random',
+				],
+			]
+		);
+
+		$this->add_control(
+			'order',
+			[
+				'label' => 'Order',
+				'type' => \Elementor\Controls_Manager::SELECT,
+				'default' => 'DESC',
+				'options' => [
+					'ASC' => 'Ascending (ASC)',
+					'DESC' => 'Descending (DESC)',
+				],
+			]
+		);
+
+		$this->add_control(
+			'query_offset',
+			[
+				'label' => 'Offset',
+				'type' => \Elementor\Controls_Manager::NUMBER,
+				'default' => 0,
+				'min' => 0,
+				'description' => 'Number of post to displace or pass over.',
+			]
+		);
+
+
         /*
         
         |--------------------------------------------------------------------------
@@ -360,6 +485,21 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
+        $this->end_controls_section();
+
+        /*
+        |--------------------------------------------------------------------------
+        | CONTENT SECTION (REPEATER)
+        |--------------------------------------------------------------------------
+        */
+
+        $this->start_controls_section(
+            'content_section',
+            [
+                'label' => 'Content',
+            ]
+        );
+
         /*
         |--------------------------------------------------------------------------
         | REPEATER
@@ -383,16 +523,253 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
                 'options' => [
                     'title' => 'Title',
                     'excerpt' => 'Excerpt',
+                    'content' => 'Content',
                     'image' => 'Featured Image',
                     'date' => 'Date',
+                    'reading_time' => 'Reading Time',
 					'category' => 'Category',
                     'custom_field' => 'Custom Field',
                     'rating' => 'Rating',
                     'button' => 'Button',
                     'custom_text' => 'Custom Text',
+                    'container_start' => 'Container Start',
+                    'container_end' => 'Container End',
                 ],
             ]
         );
+
+		$repeater->add_control(
+			'container_direction',
+			[
+				'label' => 'Direction',
+				'type' => \Elementor\Controls_Manager::SELECT,
+				'default' => 'column',
+				'options' => [
+					'row' => 'Horizontal (Row)',
+					'column' => 'Vertical (Column)',
+				],
+				'condition' => [
+					'item_type' => 'container_start',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'container_align',
+			[
+				'label' => 'Align Items',
+				'type' => \Elementor\Controls_Manager::SELECT,
+				'default' => 'stretch',
+				'options' => [
+					'flex-start' => 'Start (Top/Left)',
+					'center' => 'Center',
+					'flex-end' => 'End (Bottom/Right)',
+					'stretch' => 'Stretch',
+				],
+				'condition' => [
+					'item_type' => 'container_start',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'container_justify',
+			[
+				'label' => 'Justify Content',
+				'type' => \Elementor\Controls_Manager::SELECT,
+				'default' => 'flex-start',
+				'options' => [
+					'flex-start' => 'Start',
+					'center' => 'Center',
+					'flex-end' => 'End',
+					'space-between' => 'Space Between',
+					'space-around' => 'Space Around',
+				],
+				'condition' => [
+					'item_type' => 'container_start',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'container_gap',
+			[
+				'label' => 'Gap (px)',
+				'type' => \Elementor\Controls_Manager::NUMBER,
+				'default' => 10,
+				'condition' => [
+					'item_type' => 'container_start',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'container_width',
+			[
+				'label' => 'Width (e.g. 50%, 300px)',
+				'type' => \Elementor\Controls_Manager::TEXT,
+				'placeholder' => '100%',
+				'condition' => [
+					'item_type' => 'container_start',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'container_padding',
+			[
+				'label' => 'Padding',
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', '%', 'em', 'rem', 'auto'],
+				'condition' => [
+					'item_type' => 'container_start',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'container_bg',
+			[
+				'label' => 'Background Color',
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'condition' => [
+					'item_type' => 'container_start',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'container_border_style',
+			[
+				'label' => 'Border Style',
+				'type' => \Elementor\Controls_Manager::SELECT,
+				'default' => 'none',
+				'options' => [
+					'none' => 'None',
+					'solid' => 'Solid',
+					'double' => 'Double',
+					'dotted' => 'Dotted',
+					'dashed' => 'Dashed',
+				],
+				'condition' => [
+					'item_type' => 'container_start',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'container_border_width',
+			[
+				'label' => 'Border Width',
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', '%', 'em', 'rem'],
+				'condition' => [
+					'item_type' => 'container_start',
+					'container_border_style!' => 'none',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'container_border_color',
+			[
+				'label' => 'Border Color',
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'condition' => [
+					'item_type' => 'container_start',
+					'container_border_style!' => 'none',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'container_border_radius',
+			[
+				'label' => 'Border Radius',
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', '%', 'em', 'rem'],
+				'condition' => [
+					'item_type' => 'container_start',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'container_margin',
+			[
+				'label' => 'Margin',
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', '%', 'em', 'rem', 'auto'],
+				'condition' => [
+					'item_type' => 'container_start',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'position',
+			[
+				'label' => 'Position',
+				'type' => \Elementor\Controls_Manager::SELECT,
+				'default' => 'static',
+				'options' => [
+					'static' => 'Default (Static)',
+					'relative' => 'Relative',
+					'absolute' => 'Absolute',
+				],
+				'condition' => [
+					'item_type!' => 'container_end',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'pos_top',
+			[
+				'label' => 'Top Offset',
+				'type' => \Elementor\Controls_Manager::TEXT,
+				'placeholder' => 'e.g. 20px, 10%, auto',
+				'condition' => [
+					'position' => 'absolute',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'pos_bottom',
+			[
+				'label' => 'Bottom Offset',
+				'type' => \Elementor\Controls_Manager::TEXT,
+				'placeholder' => 'e.g. 20px, auto',
+				'condition' => [
+					'position' => 'absolute',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'pos_left',
+			[
+				'label' => 'Left Offset',
+				'type' => \Elementor\Controls_Manager::TEXT,
+				'placeholder' => 'e.g. 20px, auto',
+				'condition' => [
+					'position' => 'absolute',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'pos_right',
+			[
+				'label' => 'Right Offset',
+				'type' => \Elementor\Controls_Manager::TEXT,
+				'placeholder' => 'e.g. 20px, auto',
+				'condition' => [
+					'position' => 'absolute',
+				],
+			]
+		);
 
         /*
         |--------------------------------------------------------------------------
@@ -440,6 +817,59 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
             ]
         );
 
+		$repeater->add_control(
+			'reading_time_prefix',
+			[
+				'label' => 'Prefix',
+				'type' => \Elementor\Controls_Manager::TEXT,
+				'default' => '',
+				'placeholder' => 'e.g. Reading Time: ',
+				'condition' => [
+					'item_type' => 'reading_time',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'reading_time_suffix',
+			[
+				'label' => 'Suffix',
+				'type' => \Elementor\Controls_Manager::TEXT,
+				'default' => ' min read',
+				'placeholder' => 'e.g. min read',
+				'condition' => [
+					'item_type' => 'reading_time',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'reading_time_icon',
+			[
+				'label' => 'Reading Time Icon',
+				'type' => \Elementor\Controls_Manager::ICONS,
+				'condition' => [
+					'item_type' => 'reading_time',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'reading_time_icon_position',
+			[
+				'label' => 'Icon Position',
+				'type' => \Elementor\Controls_Manager::SELECT,
+				'default' => 'left',
+				'options' => [
+					'left' => 'Before',
+					'right' => 'After',
+				],
+				'condition' => [
+					'item_type' => 'reading_time',
+				],
+			]
+		);
+
         /*
         |--------------------------------------------------------------------------
         | EXCERPT LENGTH
@@ -472,11 +902,38 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
                 'default' => 'F j, Y',
                 'options' => [
                     'F j, Y' => 'January 1, 2025',
-                    'F Y' => 'January 2025',
+					'F Y' => 'January 2025',
                     'F' => 'January',
                     'Y' => '2025',
                     'd/m/Y' => '01/01/2025',
                     'm/d/Y' => '01/01/2025',
+                ],
+                'condition' => [
+                    'item_type' => 'date',
+                ],
+            ]
+        );
+
+        $repeater->add_control(
+            'date_icon',
+            [
+                'label' => 'Date Icon',
+                'type' => \Elementor\Controls_Manager::ICONS,
+                'condition' => [
+                    'item_type' => 'date',
+                ],
+            ]
+        );
+
+        $repeater->add_control(
+            'date_icon_position',
+            [
+                'label' => 'Icon Position',
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'default' => 'left',
+                'options' => [
+                    'left' => 'Before',
+                    'right' => 'After',
                 ],
                 'condition' => [
                     'item_type' => 'date',
@@ -609,7 +1066,7 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
                 'label' => 'Content Items',
                 'type' => \Elementor\Controls_Manager::REPEATER,
                 'fields' => $repeater->get_controls(),
-                'title_field' => '{{{ item_type }}}',
+                'title_field' => '<span class="amna-repeater-title-{{{ item_type }}}">{{{ item_type }}}</span>',
             ]
         );
 
@@ -630,6 +1087,8 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
         Amna_Core_Style_Controls::register_excerpt_controls($this);
 		
 		Amna_Core_Style_Controls::register_date_controls($this);
+
+		Amna_Core_Style_Controls::register_reading_time_controls($this);
 		
 		Amna_Core_Style_Controls::register_category_controls($this);
 
@@ -650,15 +1109,71 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 
 		$settings = $this->get_settings_for_display();
 
+
+
 		$paged = isset($_GET['amna_page'])
 		? absint($_GET['amna_page'])
 		: 1;
 
-		$query = new WP_Query([
+		$query_args = [
 			'post_type' => $settings['post_type'],
 			'posts_per_page' => $settings['posts_per_page'],
 			'paged' => $paged,
-		]);
+		];
+
+		if (!empty($settings['query_offset'])) {
+			$offset = intval($settings['query_offset']);
+			if ($paged > 1) {
+				$query_args['offset'] = $offset + ( ($paged - 1) * intval($settings['posts_per_page']) );
+			} else {
+				$query_args['offset'] = $offset;
+			}
+		}
+
+		if (!empty($settings['orderby'])) {
+			$query_args['orderby'] = $settings['orderby'];
+		}
+
+		if (!empty($settings['order'])) {
+			$query_args['order'] = $settings['order'];
+		}
+
+		if ($settings['post_type'] === 'post' && !empty($settings['categories'])) {
+			$query_args['category_name'] = implode(',', $settings['categories']);
+		}
+
+		if ($settings['post_type'] === 'post' && !empty($settings['exclude_categories'])) {
+			if (!isset($query_args['tax_query'])) {
+				$query_args['tax_query'] = [];
+			}
+			$query_args['tax_query'][] = [
+				'taxonomy' => 'category',
+				'field'    => 'slug',
+				'terms'    => $settings['exclude_categories'],
+				'operator' => 'NOT IN',
+			];
+		}
+
+		if (!empty($settings['include_post_ids'])) {
+			$include_ids = array_filter(array_map('intval', explode(',', $settings['include_post_ids'])));
+			if (!empty($include_ids)) {
+				$query_args['post__in'] = $include_ids;
+			}
+		}
+
+		if (!empty($settings['exclude_post_ids'])) {
+			$exclude_ids = array_filter(array_map('intval', explode(',', $settings['exclude_post_ids'])));
+			if (!empty($exclude_ids)) {
+				$query_args['post__not_in'] = $exclude_ids;
+			}
+		}
+
+		if (!empty($settings['search_term'])) {
+			$query_args['s'] = $settings['search_term'];
+		}
+
+		$query = new WP_Query($query_args);
+
 
 		if (!$query->have_posts()) {
 			return;
@@ -723,12 +1238,34 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 			echo '<div class="amna-core-card">';
 
 			$content_open = false;
+			$open_containers_count = 0;
 
 			foreach ($settings['content_items'] as $item) {
 
 				$custom_class = !empty($item['custom_class'])
 					? $item['custom_class']
 					: '';
+
+				$item_style = '';
+				if (!empty($item['position']) && $item['position'] !== 'static') {
+					$item_style .= 'position: ' . esc_attr($item['position']) . ';';
+					if ($item['position'] === 'absolute') {
+						$item_style .= 'z-index: 10;';
+						if (isset($item['pos_top']) && $item['pos_top'] !== '') {
+							$item_style .= 'top: ' . esc_attr($item['pos_top']) . ';';
+						}
+						if (isset($item['pos_bottom']) && $item['pos_bottom'] !== '') {
+							$item_style .= 'bottom: ' . esc_attr($item['pos_bottom']) . ';';
+						}
+						if (isset($item['pos_left']) && $item['pos_left'] !== '') {
+							$item_style .= 'left: ' . esc_attr($item['pos_left']) . ';';
+						}
+						if (isset($item['pos_right']) && $item['pos_right'] !== '') {
+							$item_style .= 'right: ' . esc_attr($item['pos_right']) . ';';
+						}
+					}
+				}
+				$style_attr = !empty($item_style) ? ' style="' . $item_style . '"' : '';
 				
 				/*
 				|--------------------------------------------------------------------------
@@ -757,6 +1294,113 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 
 				switch ($item['item_type']) {
 
+					case 'container_start':
+						$dir = !empty($item['container_direction']) ? $item['container_direction'] : 'column';
+						$align = !empty($item['container_align']) ? $item['container_align'] : 'stretch';
+						$justify = !empty($item['container_justify']) ? $item['container_justify'] : 'flex-start';
+						$gap = isset($item['container_gap']) ? intval($item['container_gap']) : 10;
+						$width = !empty($item['container_width']) ? $item['container_width'] : '';
+						$padding = !empty($item['container_padding']) ? $item['container_padding'] : [];
+						$bg = !empty($item['container_bg']) ? $item['container_bg'] : '';
+						$border_style = !empty($item['container_border_style']) ? $item['container_border_style'] : 'none';
+						$border_width = !empty($item['container_border_width']) ? $item['container_border_width'] : [];
+						$border_color = !empty($item['container_border_color']) ? $item['container_border_color'] : '';
+						$border_radius = !empty($item['container_border_radius']) ? $item['container_border_radius'] : [];
+						$margin = !empty($item['container_margin']) ? $item['container_margin'] : [];
+
+						$container_style = 'display: flex; box-sizing: border-box; max-width: 100%;';
+						$container_style .= 'flex-direction: ' . esc_attr($dir) . ';';
+						$container_style .= 'align-items: ' . esc_attr($align) . ';';
+						$container_style .= 'justify-content: ' . esc_attr($justify) . ';';
+						$container_style .= 'gap: ' . esc_attr($gap) . 'px;';
+						
+						if ($width) {
+							$container_style .= 'width: ' . esc_attr($width) . ';';
+							if ($width !== 'auto' && strpos($width, '%') === false) {
+								$container_style .= 'flex: 0 0 ' . esc_attr($width) . ';';
+							}
+						}
+						if (!empty($padding) && is_array($padding)) {
+							if (isset($padding['top']) && $padding['top'] !== '') {
+								$container_style .= 'padding-top: ' . esc_attr($padding['top'] . $padding['unit']) . ';';
+							}
+							if (isset($padding['right']) && $padding['right'] !== '') {
+								$container_style .= 'padding-right: ' . esc_attr($padding['right'] . $padding['unit']) . ';';
+							}
+							if (isset($padding['bottom']) && $padding['bottom'] !== '') {
+								$container_style .= 'padding-bottom: ' . esc_attr($padding['bottom'] . $padding['unit']) . ';';
+							}
+							if (isset($padding['left']) && $padding['left'] !== '') {
+								$container_style .= 'padding-left: ' . esc_attr($padding['left'] . $padding['unit']) . ';';
+							}
+						}
+						if ($bg) {
+							$container_style .= 'background-color: ' . esc_attr($bg) . ';';
+						}
+						if ($border_style !== 'none') {
+							$container_style .= 'border-style: ' . esc_attr($border_style) . ';';
+							if (!empty($border_width) && is_array($border_width)) {
+								if (isset($border_width['top']) && $border_width['top'] !== '') {
+									$container_style .= 'border-top-width: ' . esc_attr($border_width['top'] . $border_width['unit']) . ';';
+								}
+								if (isset($border_width['right']) && $border_width['right'] !== '') {
+									$container_style .= 'border-right-width: ' . esc_attr($border_width['right'] . $border_width['unit']) . ';';
+								}
+								if (isset($border_width['bottom']) && $border_width['bottom'] !== '') {
+									$container_style .= 'border-bottom-width: ' . esc_attr($border_width['bottom'] . $border_width['unit']) . ';';
+								}
+								if (isset($border_width['left']) && $border_width['left'] !== '') {
+									$container_style .= 'border-left-width: ' . esc_attr($border_width['left'] . $border_width['unit']) . ';';
+								}
+							}
+							if ($border_color) {
+								$container_style .= 'border-color: ' . esc_attr($border_color) . ';';
+							}
+						}
+						if (!empty($border_radius) && is_array($border_radius)) {
+							if (isset($border_radius['top']) && $border_radius['top'] !== '') {
+								$container_style .= 'border-top-left-radius: ' . esc_attr($border_radius['top'] . $border_radius['unit']) . ';';
+							}
+							if (isset($border_radius['right']) && $border_radius['right'] !== '') {
+								$container_style .= 'border-top-right-radius: ' . esc_attr($border_radius['right'] . $border_radius['unit']) . ';';
+							}
+							if (isset($border_radius['bottom']) && $border_radius['bottom'] !== '') {
+								$container_style .= 'border-bottom-right-radius: ' . esc_attr($border_radius['bottom'] . $border_radius['unit']) . ';';
+							}
+							if (isset($border_radius['left']) && $border_radius['left'] !== '') {
+								$container_style .= 'border-bottom-left-radius: ' . esc_attr($border_radius['left'] . $border_radius['unit']) . ';';
+							}
+						}
+						if (!empty($margin) && is_array($margin)) {
+							if (isset($margin['top']) && $margin['top'] !== '') {
+								$container_style .= 'margin-top: ' . esc_attr($margin['top'] . $margin['unit']) . ';';
+							}
+							if (isset($margin['right']) && $margin['right'] !== '') {
+								$container_style .= 'margin-right: ' . esc_attr($margin['right'] . $margin['unit']) . ';';
+							}
+							if (isset($margin['bottom']) && $margin['bottom'] !== '') {
+								$container_style .= 'margin-bottom: ' . esc_attr($margin['bottom'] . $margin['unit']) . ';';
+							}
+							if (isset($margin['left']) && $margin['left'] !== '') {
+								$container_style .= 'margin-left: ' . esc_attr($margin['left'] . $margin['unit']) . ';';
+							}
+						}
+
+						if (!empty($item_style)) {
+							$container_style .= $item_style;
+						}
+
+						echo '<div class="amna-core-container ' . esc_attr($custom_class) . '" style="' . esc_attr($container_style) . '">';
+						$open_containers_count++;
+					break;
+
+					case 'container_end':
+						if ($open_containers_count > 0) {
+							echo '</div>';
+							$open_containers_count--;
+						}
+					break;
+
 					/*
 					|--------------------------------------------------------------------------
 					| TITLE
@@ -764,6 +1408,8 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 					*/
 
 					case 'title':
+
+						echo '<div class="amna-core-title-wrap"' . $style_attr . '>';
 
 						echo $link_start;
 
@@ -775,6 +1421,8 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 
 						echo $link_end;
 
+						echo '</div>';
+
 					break;
 
 					/*
@@ -785,18 +1433,24 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 
 					case 'image':
 
+						echo '<div class="amna-core-image-wrap"' . $style_attr . '>';
+
+						echo $link_start;
+
+						echo '<div class="amna-core-image ' . esc_attr($custom_class) . '">';
+
 						if (has_post_thumbnail()) {
-
-							echo $link_start;
-
-							echo '<div class="amna-core-image ' . esc_attr($custom_class) . '">';
-
 							the_post_thumbnail($settings['image_size']);
-
-							echo '</div>';
-
-							echo $link_end;
+						} else {
+							$placeholder_url = \Elementor\Utils::get_placeholder_image_src();
+							echo '<img src="' . esc_url($placeholder_url) . '" alt="' . esc_attr(get_the_title()) . '" class="amna-core-image-placeholder" />';
 						}
+
+						echo '</div>';
+
+						echo $link_end;
+
+						echo '</div>';
 
 					break;
 
@@ -810,12 +1464,40 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 
 						$excerpt = wp_trim_words(
 							get_the_excerpt(),
-							$item['excerpt_length']
+							$item['excerpt_length'],
+							''
 						);
+
+						echo '<div class="amna-core-excerpt-wrap"' . $style_attr . '>';
 
 						echo '<div class="amna-core-excerpt ' . esc_attr($custom_class) . '">';
 
 						echo esc_html($excerpt);
+
+						if (!empty($item['excerpt_more_text'])) {
+							$more_text = esc_html($item['excerpt_more_text']);
+							if (!empty($item['excerpt_more_link']) && 'yes' === $item['excerpt_more_link']) {
+								echo ' <a href="' . esc_url(get_permalink()) . '" class="amna-core-excerpt-more">' . $more_text . '</a>';
+							} else {
+								echo ' <span class="amna-core-excerpt-more">' . $more_text . '</span>';
+							}
+						}
+
+						echo '</div>';
+
+						echo '</div>';
+
+					break;
+
+					case 'content':
+
+						echo '<div class="amna-core-post-content-wrap"' . $style_attr . '>';
+
+						echo '<div class="amna-core-post-content ' . esc_attr($custom_class) . '">';
+
+						the_content();
+
+						echo '</div>';
 
 						echo '</div>';
 
@@ -829,9 +1511,61 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 
 					case 'date':
 
+						echo '<div class="amna-core-date-wrap"' . $style_attr . '>';
+
 						echo '<div class="amna-core-date ' . esc_attr($custom_class) . '">';
 
+						if (!empty($item['date_icon']['value']) && (empty($item['date_icon_position']) || $item['date_icon_position'] === 'left')) {
+							\Elementor\Icons_Manager::render_icon($item['date_icon'], [ 'aria-hidden' => 'true', 'class' => 'amna-date-icon-left' ]);
+							echo ' ';
+						}
+
 						echo get_the_date($item['date_format']);
+
+						if (!empty($item['date_icon']['value']) && !empty($item['date_icon_position']) && $item['date_icon_position'] === 'right') {
+							echo ' ';
+							\Elementor\Icons_Manager::render_icon($item['date_icon'], [ 'aria-hidden' => 'true', 'class' => 'amna-date-icon-right' ]);
+						}
+
+						echo '</div>';
+
+						echo '</div>';
+
+					break;
+
+					/*
+					|--------------------------------------------------------------------------
+					| READING TIME
+					|--------------------------------------------------------------------------
+					*/
+
+					case 'reading_time':
+
+						echo '<div class="amna-core-reading-time-wrap"' . $style_attr . '>';
+
+						echo '<div class="amna-core-reading-time ' . esc_attr($custom_class) . '">';
+
+						if (!empty($item['reading_time_icon']['value']) && (empty($item['reading_time_icon_position']) || $item['reading_time_icon_position'] === 'left')) {
+							\Elementor\Icons_Manager::render_icon($item['reading_time_icon'], [ 'aria-hidden' => 'true', 'class' => 'amna-reading-time-icon-left' ]);
+							echo ' ';
+						}
+
+						$content = get_post_field('post_content', get_the_ID());
+						$clean_content = strip_tags(strip_shortcodes($content));
+						$word_count = str_word_count($clean_content);
+						$reading_time = ceil($word_count / 200);
+
+						$prefix = isset($item['reading_time_prefix']) ? $item['reading_time_prefix'] : '';
+						$suffix = isset($item['reading_time_suffix']) ? $item['reading_time_suffix'] : ' min read';
+
+						echo esc_html($prefix . $reading_time . $suffix);
+
+						if (!empty($item['reading_time_icon']['value']) && !empty($item['reading_time_icon_position']) && $item['reading_time_icon_position'] === 'right') {
+							echo ' ';
+							\Elementor\Icons_Manager::render_icon($item['reading_time_icon'], [ 'aria-hidden' => 'true', 'class' => 'amna-reading-time-icon-right' ]);
+						}
+
+						echo '</div>';
 
 						echo '</div>';
 
@@ -852,6 +1586,8 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 						$terms = get_the_terms(get_the_ID(), $taxonomy);
 
 						if ($terms && !is_wp_error($terms)) {
+
+							echo '<div class="amna-core-category-wrap"' . $style_attr . '>';
 
 							echo '<div class="amna-core-category ' . esc_attr($custom_class) . '">';
 
@@ -875,9 +1611,11 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 
 								if ($index !== array_key_last($terms)) {
 
-									echo ', ';
+									echo '<span class="amna-core-category-separator">, </span>';
 								}
 							}
+
+							echo '</div>';
 
 							echo '</div>';
 						}
@@ -900,9 +1638,13 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 
 						if ($value) {
 
+							echo '<div class="amna-core-meta-item-wrap"' . $style_attr . '>';
+
 							echo '<div class="amna-core-meta-item ' . esc_attr($custom_class) . '">';
 
 							echo esc_html($value);
+
+							echo '</div>';
 
 							echo '</div>';
 						}
@@ -925,6 +1667,8 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 
 						if ($rating) {
 
+							echo '<div class="amna-core-rating-wrap"' . $style_attr . '>';
+
 							echo '<div class="amna-core-rating ' . esc_attr($custom_class) . '">';
 
 							for ($i = 1; $i <= 5; $i++) {
@@ -940,6 +1684,8 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 							}
 
 							echo '</div>';
+
+							echo '</div>';
 						}
 
 					break;
@@ -951,6 +1697,8 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 					*/
 
 					case 'button':
+
+						echo '<div class="amna-core-button-wrap"' . $style_attr . '>';
 
 						echo '<a href="' . get_permalink() . '" class="amna-core-button ' . esc_attr($custom_class) . '">';
 
@@ -996,6 +1744,8 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 
 						echo '</a>';
 
+						echo '</div>';
+
 					break;
 
 					/*
@@ -1006,14 +1756,23 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 
 					case 'custom_text':
 
+						echo '<div class="amna-core-custom-text-wrap"' . $style_attr . '>';
+
 						echo '<div class="amna-core-custom-text ' . esc_attr($custom_class) . '">';
 
 						echo wp_kses_post($item['custom_text']);
 
 						echo '</div>';
 
+						echo '</div>';
+
 					break;
 				}
+			}
+
+			while ($open_containers_count > 0) {
+				echo '</div>';
+				$open_containers_count--;
 			}
 			
 			if ($content_open) {

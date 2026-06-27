@@ -320,21 +320,7 @@
                                               elementor.widgetsCache[widgetType].support_atomic_repeaters);
                                               
                             if (isAtomic) {
-                                try {
-                                    const models = container.model.get('elements').models;
-                                    const children = container.view.children;
-                                    const updatedViews = {};
-                                    models.forEach((model, idx) => {
-                                        const view = children.findByModel(model);
-                                        if (view) {
-                                            view._index = idx;
-                                            updatedViews[view.cid] = view;
-                                        }
-                                    });
-                                    container.view.children._views = updatedViews;
-                                } catch (err) {
-                                    console.error('Amna Core: failed to sort views in duplicate hook:', err);
-                                }
+
                                 
                                 const dispatchEvent = (resolvedContainer) => {
                                     if (!elementor.$preview || !elementor.$preview[0] || !elementor.$preview[0].contentWindow) {
@@ -851,14 +837,14 @@
                         });
                     }
 
-                    // Listen to 'add'/'change' events to sync slide IDs
+                    // Listen to structural events only to prevent performance lag when editing slide contents
                     if (slides && typeof slides.on === 'function') {
-                        this.listenTo(slides, 'add reset change update', debouncedSync);
+                        this.listenTo(slides, 'add remove reset sort update', debouncedSync);
                     }
 
-                    // Listen to container children collection events (add/reset/update) to sync IDs
+                    // Listen to container children collection structural events only
                     if (container.children && typeof container.children.on === 'function') {
-                        this.listenTo(container.children, 'add reset update', debouncedSync);
+                        this.listenTo(container.children, 'add remove reset sort update', debouncedSync);
                     }
 
                     // Run initial sync & sort

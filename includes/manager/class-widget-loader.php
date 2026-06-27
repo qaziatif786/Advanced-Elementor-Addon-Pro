@@ -49,6 +49,7 @@ class Amna_Core_Widget_Loader {
         require_once AMNA_CORE_PATH . 'includes/widgets/class-advanced-dynamic-carousel-widget.php';
         require_once AMNA_CORE_PATH . 'includes/widgets/class-advanced-cf7-widget.php';
         require_once AMNA_CORE_PATH . 'includes/widgets/class-dynamic-heading-widget.php';
+        require_once AMNA_CORE_PATH . 'includes/widgets/class-timeline-widget.php';
 
         $widgets_manager->register(
 			new \Amna_Core_Dynamic_Post_Grid_Widget()
@@ -68,6 +69,10 @@ class Amna_Core_Widget_Loader {
 
 		$widgets_manager->register(
 			new \Amna_Core_Dynamic_Heading_Widget()
+		);
+
+		$widgets_manager->register(
+			new \Amna_Core_Timeline_Widget()
 		);
     }
 }

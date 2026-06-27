@@ -21,6 +21,44 @@ class Amna_Core_Style_Controls {
                 'tab' => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
+
+		$widget->add_control(
+			'card_layout_direction',
+			[
+				'label' => 'Card Orientation',
+				'type' => \Elementor\Controls_Manager::SELECT,
+				'default' => 'vertical',
+				'options' => [
+					'vertical' => 'Vertical (Stacked)',
+					'horizontal' => 'Horizontal (Side-by-Side)',
+				],
+				'prefix_class' => 'amna-card-dir-',
+			]
+		);
+
+		$widget->add_responsive_control(
+			'card_horizontal_image_width',
+			[
+				'label' => 'Image Width (%)',
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'default' => [
+					'size' => 45,
+					'unit' => '%',
+				],
+				'range' => [
+					'%' => [
+						'min' => 10,
+						'max' => 90,
+					],
+				],
+				'condition' => [
+					'card_layout_direction' => 'horizontal',
+				],
+				'selectors' => [
+					'{{WRAPPER}}.amna-card-dir-horizontal .amna-core-image-wrap' => 'flex: 0 0 {{SIZE}}% !important; width: {{SIZE}}% !important;',
+				],
+			]
+		);
 		
 		/*
 		|--------------------------------------------------------------------------
@@ -1100,6 +1138,72 @@ class Amna_Core_Style_Controls {
 
 		$widget->end_controls_section();
 	}
+
+	public static function register_reading_time_controls($widget) {
+
+		$widget->start_controls_section(
+			'reading_time_style_section',
+			[
+				'label' => 'Reading Time',
+				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$widget->add_group_control(
+			\Elementor\Group_Control_Typography::get_type(),
+			[
+				'name' => 'reading_time_typography',
+				'selector' => '{{WRAPPER}} .amna-core-reading-time',
+			]
+		);
+
+		$widget->add_control(
+			'reading_time_color',
+			[
+				'label' => 'Color',
+				'type' => \Elementor\Controls_Manager::COLOR,
+
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-reading-time' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$widget->add_control(
+			'reading_time_hover_color',
+			[
+				'label' => 'Hover Color',
+				'type' => \Elementor\Controls_Manager::COLOR,
+
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-reading-time:hover' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$widget->add_responsive_control(
+			'reading_time_gap',
+			[
+				'label' => 'Bottom Gap',
+				'type' => \Elementor\Controls_Manager::SLIDER,
+
+				'size_units' => ['px'],
+
+				'range' => [
+					'px' => [
+						'min' => 0,
+						'max' => 100,
+					],
+				],
+
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-reading-time' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$widget->end_controls_section();
+	}
 	
 	/*
 |--------------------------------------------------------------------------
@@ -1109,95 +1213,219 @@ class Amna_Core_Style_Controls {
 
 public static function register_category_controls($widget) {
 
-    $widget->start_controls_section(
-        'category_style_section',
-        [
-            'label' => 'Category',
-            'tab' => \Elementor\Controls_Manager::TAB_STYLE,
-        ]
-    );
+		$widget->start_controls_section(
+			'category_style_section',
+			[
+				'label' => 'Category',
+				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
 
-    /*
-    |--------------------------------------------------------------------------
-    | COLOR
-    |--------------------------------------------------------------------------
-    */
+		/*
+		|--------------------------------------------------------------------------
+		| STYLE PRESET
+		|--------------------------------------------------------------------------
+		*/
 
-    $widget->add_control(
-        'category_color',
-        [
-            'label' => 'Color',
-            'type' => \Elementor\Controls_Manager::COLOR,
+		$widget->add_control(
+			'category_style_preset',
+			[
+				'label' => 'Style Preset',
+				'type' => \Elementor\Controls_Manager::SELECT,
+				'default' => 'inline',
+				'options' => [
+					'inline' => 'Inline (Text)',
+					'badge' => 'Badge (Pill)',
+				],
+				'prefix_class' => 'amna-category-style-',
+			]
+		);
 
-            'selectors' => [
-                '{{WRAPPER}} .amna-core-category-item' =>
-                    'color: {{VALUE}};',
-            ],
-        ]
-    );
+		/*
+		|--------------------------------------------------------------------------
+		| COLOR
+		|--------------------------------------------------------------------------
+		*/
 
-    /*
-    |--------------------------------------------------------------------------
-    | HOVER COLOR
-    |--------------------------------------------------------------------------
-    */
+		$widget->add_control(
+			'category_color',
+			[
+				'label' => 'Color',
+				'type' => \Elementor\Controls_Manager::COLOR,
 
-    $widget->add_control(
-        'category_hover_color',
-        [
-            'label' => 'Hover Color',
-            'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-category-item' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .amna-core-category-item a' => 'color: {{VALUE}};',
+				],
+			]
+		);
 
-            'selectors' => [
-                '{{WRAPPER}} .amna-core-category-item:hover' =>
-                    'color: {{VALUE}};',
-            ],
-        ]
-    );
+		/*
+		|--------------------------------------------------------------------------
+		| HOVER COLOR
+		|--------------------------------------------------------------------------
+		*/
 
-    /*
-    |--------------------------------------------------------------------------
-    | TYPOGRAPHY
-    |--------------------------------------------------------------------------
-    */
+		$widget->add_control(
+			'category_hover_color',
+			[
+				'label' => 'Hover Color',
+				'type' => \Elementor\Controls_Manager::COLOR,
 
-    $widget->add_group_control(
-        \Elementor\Group_Control_Typography::get_type(),
-        [
-            'name' => 'category_typography',
-            'selector' => '{{WRAPPER}} .amna-core-category-item',
-        ]
-    );
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-category-item:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .amna-core-category-item:hover a' => 'color: {{VALUE}};',
+				],
+			]
+		);
 
-    /*
-    |--------------------------------------------------------------------------
-    | GAP
-    |--------------------------------------------------------------------------
-    */
+		/*
+		|--------------------------------------------------------------------------
+		| BACKGROUND COLOR
+		|--------------------------------------------------------------------------
+		*/
 
-    $widget->add_responsive_control(
-        'category_gap',
-        [
-            'label' => 'Bottom Gap',
-            'type' => \Elementor\Controls_Manager::SLIDER,
+		$widget->add_control(
+			'category_bg_color',
+			[
+				'label' => 'Background Color',
+				'type' => \Elementor\Controls_Manager::COLOR,
 
-            'size_units' => ['px'],
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-category-item' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
 
-            'range' => [
-                'px' => [
-                    'min' => 0,
-                    'max' => 100,
-                ],
-            ],
+		/*
+		|--------------------------------------------------------------------------
+		| HOVER BACKGROUND COLOR
+		|--------------------------------------------------------------------------
+		*/
 
-            'selectors' => [
-                '{{WRAPPER}} .amna-core-category' =>
-                    'margin-bottom: {{SIZE}}{{UNIT}};',
-            ],
-        ]
-    );
+		$widget->add_control(
+			'category_hover_bg_color',
+			[
+				'label' => 'Hover Background Color',
+				'type' => \Elementor\Controls_Manager::COLOR,
 
-    $widget->end_controls_section();
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-category-item:hover' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		/*
+		|--------------------------------------------------------------------------
+		| TYPOGRAPHY
+		|--------------------------------------------------------------------------
+		*/
+
+		$widget->add_group_control(
+			\Elementor\Group_Control_Typography::get_type(),
+			[
+				'name' => 'category_typography',
+				'selector' => '{{WRAPPER}} .amna-core-category-item',
+			]
+		);
+
+		/*
+		|--------------------------------------------------------------------------
+		| BORDER
+		|--------------------------------------------------------------------------
+		*/
+
+		$widget->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name' => 'category_border',
+				'selector' => '{{WRAPPER}} .amna-core-category-item',
+			]
+		);
+
+		/*
+		|--------------------------------------------------------------------------
+		| HOVER BORDER COLOR
+		|--------------------------------------------------------------------------
+		*/
+
+		$widget->add_control(
+			'category_hover_border_color',
+			[
+				'label' => 'Hover Border Color',
+				'type' => \Elementor\Controls_Manager::COLOR,
+
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-category-item:hover' => 'border-color: {{VALUE}};',
+				],
+			]
+		);
+
+		/*
+		|--------------------------------------------------------------------------
+		| PADDING
+		|--------------------------------------------------------------------------
+		*/
+
+		$widget->add_responsive_control(
+			'category_padding',
+			[
+				'label' => 'Padding',
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-category-item' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		/*
+		|--------------------------------------------------------------------------
+		| BORDER RADIUS
+		|--------------------------------------------------------------------------
+		*/
+
+		$widget->add_responsive_control(
+			'category_border_radius',
+			[
+				'label' => 'Border Radius',
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-category-item' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		/*
+		|--------------------------------------------------------------------------
+		| GAP
+		|--------------------------------------------------------------------------
+		*/
+
+		$widget->add_responsive_control(
+			'category_gap',
+			[
+				'label' => 'Bottom Gap',
+				'type' => \Elementor\Controls_Manager::SLIDER,
+
+				'size_units' => ['px'],
+
+				'range' => [
+					'px' => [
+						'min' => 0,
+						'max' => 100,
+					],
+				],
+
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-category' =>
+						'margin-bottom: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$widget->end_controls_section();
 	}
 
     /*
@@ -1447,7 +1675,7 @@ public static function register_category_controls($widget) {
 	|--------------------------------------------------------------------------
 	*/
 
-	public static function register_arrow_controls($widget) {
+	public static function register_arrow_controls($widget, $with_pagination = true) {
 
 		$widget->start_controls_section(
 			'arrow_style_section',
@@ -1646,34 +1874,234 @@ public static function register_category_controls($widget) {
 			]
 		);
 		
-		/*
-		|--------------------------------------------------------------------------
-		| PAGINATION HEADING
-		|--------------------------------------------------------------------------
-		*/
+		if ($with_pagination) {
+			/*
+			|--------------------------------------------------------------------------
+			| PAGINATION HEADING
+			|--------------------------------------------------------------------------
+			*/
 
-		$widget->add_control(
-			'swiper_pagination_heading',
+			$widget->add_control(
+				'swiper_pagination_heading',
+				[
+					'label' => 'Pagination Dots',
+					'type' => \Elementor\Controls_Manager::HEADING,
+					'separator' => 'before',
+				]
+			);
+
+			/*
+			|--------------------------------------------------------------------------
+			| ENABLE PAGINATION
+			|--------------------------------------------------------------------------
+			*/
+
+			$widget->add_control(
+				'show_swiper_pagination',
+				[
+					'label' => 'Show Pagination',
+					'type' => \Elementor\Controls_Manager::SWITCHER,
+					'return_value' => 'yes',
+					'default' => 'yes',
+				]
+			);
+
+			/*
+			|--------------------------------------------------------------------------
+			| DOT SIZE
+			|--------------------------------------------------------------------------
+			*/
+
+			$widget->add_responsive_control(
+				'swiper_dot_size',
+				[
+					'label' => 'Dot Size',
+					'type' => \Elementor\Controls_Manager::SLIDER,
+
+					'size_units' => ['px'],
+
+					'range' => [
+						'px' => [
+							'min' => 4,
+							'max' => 30,
+						],
+					],
+
+					'selectors' => [
+
+						'{{WRAPPER}} .swiper-pagination-bullet' => '
+							width: {{SIZE}}{{UNIT}};
+							height: {{SIZE}}{{UNIT}};
+						',
+					],
+				]
+			);
+
+			/*
+			|--------------------------------------------------------------------------
+			| ACTIVE WIDTH
+			|--------------------------------------------------------------------------
+			*/
+
+			$widget->add_responsive_control(
+				'swiper_active_dot_width',
+				[
+					'label' => 'Active Dot Width',
+					'type' => \Elementor\Controls_Manager::SLIDER,
+
+					'size_units' => ['px'],
+
+					'range' => [
+						'px' => [
+							'min' => 6,
+							'max' => 80,
+						],
+					],
+
+					'selectors' => [
+
+						'{{WRAPPER}} .swiper-pagination-bullet-active' => '
+							width: {{SIZE}}{{UNIT}};
+							border-radius: 100px;
+						',
+					],
+				]
+			);
+
+			/*
+			|--------------------------------------------------------------------------
+			| SPACING
+			|--------------------------------------------------------------------------
+			*/
+
+			$widget->add_responsive_control(
+				'swiper_dot_spacing',
+				[
+					'label' => 'Dots Spacing',
+					'type' => \Elementor\Controls_Manager::SLIDER,
+
+					'size_units' => ['px'],
+
+					'range' => [
+						'px' => [
+							'min' => 0,
+							'max' => 30,
+						],
+					],
+
+					'selectors' => [
+
+						'{{WRAPPER}} .swiper-pagination-bullet' => '
+							margin: 0 {{SIZE}}{{UNIT}};
+						',
+					],
+				]
+			);
+
+			/*
+			|--------------------------------------------------------------------------
+			| COLOR
+			|--------------------------------------------------------------------------
+			*/
+
+			$widget->add_control(
+				'swiper_dot_color',
+				[
+					'label' => 'Dot Color',
+					'type' => \Elementor\Controls_Manager::COLOR,
+
+					'selectors' => [
+						'{{WRAPPER}} .swiper-pagination-bullet' => '
+							background: {{VALUE}};
+						',
+					],
+				]
+			);
+
+			/*
+			|--------------------------------------------------------------------------
+			| ACTIVE COLOR
+			|--------------------------------------------------------------------------
+			*/
+
+			$widget->add_control(
+				'swiper_dot_active_color',
+				[
+					'label' => 'Active Dot Color',
+					'type' => \Elementor\Controls_Manager::COLOR,
+
+					'selectors' => [
+						'{{WRAPPER}} .swiper-pagination-bullet-active' => '
+							background: {{VALUE}};
+						',
+					],
+				]
+			);
+
+			/*
+			|--------------------------------------------------------------------------
+			| HOVER COLOR
+			|--------------------------------------------------------------------------
+			*/
+
+			$widget->add_control(
+				'swiper_dot_hover_color',
+				[
+					'label' => 'Hover Color',
+					'type' => \Elementor\Controls_Manager::COLOR,
+
+					'selectors' => [
+						'{{WRAPPER}} .swiper-pagination-bullet:hover' => '
+							background: {{VALUE}};
+						',
+					],
+				]
+			);
+
+			/*
+			|--------------------------------------------------------------------------
+			| POSITION
+			|--------------------------------------------------------------------------
+			*/
+
+			$widget->add_responsive_control(
+				'swiper_pagination_position',
+				[
+					'label' => 'Vertical Position',
+					'type' => \Elementor\Controls_Manager::SLIDER,
+
+					'size_units' => ['px'],
+
+					'range' => [
+						'px' => [
+							'min' => -100,
+							'max' => 100,
+						],
+					],
+
+					'selectors' => [
+
+						'{{WRAPPER}} .swiper-pagination' => '
+							bottom: {{SIZE}}{{UNIT}};
+						',
+					],
+				]
+			);
+		}
+
+		$widget->end_controls_section();
+	}
+
+	public static function register_pagination_style_controls($widget) {
+
+		$widget->start_controls_section(
+			'pagination_style_section',
 			[
-				'label' => 'Pagination Dots',
-				'type' => \Elementor\Controls_Manager::HEADING,
-				'separator' => 'before',
-			]
-		);
-
-		/*
-		|--------------------------------------------------------------------------
-		| ENABLE PAGINATION
-		|--------------------------------------------------------------------------
-		*/
-
-		$widget->add_control(
-			'show_swiper_pagination',
-			[
-				'label' => 'Show Pagination',
-				'type' => \Elementor\Controls_Manager::SWITCHER,
-				'return_value' => 'yes',
-				'default' => 'yes',
+				'label' => 'Carousel Pagination',
+				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'show_swiper_pagination' => 'yes',
+				],
 			]
 		);
 
