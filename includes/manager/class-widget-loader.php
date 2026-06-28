@@ -9,6 +9,9 @@ class Amna_Core_Widget_Loader {
         require_once AMNA_CORE_PATH . 'includes/helpers/class-hover-binder.php';
         new \Amna_Core_Hover_Binder();
 
+        require_once AMNA_CORE_PATH . 'includes/helpers/class-icon-list-extender.php';
+        new \Amna_Core_Icon_List_Extender();
+
         add_action(
             'elementor/widgets/register',
             [$this, 'register_widgets']

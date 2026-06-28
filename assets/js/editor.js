@@ -1047,10 +1047,97 @@
         }
     };
 
+    // ---------------------------------------------------------------
+    // AMNA — EXTEND ELEMENTOR NATIVE POSITION DROPDOWN
+    // Adds "Static" and "Sticky" options to the native _position select
+    // in the Advanced tab of every widget / container.
+    // ---------------------------------------------------------------
+
+    function amnaExtendPositionDropdown() {
+
+        /**
+         * Patch a single <select data-setting="_position"> element.
+         * Elementor already provides: Default (""), Absolute, Fixed.
+         * We add: Static ("static") and Sticky ("sticky").
+         */
+        function patchSelect($select) {
+
+            // Add "Static" after the Default option if not already present
+            if ($select.find('option[value="static"]').length === 0) {
+                var $default = $select.find('option[value=""]');
+                if ($default.length) {
+                    $default.after('<option value="static">Static</option>');
+                } else {
+                    $select.prepend('<option value="static">Static</option>');
+                }
+            }
+
+            // Add "Sticky" at the end if not already present
+            if ($select.find('option[value="sticky"]').length === 0) {
+                $select.append('<option value="sticky">Sticky</option>');
+            }
+        }
+
+        /**
+         * Scan the panel for position selects and patch them.
+         */
+        function scanAndPatch() {
+            jQuery('select[data-setting="_position"], select[data-setting="position"]').each(function () {
+                patchSelect(jQuery(this));
+            });
+        }
+
+        // Run immediately for any already-visible panel
+        scanAndPatch();
+
+        // Listen on document for focus, mousedown, mouseenter, and click events on the select
+        jQuery(document).on('focus mousedown mouseenter click', 'select[data-setting="_position"], select[data-setting="position"]', function () {
+            patchSelect(jQuery(this));
+        });
+
+        // Watch for panel re-renders via MutationObserver
+        if (window.MutationObserver) {
+            var observer = new MutationObserver(function (mutations) {
+                var needsPatch = false;
+                for (var i = 0; i < mutations.length; i++) {
+                    if (mutations[i].addedNodes.length) {
+                        needsPatch = true;
+                        break;
+                    }
+                }
+                if (needsPatch) {
+                    scanAndPatch();
+                }
+            });
+
+            var panel = document.getElementById('elementor-panel');
+            if (panel) {
+                observer.observe(panel, { childList: true, subtree: true });
+            }
+        }
+
+        // Also re-patch whenever the edited element changes
+        if (window.elementor && elementor.channels && elementor.channels.editor) {
+            elementor.channels.editor.on('change:editedElement', function () {
+                setTimeout(scanAndPatch, 100);
+            });
+        }
+    }
+
+    // Defer until Elementor is ready
+    jQuery(window).on('elementor:init', function () {
+        jQuery(window).on('elementor:editor:ready', amnaExtendPositionDropdown);
+        // Fallback: run after a small delay in case the event already fired
+        setTimeout(amnaExtendPositionDropdown, 1500);
+    });
+    // Extra fallback when this script runs after elementor:init
+    setTimeout(amnaExtendPositionDropdown, 2000);
+
     // Start initialization wait loop
     if (window.jQuery) {
         jQuery(window).on('elementor:init', init);
     }
     // Also run init immediately/fallback to ensure it runs even if elementor:init already fired
     init();
+
 })();

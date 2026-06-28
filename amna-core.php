@@ -28,11 +28,15 @@ final class Amna_Core {
         require_once AMNA_CORE_PATH . 'includes/manager/class-category.php';
         require_once AMNA_CORE_PATH . 'includes/manager/class-widget-loader.php';
         require_once AMNA_CORE_PATH . 'includes/manager/class-ajax-handler.php';
+        require_once AMNA_CORE_PATH . 'includes/manager/class-custom-css.php';
+        require_once AMNA_CORE_PATH . 'includes/helpers/class-position-extender.php';
 
         new Amna_Core_Assets();
         new Amna_Core_Category();
         new Amna_Core_Widget_Loader();
         new Amna_Core_Ajax();
+        new Amna_Core_Custom_CSS();
+        new Amna_Core_Position_Extender();
     }
 }
 

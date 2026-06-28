@@ -253,173 +253,42 @@ class Amna_Core_Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
         |--------------------------------------------------------------------------
         */
 
-        $this->add_control(
-            'carousel_autoplay',
-            [
-                'label' => 'Autoplay',
-                'type' => \Elementor\Controls_Manager::SWITCHER,
-                'default' => 'yes',
-                'return_value' => 'yes',
-                'condition' => [
-                    'layout_type' => 'carousel',
-                ],
-            ]
-        );
-
         /*
-        |--------------------------------------------------------------------------
         | PAUSE ON HOVER
         |--------------------------------------------------------------------------
         */
 
-        $this->add_control(
-            'pause_on_hover',
-            [
-                'label' => 'Pause On Hover',
-                'type' => \Elementor\Controls_Manager::SWITCHER,
-                'return_value' => 'yes',
-                'default' => 'yes',
-                'condition' => [
-                    'layout_type' => 'carousel',
-                    'carousel_autoplay' => 'yes',
-                ],
-            ]
-        );
-
         /*
-        |--------------------------------------------------------------------------
         | AUTOPLAY SPEED
         |--------------------------------------------------------------------------
         */
 
-        $this->add_control(
-            'autoplay_speed',
-            [
-                'label' => 'Autoplay Speed',
-                'type' => \Elementor\Controls_Manager::NUMBER,
-                'default' => 3000,
-                'condition' => [
-                    'layout_type' => 'carousel',
-                    'carousel_autoplay' => 'yes',
-                ],
-            ]
-        );
-
         /*
-        |--------------------------------------------------------------------------
         | INFINITE LOOP
         |--------------------------------------------------------------------------
         */
 
-        $this->add_control(
-            'infinite_loop',
-            [
-                'label' => 'Infinite Loop',
-                'type' => \Elementor\Controls_Manager::SWITCHER,
-                'default' => 'yes',
-                'return_value' => 'yes',
-                'condition' => [
-                    'layout_type' => 'carousel',
-                ],
-            ]
-        );
-
         /*
-        |--------------------------------------------------------------------------
         | ANIMATION SPEED
         |--------------------------------------------------------------------------
         */
 
-        $this->add_control(
-            'animation_speed',
-            [
-                'label' => 'Animation Speed',
-                'type' => \Elementor\Controls_Manager::NUMBER,
-                'default' => 600,
-                'condition' => [
-                    'layout_type' => 'carousel',
-                ],
-            ]
-        );
-
         /*
-        |--------------------------------------------------------------------------
         | DIRECTION
         |--------------------------------------------------------------------------
         */
 
-        $this->add_control(
-            'carousel_direction',
-            [
-                'label' => 'Direction',
-                'type' => \Elementor\Controls_Manager::SELECT,
-                'default' => 'horizontal',
-                'options' => [
-                    'horizontal' => 'Horizontal',
-                    'vertical' => 'Vertical',
-                ],
-                'condition' => [
-                    'layout_type' => 'carousel',
-                ],
-            ]
-        );
-        
         /*
-        |--------------------------------------------------------------------------
         | SHOW ARROWS
         |--------------------------------------------------------------------------
         */
 
-        $this->add_control(
-            'show_arrows',
-            [
-                'label' => 'Show Arrows',
-                'type' => \Elementor\Controls_Manager::SWITCHER,
-                'return_value' => 'yes',
-                'default' => 'yes',
-                'condition' => [
-                    'layout_type' => 'carousel',
-                ],
-            ]
-        );
-
         /*
-        |--------------------------------------------------------------------------
         | ARROW POSITION
         |--------------------------------------------------------------------------
         */
 
-        $this->add_control(
-            'arrow_position',
-            [
-                'label' => 'Arrow Position',
-                'type' => \Elementor\Controls_Manager::SELECT,
-                'default' => 'outside',
-                'options' => [
-
-                    'outside' => 'Left / Right Outside',
-
-                    'top-left' => 'Top Left',
-
-                    'top-center' => 'Top Center',
-
-                    'top-right' => 'Top Right',
-
-                    'bottom-left' => 'Bottom Left',
-
-                    'bottom-center' => 'Bottom Center',
-
-                    'bottom-right' => 'Bottom Right',
-                ],
-                'condition' => [
-                    'layout_type' => 'carousel',
-                    'show_arrows' => 'yes',
-                ],
-            ]
-        );
-
         /*
-        |--------------------------------------------------------------------------
         | POSTS COUNT
         |--------------------------------------------------------------------------
         */
@@ -460,18 +329,7 @@ class Amna_Core_Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
         |--------------------------------------------------------------------------
         */
 
-        $this->add_control(
-            'layout_type',
-            [
-                'label' => 'Layout',
-                'type' => \Elementor\Controls_Manager::SELECT,
-                'default' => 'grid',
-                'options' => [
-                    'grid' => 'Grid',
-                    'carousel' => 'Carousel',
-                ],
-            ]
-        );
+
 		
 		$this->add_control(
 			'enable_pagination',
@@ -479,9 +337,6 @@ class Amna_Core_Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
 				'label' => 'Enable Pagination',
 				'type' => \Elementor\Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
-				'condition' => [
-					'layout_type' => 'grid',
-				],
 			]
 		);
 
@@ -496,7 +351,6 @@ class Amna_Core_Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
 					'load_more' => 'Load More Button',
 				],
 				'condition' => [
-					'layout_type' => 'grid',
 					'enable_pagination' => 'yes',
 				],
 			]
@@ -510,7 +364,6 @@ class Amna_Core_Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
 				'default' => 'Load More',
 				'placeholder' => 'Load More',
 				'condition' => [
-					'layout_type' => 'grid',
 					'enable_pagination' => 'yes',
 					'pagination_type' => 'load_more',
 				],
@@ -1128,7 +981,6 @@ class Amna_Core_Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
 
         Amna_Core_Style_Controls::register_button_controls($this);
 		
-		Amna_Core_Style_Controls::register_arrow_controls($this);
 
 		Amna_Core_Style_Controls::register_load_more_controls($this);
     }
@@ -1213,99 +1065,22 @@ class Amna_Core_Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
 			return;
 		}
 
-		/*
-		|--------------------------------------------------------------------------
-		| CAROUSEL
-		|--------------------------------------------------------------------------
-		*/
-
-		if ($settings['layout_type'] === 'carousel') {
-
-			echo '<div 
-            class="swiper amna-core-swiper 
-			arrow-position-' . esc_attr($settings['arrow_position']) . '
-			arrow-' . esc_attr($settings['arrow_inside_outside']) . '"
-
-            data-columns="' . esc_attr($settings['columns']) . '"
-
-            data-autoplay="' . esc_attr($settings['carousel_autoplay']) . '"
-
-            data-pause-hover="' . esc_attr($settings['pause_on_hover']) . '"
-
-            data-autoplay-speed="' . esc_attr($settings['autoplay_speed']) . '"
-
-            data-loop="' . esc_attr($settings['infinite_loop']) . '"
-
-            data-speed="' . esc_attr($settings['animation_speed']) . '"
-
-            data-direction="' . esc_attr($settings['carousel_direction']) . '"
-            >';
-
-				echo '<div class="swiper-wrapper">';
-
-		} else {
-
-			echo '<div class="amna-core-grid columns-' . esc_attr($settings['columns']) . '">';
-		}
+		echo '<div class="amna-core-grid columns-' . esc_attr($settings['columns']) . '">';
 
 		while ($query->have_posts()) {
 
 			$query->the_post();
 
-			/*
-			|--------------------------------------------------------------------------
-			| SWIPER SLIDE
-			|--------------------------------------------------------------------------
-			*/
 
-			if ($settings['layout_type'] === 'carousel') {
-
-				echo '<div class="swiper-slide">';
-			}
 
 			$this->render_post_card($settings);
 
-			/*
-			|--------------------------------------------------------------------------
-			| END SWIPER SLIDE
-			|--------------------------------------------------------------------------
-			*/
 
-			if ($settings['layout_type'] === 'carousel') {
-
-				echo '</div>';
-			}
 		}
 
-		/*
-		|--------------------------------------------------------------------------
-		| END CAROUSEL
-		|--------------------------------------------------------------------------
-		*/
-
-		if ($settings['layout_type'] === 'carousel') {
-
-				echo '</div>';
-
-				if (!empty($settings['show_swiper_pagination'])) {
-
-					echo '<div class="swiper-pagination"></div>';
-				}
-
-				echo '<div class="swiper-button-prev"></div>';
-				echo '<div class="swiper-button-next"></div>';
-
-			echo '</div>';
-
-		} else {
-
-			echo '</div>';
-		}
+		echo '</div>';
 		
-		if (
-			$settings['layout_type'] === 'grid' &&
-			!empty($settings['enable_pagination'])
-		) {
+		if (!empty($settings['enable_pagination'])) {
 			if (empty($settings['pagination_type']) || $settings['pagination_type'] === 'numbers') {
 				echo '<div class="amna-core-pagination">';
 				echo paginate_links([
