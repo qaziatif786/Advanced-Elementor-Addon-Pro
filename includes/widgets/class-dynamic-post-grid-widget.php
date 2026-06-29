@@ -134,14 +134,19 @@ class Amna_Core_Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
             ]
         );
 
-		$categories = get_categories([
-			'hide_empty' => false,
-		]);
-
+		// Fetch all terms across all public taxonomies (Categories, Tags, CPT taxonomies)
+		$taxonomies = get_taxonomies(['public' => true], 'objects');
 		$category_options = [];
-
-		foreach ($categories as $category) {
-			$category_options[$category->slug] = $category->name;
+		foreach ($taxonomies as $taxonomy) {
+			$terms = get_terms([
+				'taxonomy' => $taxonomy->name,
+				'hide_empty' => false,
+			]);
+			if (!is_wp_error($terms) && !empty($terms)) {
+				foreach ($terms as $term) {
+					$category_options[$term->slug] = $term->name . ' (' . $taxonomy->label . ')';
+				}
+			}
 		}
 
 		$this->add_control(
@@ -152,9 +157,6 @@ class Amna_Core_Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
 				'options' => $category_options,
 				'multiple' => true,
 				'label_block' => true,
-				'condition' => [
-					'post_type' => 'post',
-				],
 			]
 		);
 
@@ -166,9 +168,6 @@ class Amna_Core_Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
 				'options' => $category_options,
 				'multiple' => true,
 				'label_block' => true,
-				'condition' => [
-					'post_type' => 'post',
-				],
 			]
 		);
 
@@ -1025,26 +1024,66 @@ class Amna_Core_Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
 			$query_args['order'] = $settings['order'];
 		}
 
-		if ($settings['post_type'] === 'post' && !empty($settings['categories'])) {
-			$query_args['category_name'] = implode(',', $settings['categories']);
-		}
-
-		if ($settings['post_type'] === 'post' && !empty($settings['exclude_categories'])) {
+		// Build taxonomy query dynamically for categories filter
+		if (!empty($settings['categories'])) {
 			if (!isset($query_args['tax_query'])) {
 				$query_args['tax_query'] = [];
 			}
-			$query_args['tax_query'][] = [
-				'taxonomy' => 'category',
-				'field'    => 'slug',
-				'terms'    => $settings['exclude_categories'],
-				'operator' => 'NOT IN',
-			];
+			$tax_grouped = [];
+			foreach ($settings['categories'] as $slug) {
+				$term = get_term_by('slug', $slug, 'category');
+				if ($term) {
+					$tax_grouped['category'][] = $slug;
+				} else {
+					$taxonomies = get_taxonomies(['public' => true]);
+					foreach ($taxonomies as $tax) {
+						if ($tax === 'category') continue;
+						$term = get_term_by('slug', $slug, $tax);
+						if ($term) {
+							$tax_grouped[$tax][] = $slug;
+							break;
+						}
+					}
+				}
+			}
+			foreach ($tax_grouped as $tax_name => $slugs) {
+				$query_args['tax_query'][] = [
+					'taxonomy' => $tax_name,
+					'field'    => 'slug',
+					'terms'    => $slugs,
+				];
+			}
 		}
 
-		if (!empty($settings['include_post_ids'])) {
-			$include_ids = array_filter(array_map('intval', explode(',', $settings['include_post_ids'])));
-			if (!empty($include_ids)) {
-				$query_args['post__in'] = $include_ids;
+		// Build taxonomy query dynamically for categories exclusion
+		if (!empty($settings['exclude_categories'])) {
+			if (!isset($query_args['tax_query'])) {
+				$query_args['tax_query'] = [];
+			}
+			$tax_grouped = [];
+			foreach ($settings['exclude_categories'] as $slug) {
+				$term = get_term_by('slug', $slug, 'category');
+				if ($term) {
+					$tax_grouped['category'][] = $slug;
+				} else {
+					$taxonomies = get_taxonomies(['public' => true]);
+					foreach ($taxonomies as $tax) {
+						if ($tax === 'category') continue;
+						$term = get_term_by('slug', $slug, $tax);
+						if ($term) {
+							$tax_grouped[$tax][] = $slug;
+							break;
+						}
+					}
+				}
+			}
+			foreach ($tax_grouped as $tax_name => $slugs) {
+				$query_args['tax_query'][] = [
+					'taxonomy' => $tax_name,
+					'field'    => 'slug',
+					'terms'    => $slugs,
+					'operator' => 'NOT IN',
+				];
 			}
 		}
 
