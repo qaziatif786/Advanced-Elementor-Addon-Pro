@@ -52,6 +52,29 @@
 
             const direction = $(this).data('direction') || 'horizontal';
 
+            const $numbersContainer = $(this).find('.amna-carousel-numbers');
+            const showNumbers = $numbersContainer.length > 0;
+            const numberFormat = $numbersContainer.data('format') || 'fraction';
+
+            const updateNumbers = function (swiper) {
+                let totalSlides = swiper.slides ? $(swiper.slides).filter(':not(.swiper-slide-duplicate)').length : 0;
+                if (totalSlides === 0) {
+                    totalSlides = swiper.slides ? swiper.slides.length : 0;
+                }
+                let activeIndex = swiper.realIndex;
+                let currentIdx = activeIndex + 1;
+                let currentStr = currentIdx.toString();
+                let totalStr = totalSlides.toString();
+
+                if (numberFormat === 'padded') {
+                    currentStr = currentStr.padStart(2, '0');
+                    totalStr = totalStr.padStart(2, '0');
+                }
+
+                $numbersContainer.find('.amna-carousel-number-current').text(currentStr);
+                $numbersContainer.find('.amna-carousel-number-total').text(totalStr);
+            };
+
             /*
             |--------------------------------------------------------------------------
             | INIT SWIPER
@@ -115,10 +138,19 @@
 
                     init: function () {
                         this.update();
+                        if (showNumbers) {
+                            updateNumbers(this);
+                        }
                     },
 
                     resize: function () {
                         this.update();
+                    },
+
+                    slideChange: function () {
+                        if (showNumbers) {
+                            updateNumbers(this);
+                        }
                     }
                 }
             });
