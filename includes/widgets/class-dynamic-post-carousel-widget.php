@@ -260,10 +260,7 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'default' => 'yes',
                 'return_value' => 'yes',
-                'condition' => [
-                    'layout_type' => 'carousel',
-                ],
-            ]
+                            ]
         );
 
         /*
@@ -280,8 +277,7 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
                 'return_value' => 'yes',
                 'default' => 'yes',
                 'condition' => [
-                    'layout_type' => 'carousel',
-                    'carousel_autoplay' => 'yes',
+                                        'carousel_autoplay' => 'yes',
                 ],
             ]
         );
@@ -299,8 +295,7 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::NUMBER,
                 'default' => 3000,
                 'condition' => [
-                    'layout_type' => 'carousel',
-                    'carousel_autoplay' => 'yes',
+                                        'carousel_autoplay' => 'yes',
                 ],
             ]
         );
@@ -318,10 +313,7 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'default' => 'yes',
                 'return_value' => 'yes',
-                'condition' => [
-                    'layout_type' => 'carousel',
-                ],
-            ]
+                            ]
         );
 
         /*
@@ -336,10 +328,7 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
                 'label' => 'Animation Speed',
                 'type' => \Elementor\Controls_Manager::NUMBER,
                 'default' => 600,
-                'condition' => [
-                    'layout_type' => 'carousel',
-                ],
-            ]
+                            ]
         );
 
         /*
@@ -358,10 +347,7 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
                     'horizontal' => 'Horizontal',
                     'vertical' => 'Vertical',
                 ],
-                'condition' => [
-                    'layout_type' => 'carousel',
-                ],
-            ]
+                            ]
         );
         
         /*
@@ -377,10 +363,7 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'return_value' => 'yes',
                 'default' => 'yes',
-                'condition' => [
-                    'layout_type' => 'carousel',
-                ],
-            ]
+                            ]
         );
 
         /*
@@ -412,8 +395,7 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
                     'bottom-right' => 'Bottom Right',
                 ],
                 'condition' => [
-                    'layout_type' => 'carousel',
-                    'show_arrows' => 'yes',
+                                        'show_arrows' => 'yes',
                 ],
             ]
         );
@@ -1107,6 +1089,8 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
         Amna_Core_Style_Controls::register_button_controls($this);
 		
 		Amna_Core_Style_Controls::register_arrow_controls($this);
+
+		Amna_Core_Style_Controls::register_rating_controls($this);
     }
 
     /*

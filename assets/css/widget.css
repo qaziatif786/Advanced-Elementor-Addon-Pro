@@ -1121,3 +1121,24 @@
     transform: none;
     box-shadow: none;
 }
+
+/*
+|--------------------------------------------------------------------------
+| RATING STARS
+|--------------------------------------------------------------------------
+*/
+.amna-core-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 16px;
+    line-height: 1;
+}
+.amna-core-rating .star-filled,
+.amna-core-rating .filled {
+    color: #ffcc00;
+}
+.amna-core-rating .star-empty,
+.amna-core-rating .empty {
+    color: #cccccc;
+}

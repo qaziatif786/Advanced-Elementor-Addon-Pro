@@ -2444,4 +2444,112 @@ public static function register_category_controls($widget) {
 
 		$widget->end_controls_section();
 	}
+
+	public static function register_rating_controls($widget) {
+
+		$widget->start_controls_section(
+			'rating_style_section',
+			[
+				'label' => 'Rating',
+				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$widget->add_responsive_control(
+			'rating_align',
+			[
+				'label' => 'Alignment',
+				'type' => \Elementor\Controls_Manager::CHOOSE,
+				'options' => [
+					'left' => [
+						'title' => 'Left',
+						'icon' => 'eicon-text-align-left',
+					],
+					'center' => [
+						'title' => 'Center',
+						'icon' => 'eicon-text-align-center',
+					],
+					'right' => [
+						'title' => 'Right',
+						'icon' => 'eicon-text-align-right',
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-rating-wrap' => 'text-align: {{VALUE}};',
+				],
+			]
+		);
+
+		$widget->add_control(
+			'rating_filled_color',
+			[
+				'label' => 'Filled Star Color',
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'default' => '#ffcc00',
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-rating .star-filled, {{WRAPPER}} .amna-core-rating .filled' => 'color: {{VALUE}} !important;',
+				],
+			]
+		);
+
+		$widget->add_control(
+			'rating_empty_color',
+			[
+				'label' => 'Empty Star Color',
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'default' => '#cccccc',
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-rating .star-empty, {{WRAPPER}} .amna-core-rating .empty' => 'color: {{VALUE}} !important;',
+				],
+			]
+		);
+
+		$widget->add_responsive_control(
+			'rating_size',
+			[
+				'label' => 'Star Size',
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'range' => [
+					'px' => [
+						'min' => 10,
+						'max' => 50,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-rating' => 'font-size: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$widget->add_responsive_control(
+			'rating_gap',
+			[
+				'label' => 'Gap',
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'range' => [
+					'px' => [
+						'min' => 0,
+						'max' => 20,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-rating' => 'gap: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$widget->add_responsive_control(
+			'rating_margin',
+			[
+				'label' => 'Margin',
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', 'em', '%'],
+				'selectors' => [
+					'{{WRAPPER}} .amna-core-rating-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$widget->end_controls_section();
+	}
 }
