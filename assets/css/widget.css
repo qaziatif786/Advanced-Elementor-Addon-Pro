@@ -776,37 +776,44 @@
     box-sizing: border-box;
 }
 
-.amna-advanced-carousel-wrapper.num-pos-top-left .amna-carousel-numbers {
+.amna-advanced-carousel-wrapper.num-pos-top-left .amna-carousel-numbers,
+.amna-carousel-numbers.position-top-left {
     top: 15px !important; left: 15px !important;
     right: auto !important; bottom: auto !important;
     transform: none !important;
 }
-.amna-advanced-carousel-wrapper.num-pos-top-center .amna-carousel-numbers {
+.amna-advanced-carousel-wrapper.num-pos-top-center .amna-carousel-numbers,
+.amna-carousel-numbers.position-top-center {
     top: 15px !important; left: 50% !important;
     right: auto !important; bottom: auto !important;
     transform: translateX(-50%) !important;
 }
-.amna-advanced-carousel-wrapper.num-pos-top-right .amna-carousel-numbers {
+.amna-advanced-carousel-wrapper.num-pos-top-right .amna-carousel-numbers,
+.amna-carousel-numbers.position-top-right {
     top: 15px !important; right: 15px !important;
     left: auto !important; bottom: auto !important;
     transform: none !important;
 }
-.amna-advanced-carousel-wrapper.num-pos-bottom-left .amna-carousel-numbers {
+.amna-advanced-carousel-wrapper.num-pos-bottom-left .amna-carousel-numbers,
+.amna-carousel-numbers.position-bottom-left {
     bottom: 15px !important; left: 15px !important;
     right: auto !important; top: auto !important;
     transform: none !important;
 }
-.amna-advanced-carousel-wrapper.num-pos-bottom-center .amna-carousel-numbers {
+.amna-advanced-carousel-wrapper.num-pos-bottom-center .amna-carousel-numbers,
+.amna-carousel-numbers.position-bottom-center {
     bottom: 15px !important; left: 50% !important;
     right: auto !important; top: auto !important;
     transform: translateX(-50%) !important;
 }
-.amna-advanced-carousel-wrapper.num-pos-bottom-right .amna-carousel-numbers {
+.amna-advanced-carousel-wrapper.num-pos-bottom-right .amna-carousel-numbers,
+.amna-carousel-numbers.position-bottom-right {
     bottom: 15px !important; right: 15px !important;
     left: auto !important; top: auto !important;
     transform: none !important;
 }
-.amna-advanced-carousel-wrapper.num-pos-custom .amna-carousel-numbers {
+.amna-advanced-carousel-wrapper.num-pos-custom .amna-carousel-numbers,
+.amna-carousel-numbers.position-custom {
     top: auto; right: auto; bottom: auto; left: auto;
 }
 
