@@ -322,6 +322,16 @@ class Amna_Core_Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
             ]
         );
 
+		$this->add_control(
+			'link_whole_card',
+			[
+				'label' => 'Link Whole Card',
+				'type' => \Elementor\Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default' => 'no',
+			]
+		);
+
         /*
         |--------------------------------------------------------------------------
         | LAYOUT
