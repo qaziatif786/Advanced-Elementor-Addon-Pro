@@ -1141,6 +1141,8 @@ class Amna_Core_Dynamic_Posts_Widget extends \Elementor\Widget_Base {
 
 		Amna_Core_Style_Controls::register_rating_controls($this);
 
+		Amna_Core_Style_Controls::register_custom_text_controls($this);
+
 		Amna_Core_Style_Controls::register_load_more_controls($this);
     }
 

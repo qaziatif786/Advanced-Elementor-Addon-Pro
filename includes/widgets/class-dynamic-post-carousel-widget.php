@@ -1182,6 +1182,8 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 
 		Amna_Core_Style_Controls::register_rating_controls($this);
 
+		Amna_Core_Style_Controls::register_custom_text_controls($this);
+
 		Amna_Core_Style_Controls::register_slide_number_style_controls($this);
     }
 
