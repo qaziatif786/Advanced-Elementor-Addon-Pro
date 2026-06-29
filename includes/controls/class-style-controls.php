@@ -1784,6 +1784,14 @@ public static function register_category_controls($widget) {
 			]
 		);
 
+		$widget->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name' => 'arrow_border',
+				'selector' => '{{WRAPPER}} .swiper-button-prev, {{WRAPPER}} .swiper-button-next',
+			]
+		);
+
 		/*
 		|--------------------------------------------------------------------------
 		| HORIZONTAL OFFSET
@@ -2547,6 +2555,126 @@ public static function register_category_controls($widget) {
 				'selectors' => [
 					'{{WRAPPER}} .amna-core-rating-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
+			]
+		);
+
+		$widget->end_controls_section();
+	}
+
+	public static function register_slide_number_style_controls($widget) {
+
+		$widget->start_controls_section(
+			'section_style_slide_numbers',
+			[
+				'label' => 'Slide Numbers Style',
+				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'show_slide_numbers' => 'yes',
+				],
+			]
+		);
+
+		$widget->add_group_control(
+			\Elementor\Group_Control_Typography::get_type(),
+			[
+				'name' => 'numbers_typography',
+				'selector' => '{{WRAPPER}} .amna-carousel-numbers',
+			]
+		);
+
+		$widget->add_control(
+			'numbers_color',
+			[
+				'label' => 'Text Color',
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .amna-carousel-numbers' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$widget->add_control(
+			'numbers_bg_color',
+			[
+				'label' => 'Background Color',
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .amna-carousel-numbers' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$widget->add_responsive_control(
+			'numbers_padding',
+			[
+				'label' => 'Padding',
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', 'em', '%'],
+				'selectors' => [
+					'{{WRAPPER}} .amna-carousel-numbers' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$widget->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name' => 'numbers_border',
+				'selector' => '{{WRAPPER}} .amna-carousel-numbers',
+			]
+		);
+
+		$widget->add_control(
+			'numbers_border_radius',
+			[
+				'label' => 'Border Radius',
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', '%'],
+				'selectors' => [
+					'{{WRAPPER}} .amna-carousel-numbers' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$widget->add_responsive_control(
+			'numbers_box_width',
+			[
+				'label' => 'Fixed Width (px)',
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'range' => [
+					'px' => [
+						'min' => 20,
+						'max' => 200,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .amna-carousel-numbers' => 'width: {{SIZE}}px; text-align: center; justify-content: center;',
+				],
+			]
+		);
+
+		$widget->add_responsive_control(
+			'numbers_box_height',
+			[
+				'label' => 'Fixed Height (px)',
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'range' => [
+					'px' => [
+						'min' => 20,
+						'max' => 200,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .amna-carousel-numbers' => 'height: {{SIZE}}px; line-height: {{SIZE}}px; display: inline-flex; align-items: center;',
+				],
+			]
+		);
+
+		$widget->add_group_control(
+			\Elementor\Group_Control_Box_Shadow::get_type(),
+			[
+				'name' => 'numbers_box_shadow',
+				'selector' => '{{WRAPPER}} .amna-carousel-numbers',
 			]
 		);
 

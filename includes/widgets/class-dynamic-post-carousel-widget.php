@@ -436,7 +436,98 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        /* Slide Number Navigation Group */
+        $this->add_control(
+            'show_slide_numbers',
+            [
+                'label' => 'Show Slide Numbers',
+                'type' => \Elementor\Controls_Manager::SWITCHER,
+                'default' => 'no',
+            ]
+        );
 
+        $this->add_control(
+            'number_format',
+            [
+                'label' => 'Number Format',
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'default' => 'fraction',
+                'options' => [
+                    'fraction' => '1 / 10',
+                    'padded' => '01 / 10',
+                    'dash' => '1 - 10',
+                    'current' => 'Current Slide Only',
+                ],
+                'condition' => [
+                    'show_slide_numbers' => 'yes',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'number_position_preset',
+            [
+                'label' => 'Number Position Preset',
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'default' => 'top-right',
+                'options' => [
+                    'top-left' => 'Top Left',
+                    'top-center' => 'Top Center',
+                    'top-right' => 'Top Right',
+                    'bottom-left' => 'Bottom Left',
+                    'bottom-center' => 'Bottom Center',
+                    'bottom-right' => 'Bottom Right',
+                    'custom' => 'Custom Positioning',
+                ],
+                'condition' => [
+                    'show_slide_numbers' => 'yes',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'number_pos_top',
+            [
+                'label' => 'Number Top Offset',
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range' => [
+                    'px' => [
+                        'min' => -500,
+                        'max' => 500,
+                    ],
+                ],
+                'condition' => [
+                    'show_slide_numbers' => 'yes',
+                    'number_position_preset' => 'custom',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .amna-carousel-numbers' => 'top: {{SIZE}}{{UNIT}}; bottom: auto;',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'number_pos_left',
+            [
+                'label' => 'Number Left Offset',
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range' => [
+                    'px' => [
+                        'min' => -500,
+                        'max' => 500,
+                    ],
+                ],
+                'condition' => [
+                    'show_slide_numbers' => 'yes',
+                    'number_position_preset' => 'custom',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .amna-carousel-numbers' => 'left: {{SIZE}}{{UNIT}}; right: auto;',
+                ],
+            ]
+        );
 
 		$this->add_control(
 			'link_whole_card',
@@ -1091,6 +1182,8 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 		Amna_Core_Style_Controls::register_arrow_controls($this);
 
 		Amna_Core_Style_Controls::register_rating_controls($this);
+
+		Amna_Core_Style_Controls::register_slide_number_style_controls($this);
     }
 
     /*
@@ -1825,6 +1918,21 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 		if ($settings['layout_type'] === 'carousel') {
 
 				echo '</div>';
+
+				if (!empty($settings['show_slide_numbers']) && $settings['show_slide_numbers'] === 'yes') {
+					$number_format = !empty($settings['number_format']) ? $settings['number_format'] : 'fraction';
+					$position_preset = !empty($settings['number_position_preset']) ? $settings['number_position_preset'] : 'top-right';
+					
+					echo '<div class="amna-carousel-numbers position-' . esc_attr($position_preset) . '" data-format="' . esc_attr($number_format) . '">';
+					echo '<span class="amna-carousel-number-current">1</span>';
+					if ($number_format !== 'current') {
+						echo '<span class="amna-carousel-number-separator">';
+						echo ($number_format === 'dash') ? '-' : '/';
+						echo '</span>';
+						echo '<span class="amna-carousel-number-total">' . str_pad($query->post_count, ($number_format === 'padded' ? 2 : 1), '0', STR_PAD_LEFT) . '</span>';
+					}
+					echo '</div>';
+				}
 
 				if (!empty($settings['show_swiper_pagination'])) {
 
