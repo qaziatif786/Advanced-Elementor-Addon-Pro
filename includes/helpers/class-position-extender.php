@@ -96,9 +96,9 @@ class Amna_Core_Position_Extender {
         $reorder = function() use ( $position_control_id ) {
             $controls = $this->_controls;
             
-            // Find a target control to insert before (offset controls)
+            // Find a target control to insert before (offset or z-index controls)
             $target_key = '';
-            foreach ( [ '_offset_x', 'offset_x', '_offset_y', 'offset_y', '_position_width', 'position_width' ] as $key ) {
+            foreach ( [ '_z_index', 'z_index', '_offset_x', 'offset_x', '_offset_y', 'offset_y', '_position_width', 'position_width' ] as $key ) {
                 if ( isset( $controls[ $key ] ) ) {
                     $target_key = $key;
                     break;

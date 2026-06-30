@@ -257,23 +257,23 @@ class Amna_Core_Assets {
         ?>
         <style id="amna-core-position-responsive">
             /* Custom Responsive Position CSS overrides */
-            .elementor-position-static { position: static !important; }
-            .elementor-position-relative { position: relative !important; }
+            .elementor-position-static { position: static !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; }
+            .elementor-position-relative { position: relative !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; }
             .elementor-position-sticky { position: sticky !important; }
             
             @media (max-width: 1024px) {
-                .elementor_tablet-position-static { position: static !important; }
-                .elementor_tablet-position-relative { position: relative !important; }
-                .elementor_tablet-position-absolute { position: absolute !important; }
-                .elementor_tablet-position-fixed { position: fixed !important; }
-                .elementor_tablet-position-sticky { position: sticky !important; }
+                .elementor-tablet-position-static { position: static !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; }
+                .elementor-tablet-position-relative { position: relative !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; }
+                .elementor-tablet-position-absolute { position: absolute !important; }
+                .elementor-tablet-position-fixed { position: fixed !important; }
+                .elementor-tablet-position-sticky { position: sticky !important; }
             }
             @media (max-width: 767px) {
-                .elementor_mobile-position-static { position: static !important; }
-                .elementor_mobile-position-relative { position: relative !important; }
-                .elementor_mobile-position-absolute { position: absolute !important; }
-                .elementor_mobile-position-fixed { position: fixed !important; }
-                .elementor_mobile-position-sticky { position: sticky !important; }
+                .elementor-mobile-position-static { position: static !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; }
+                .elementor-mobile-position-relative { position: relative !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; }
+                .elementor-mobile-position-absolute { position: absolute !important; }
+                .elementor-mobile-position-fixed { position: fixed !important; }
+                .elementor-mobile-position-sticky { position: sticky !important; }
             }
         </style>
         <?php
