@@ -72,7 +72,7 @@ class Amna_Core_Position_Extender {
         // Remove the standard control
         $element->remove_control( $position_control_id );
 
-        // Add the responsive control in its place
+        // Add the responsive control in its place (appended to end of section by default)
         $element->add_responsive_control(
             $position_control_id,
             [
@@ -91,6 +91,44 @@ class Amna_Core_Position_Extender {
                 'frontend_available' => true,
             ]
         );
+
+        // Reorder controls array using Closure binding to place position back to its original order
+        $reorder = function() use ( $position_control_id ) {
+            $controls = $this->_controls;
+            
+            // Find a target control to insert before (offset controls)
+            $target_key = '';
+            foreach ( [ '_offset_x', 'offset_x', '_offset_y', 'offset_y', '_position_width', 'position_width' ] as $key ) {
+                if ( isset( $controls[ $key ] ) ) {
+                    $target_key = $key;
+                    break;
+                }
+            }
+
+            if ( $target_key && isset( $controls[ $target_key ] ) ) {
+                $new_controls = [];
+                foreach ( $controls as $key => $val ) {
+                    if ( $key === $target_key ) {
+                        // Insert our position controls (desktop, tablet, mobile) right before the target control
+                        $pos_keys = [ $position_control_id, $position_control_id . '_tablet', $position_control_id . '_mobile' ];
+                        foreach ( $pos_keys as $pk ) {
+                            if ( isset( $controls[ $pk ] ) ) {
+                                $new_controls[ $pk ] = $controls[ $pk ];
+                            }
+                        }
+                    }
+
+                    // Skip the position keys since we insert them at the target key location
+                    if ( in_array( $key, [ $position_control_id, $position_control_id . '_tablet', $position_control_id . '_mobile' ], true ) ) {
+                        continue;
+                    }
+
+                    $new_controls[ $key ] = $val;
+                }
+                $this->_controls = $new_controls;
+            }
+        };
+        $reorder->call( $element );
 
         $element->__amna_position_replaced = true;
 
