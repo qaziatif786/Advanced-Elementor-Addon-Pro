@@ -44,11 +44,6 @@ class Amna_Core_Position_Extender {
      */
     public function extend_position_control( $element, $section_id, $args ) {
 
-        // Only run on the position/layout sections to be safe and inside the correct section
-        if ( ! in_array( $section_id, [ '_section_position', 'section_position', 'layout', '_section_layout', 'section_layout' ], true ) ) {
-            return;
-        }
-
         // Prevent double replacement
         if ( isset( $element->__amna_position_replaced ) ) {
             return;
