@@ -32,6 +32,11 @@ class Amna_Core_Assets {
             'elementor/editor/wp_head',
             [$this, 'print_editor_styles']
         );
+
+        add_action(
+            'wp_head',
+            [$this, 'print_frontend_styles']
+        );
     }
 
     public function enqueue_editor_styles() {
@@ -246,5 +251,31 @@ class Amna_Core_Assets {
             true
         );
 
+    }
+
+    public function print_frontend_styles() {
+        ?>
+        <style id="amna-core-position-responsive">
+            /* Custom Responsive Position CSS overrides */
+            .elementor-position-static { position: static !important; }
+            .elementor-position-relative { position: relative !important; }
+            .elementor-position-sticky { position: sticky !important; }
+            
+            @media (max-width: 1024px) {
+                .elementor_tablet-position-static { position: static !important; }
+                .elementor_tablet-position-relative { position: relative !important; }
+                .elementor_tablet-position-absolute { position: absolute !important; }
+                .elementor_tablet-position-fixed { position: fixed !important; }
+                .elementor_tablet-position-sticky { position: sticky !important; }
+            }
+            @media (max-width: 767px) {
+                .elementor_mobile-position-static { position: static !important; }
+                .elementor_mobile-position-relative { position: relative !important; }
+                .elementor_mobile-position-absolute { position: absolute !important; }
+                .elementor_mobile-position-fixed { position: fixed !important; }
+                .elementor_mobile-position-sticky { position: sticky !important; }
+            }
+        </style>
+        <?php
     }
 }

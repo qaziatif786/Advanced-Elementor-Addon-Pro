@@ -19,15 +19,15 @@ class Amna_Core_Position_Extender {
 
         /*
         |--------------------------------------------------------------------------
-        | EXTEND THE _position CONTROL ON ALL ELEMENTS
+        | EXTEND THE _position CONTROL ON ALL ELEMENTS (RESPONSIVE)
         |--------------------------------------------------------------------------
-        | Hooking into the global after_section_end action allows us to intercept
-        | the position layout section regardless of the element type (widget,
-        | container, column, section).
+        | Hooking into the global before_section_end action allows us to safely
+        | replace the standard position control with a responsive one while the
+        | container/layout section is still open.
         */
 
         add_action(
-            'elementor/element/after_section_end',
+            'elementor/element/before_section_end',
             [ $this, 'extend_position_control' ],
             10,
             3
@@ -35,7 +35,7 @@ class Amna_Core_Position_Extender {
     }
 
     /**
-     * Add "Static" and "Sticky" to the native _position SELECT control,
+     * Replace the standard _position SELECT control with a responsive variant,
      * and update the offset controls to also appear for "sticky".
      *
      * @param \Elementor\Element_Base $element     The widget/container instance.
@@ -44,11 +44,22 @@ class Amna_Core_Position_Extender {
      */
     public function extend_position_control( $element, $section_id, $args ) {
 
+        // Only run on the position/layout sections to be safe and inside the correct section
+        if ( ! in_array( $section_id, [ '_section_position', 'section_position', 'layout', '_section_layout', 'section_layout' ], true ) ) {
+            return;
+        }
+
+        // Prevent double replacement
+        if ( isset( $element->__amna_position_replaced ) ) {
+            return;
+        }
+
         // Find the active position control (could be '_position' or 'position')
         $position_control_id = '';
-        if ( ! empty( $element->get_controls( '_position' ) ) ) {
+        $controls = $element->get_controls();
+        if ( isset( $controls['_position'] ) ) {
             $position_control_id = '_position';
-        } elseif ( ! empty( $element->get_controls( 'position' ) ) ) {
+        } elseif ( isset( $controls['position'] ) ) {
             $position_control_id = 'position';
         }
 
@@ -56,25 +67,32 @@ class Amna_Core_Position_Extender {
             return;
         }
 
-        $existing = $element->get_controls( $position_control_id );
+        $existing = $controls[ $position_control_id ];
 
-        // Merge our new options into the existing ones, preserving order.
-        $original_options = isset( $existing['options'] ) ? $existing['options'] : [];
+        // Remove the standard control
+        $element->remove_control( $position_control_id );
 
-        $new_options = array_merge(
-            $original_options,
-            [
-                'static' => esc_html__( 'Static',  'amna-core' ),
-                'sticky' => esc_html__( 'Sticky',  'amna-core' ),
-            ]
-        );
-
-        $element->update_control(
+        // Add the responsive control in its place
+        $element->add_responsive_control(
             $position_control_id,
             [
-                'options' => $new_options,
+                'label' => isset( $existing['label'] ) ? $existing['label'] : esc_html__( 'Position', 'elementor' ),
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'default' => isset( $existing['default'] ) ? $existing['default'] : '',
+                'options' => [
+                    '' => esc_html__( 'Default', 'elementor' ),
+                    'static' => esc_html__( 'Static', 'amna-core' ),
+                    'relative' => esc_html__( 'Relative', 'amna-core' ),
+                    'absolute' => esc_html__( 'Absolute', 'elementor' ),
+                    'fixed' => esc_html__( 'Fixed', 'elementor' ),
+                    'sticky' => esc_html__( 'Sticky', 'amna-core' ),
+                ],
+                'prefix_class' => 'elementor%s-position-',
+                'frontend_available' => true,
             ]
         );
+
+        $element->__amna_position_replaced = true;
 
         /*
         |----------------------------------------------------------------------
@@ -90,22 +108,19 @@ class Amna_Core_Position_Extender {
         ];
 
         foreach ( $offset_controls as $control_id ) {
-            $ctrl = $element->get_controls( $control_id );
-            if ( empty( $ctrl ) ) {
-                continue;
-            }
+            if ( isset( $controls[ $control_id ] ) ) {
+                $ctrl = $controls[ $control_id ];
+                $condition = isset( $ctrl['condition'] ) ? $ctrl['condition'] : [];
 
-            // Get existing condition
-            $condition = isset( $ctrl['condition'] ) ? $ctrl['condition'] : [];
-
-            if ( isset( $condition[ $position_control_id ] ) ) {
-                // Convert scalar to array and add sticky
-                $pos_condition = (array) $condition[ $position_control_id ];
-                if ( ! in_array( 'sticky', $pos_condition, true ) ) {
-                    $pos_condition[] = 'sticky';
+                if ( isset( $condition[ $position_control_id ] ) ) {
+                    // Convert scalar to array and add sticky
+                    $pos_condition = (array) $condition[ $position_control_id ];
+                    if ( ! in_array( 'sticky', $pos_condition, true ) ) {
+                        $pos_condition[] = 'sticky';
+                    }
+                    $condition[ $position_control_id ] = $pos_condition;
+                    $element->update_control( $control_id, [ 'condition' => $condition ] );
                 }
-                $condition[ $position_control_id ] = $pos_condition;
-                $element->update_control( $control_id, [ 'condition' => $condition ] );
             }
         }
     }

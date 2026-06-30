@@ -1072,6 +1072,16 @@
                 }
             }
 
+            // Add "Relative" after the Static option if not already present
+            if ($select.find('option[value="relative"]').length === 0) {
+                var $static = $select.find('option[value="static"]');
+                if ($static.length) {
+                    $static.after('<option value="relative">Relative</option>');
+                } else {
+                    $select.prepend('<option value="relative">Relative</option>');
+                }
+            }
+
             // Add "Sticky" at the end if not already present
             if ($select.find('option[value="sticky"]').length === 0) {
                 $select.append('<option value="sticky">Sticky</option>');
@@ -1082,7 +1092,7 @@
          * Scan the panel for position selects and patch them.
          */
         function scanAndPatch() {
-            jQuery('select[data-setting="_position"], select[data-setting="position"]').each(function () {
+            jQuery('select[data-setting^="_position"], select[data-setting^="position"]').each(function () {
                 patchSelect(jQuery(this));
             });
         }
@@ -1091,7 +1101,7 @@
         scanAndPatch();
 
         // Listen on document for focus, mousedown, mouseenter, and click events on the select
-        jQuery(document).on('focus mousedown mouseenter click', 'select[data-setting="_position"], select[data-setting="position"]', function () {
+        jQuery(document).on('focus mousedown mouseenter click', 'select[data-setting^="_position"], select[data-setting^="position"]', function () {
             patchSelect(jQuery(this));
         });
 
