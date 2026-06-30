@@ -64,66 +64,55 @@ class Amna_Core_Position_Extender {
 
         $existing = $controls[ $position_control_id ];
 
-        // Remove the standard control
-        $element->remove_control( $position_control_id );
+        // Define our updated options and prefix class
+        $new_options = [
+            '' => esc_html__( 'Default', 'elementor' ),
+            'static' => esc_html__( 'Static', 'amna-core' ),
+            'relative' => esc_html__( 'Relative', 'amna-core' ),
+            'absolute' => esc_html__( 'Absolute', 'elementor' ),
+            'fixed' => esc_html__( 'Fixed', 'elementor' ),
+            'sticky' => esc_html__( 'Sticky', 'amna-core' ),
+        ];
 
-        // Add the responsive control in its place (appended to end of section by default)
-        $element->add_responsive_control(
-            $position_control_id,
+        // Prepare the new responsive control arguments
+        $desktop_args = array_merge(
+            $existing,
             [
-                'label' => isset( $existing['label'] ) ? $existing['label'] : esc_html__( 'Position', 'elementor' ),
-                'type' => \Elementor\Controls_Manager::SELECT,
-                'default' => isset( $existing['default'] ) ? $existing['default'] : '',
-                'options' => [
-                    '' => esc_html__( 'Default', 'elementor' ),
-                    'static' => esc_html__( 'Static', 'amna-core' ),
-                    'relative' => esc_html__( 'Relative', 'amna-core' ),
-                    'absolute' => esc_html__( 'Absolute', 'elementor' ),
-                    'fixed' => esc_html__( 'Fixed', 'elementor' ),
-                    'sticky' => esc_html__( 'Sticky', 'amna-core' ),
-                ],
+                'responsive' => true,
+                'options' => $new_options,
                 'prefix_class' => 'elementor%s-position-',
-                'frontend_available' => true,
             ]
         );
 
-        // Reorder controls array using Closure binding to place position back to its original order
-        $reorder = function() use ( $position_control_id ) {
+        $tablet_args = array_merge( $desktop_args, [ 'model_to_settings' => false ] );
+        $mobile_args = array_merge( $desktop_args, [ 'model_to_settings' => false ] );
+
+        // Modify the controls array using Closure binding to insert the new controls in-place!
+        $inject_responsive_controls = function() use ( $position_control_id, $desktop_args, $tablet_args, $mobile_args ) {
             $controls = $this->_controls;
-            
-            // Find a target control to insert before (offset or z-index controls)
-            $target_key = '';
-            foreach ( [ '_z_index', 'z_index', '_offset_x', 'offset_x', '_offset_y', 'offset_y', '_position_width', 'position_width' ] as $key ) {
-                if ( isset( $controls[ $key ] ) ) {
-                    $target_key = $key;
-                    break;
+            $new_controls = [];
+
+            foreach ( $controls as $key => $val ) {
+                if ( $key === $position_control_id ) {
+                    // Update desktop control and insert tablet and mobile controls right next to it
+                    $new_controls[ $position_control_id ] = $desktop_args;
+                    $new_controls[ $position_control_id . '_tablet' ] = $tablet_args;
+                    $new_controls[ $position_control_id . '_mobile' ] = $mobile_args;
+                    continue;
                 }
+                
+                // Skip in case they were registered somewhere else
+                if ( $key === $position_control_id . '_tablet' || $key === $position_control_id . '_mobile' ) {
+                    continue;
+                }
+
+                $new_controls[ $key ] = $val;
             }
 
-            if ( $target_key && isset( $controls[ $target_key ] ) ) {
-                $new_controls = [];
-                foreach ( $controls as $key => $val ) {
-                    if ( $key === $target_key ) {
-                        // Insert our position controls (desktop, tablet, mobile) right before the target control
-                        $pos_keys = [ $position_control_id, $position_control_id . '_tablet', $position_control_id . '_mobile' ];
-                        foreach ( $pos_keys as $pk ) {
-                            if ( isset( $controls[ $pk ] ) ) {
-                                $new_controls[ $pk ] = $controls[ $pk ];
-                            }
-                        }
-                    }
-
-                    // Skip the position keys since we insert them at the target key location
-                    if ( in_array( $key, [ $position_control_id, $position_control_id . '_tablet', $position_control_id . '_mobile' ], true ) ) {
-                        continue;
-                    }
-
-                    $new_controls[ $key ] = $val;
-                }
-                $this->_controls = $new_controls;
-            }
+            $this->_controls = $new_controls;
         };
-        $reorder->call( $element );
+
+        $inject_responsive_controls->call( $element );
 
         $element->__amna_position_replaced = true;
 
