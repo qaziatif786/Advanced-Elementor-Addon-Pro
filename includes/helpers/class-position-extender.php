@@ -189,6 +189,28 @@ class Position_Extender {
     }
 
     /**
+     * Map a position value to its correct Elementor CSS class name.
+     * Elementor core uses 'elementor-absolute' and 'elementor-fixed' for those values.
+     * Static, relative and sticky are our custom additions and use the elementor-position-X pattern.
+     *
+     * @param string $value  The position value (e.g. 'absolute', 'fixed', 'relative', 'static', 'sticky').
+     * @param string $prefix Responsive breakpoint prefix, empty for desktop, '-tablet', '-mobile'.
+     * @return string The full CSS class name.
+     */
+    private function get_position_class( string $value, string $prefix = '' ): string {
+        // Elementor's native classes for absolute and fixed (no -position- infix)
+        $native_map = [
+            'absolute' => 'elementor' . $prefix . '-absolute',
+            'fixed'    => 'elementor' . $prefix . '-fixed',
+        ];
+        if ( isset( $native_map[ $value ] ) ) {
+            return $native_map[ $value ];
+        }
+        // Custom positions: static, relative, sticky
+        return 'elementor' . $prefix . '-position-' . $value;
+    }
+
+    /**
      * Resolve responsive prefix class names (resolving the %s literal placeholder).
      *
      * @param \Elementor\Element_Base $element The element instance.
@@ -196,47 +218,50 @@ class Position_Extender {
      */
     public function resolve_responsive_prefix_classes( $element ): void {
         $settings = $element->get_settings_for_display();
-        
-        // Containers use 'position', widgets/others use '_position'
-        $position_control_id = ($element->get_type() === 'container') ? 'position' : '_position';
-        
-        $desktop_val = ! empty( $settings[ $position_control_id ] ) ? $settings[ $position_control_id ] : '';
-        $tablet_val = ! empty( $settings[ $position_control_id . '_tablet' ] ) ? $settings[ $position_control_id . '_tablet' ] : '';
-        $mobile_val = ! empty( $settings[ $position_control_id . '_mobile' ] ) ? $settings[ $position_control_id . '_mobile' ] : '';
-        
-        if ( $desktop_val || $tablet_val || $mobile_val ) {
-            // Remove the raw %s class from wrapper (if generated natively)
-            $wrapper_attributes = $element->get_render_attributes( '_wrapper' );
-            if ( ! empty( $wrapper_attributes['class'] ) ) {
-                $classes = $wrapper_attributes['class'];
-                if ( is_string( $classes ) ) {
-                    $classes = explode( ' ', $classes );
-                }
-                $classes = array_filter( $classes, function( $c ) {
-                    return strpos( $c, '%s' ) === false;
-                } );
-                $element->set_render_attribute( '_wrapper', 'class', $classes );
-            }
-            
-            // Try to empty out the control's prefix_class in the controls stack to prevent Elementor from rendering %s class
-            try {
-                $element->update_control( $position_control_id, [
-                    'prefix_class' => ''
-                ] );
-            } catch ( \Exception $e ) {
-                // Ignore if stack is not loaded
-            }
 
-            // Manually inject the clean classes
-            if ( $desktop_val ) {
-                $element->add_render_attribute( '_wrapper', 'class', 'elementor-position-' . $desktop_val );
+        // Containers use 'position', widgets/others use '_position'
+        $position_control_id = ( $element->get_type() === 'container' ) ? 'position' : '_position';
+
+        $desktop_val = ! empty( $settings[ $position_control_id ] ) ? $settings[ $position_control_id ] : '';
+        $tablet_val  = ! empty( $settings[ $position_control_id . '_tablet' ] ) ? $settings[ $position_control_id . '_tablet' ] : '';
+        $mobile_val  = ! empty( $settings[ $position_control_id . '_mobile' ] ) ? $settings[ $position_control_id . '_mobile' ] : '';
+
+        if ( ! $desktop_val && ! $tablet_val && ! $mobile_val ) {
+            return;
+        }
+
+        // Remove any raw %s placeholder class that Elementor may have injected
+        $wrapper_attributes = $element->get_render_attributes( '_wrapper' );
+        if ( ! empty( $wrapper_attributes['class'] ) ) {
+            $classes = $wrapper_attributes['class'];
+            if ( is_string( $classes ) ) {
+                $classes = explode( ' ', $classes );
             }
-            if ( $tablet_val ) {
-                $element->add_render_attribute( '_wrapper', 'class', 'elementor-tablet-position-' . $tablet_val );
-            }
-            if ( $mobile_val ) {
-                $element->add_render_attribute( '_wrapper', 'class', 'elementor-mobile-position-' . $mobile_val );
-            }
+            // Also strip any stale elementor-*absolute / elementor-*fixed / elementor-*-position-* classes
+            // that Elementor may have already generated via its own prefix_class mechanism
+            $classes = array_filter( $classes, function ( $c ) {
+                return strpos( $c, '%s' ) === false
+                    && ! preg_match( '/^elementor(-tablet|-mobile)?-(absolute|fixed|position-)/', $c );
+            } );
+            $element->set_render_attribute( '_wrapper', 'class', array_values( $classes ) );
+        }
+
+        // Blank out the control prefix_class so Elementor won't re-add its own class
+        try {
+            $element->update_control( $position_control_id, [ 'prefix_class' => '' ] );
+        } catch ( \Exception $e ) {
+            // Ignore
+        }
+
+        // Inject the correctly-named classes
+        if ( $desktop_val ) {
+            $element->add_render_attribute( '_wrapper', 'class', $this->get_position_class( $desktop_val ) );
+        }
+        if ( $tablet_val ) {
+            $element->add_render_attribute( '_wrapper', 'class', $this->get_position_class( $tablet_val, '-tablet' ) );
+        }
+        if ( $mobile_val ) {
+            $element->add_render_attribute( '_wrapper', 'class', $this->get_position_class( $mobile_val, '-mobile' ) );
         }
     }
 }
