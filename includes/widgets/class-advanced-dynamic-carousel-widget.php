@@ -2286,9 +2286,12 @@ class Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
         $swiper_attrs['data-slides-to-scroll-mobile'] = esc_attr($settings['slides_to_scroll_mobile'] ? $settings['slides_to_scroll_mobile'] : ($settings['slides_to_scroll'] ? $settings['slides_to_scroll'] : '1'));
         
         // Slide Gap
-        $swiper_attrs['data-gap'] = esc_attr($settings['slide_gap']['size'] !== '' ? $settings['slide_gap']['size'] : 20);
-        $swiper_attrs['data-gap-tablet'] = esc_attr($settings['slide_gap_tablet']['size'] !== '' ? $settings['slide_gap_tablet']['size'] : $swiper_attrs['data-gap']);
-        $swiper_attrs['data-gap-mobile'] = esc_attr($settings['slide_gap_mobile']['size'] !== '' ? $settings['slide_gap_mobile']['size'] : $swiper_attrs['data-gap']);
+        $gap_desktop = isset( $settings['slide_gap']['size'] ) && $settings['slide_gap']['size'] !== '' ? $settings['slide_gap']['size'] : 20;
+        $gap_tablet  = isset( $settings['slide_gap_tablet']['size'] ) && $settings['slide_gap_tablet']['size'] !== '' ? $settings['slide_gap_tablet']['size'] : $gap_desktop;
+        $gap_mobile  = isset( $settings['slide_gap_mobile']['size'] ) && $settings['slide_gap_mobile']['size'] !== '' ? $settings['slide_gap_mobile']['size'] : $gap_desktop;
+        $swiper_attrs['data-gap']        = esc_attr( $gap_desktop );
+        $swiper_attrs['data-gap-tablet'] = esc_attr( $gap_tablet );
+        $swiper_attrs['data-gap-mobile'] = esc_attr( $gap_mobile );
 
         // Height Settings
         $swiper_attrs['data-equal-height'] = esc_attr($settings['equal_height']);
