@@ -68,89 +68,19 @@ class Position_Extender {
             'static' => esc_html__( 'Static', 'advanced-elementor-addon' ),
             'relative' => esc_html__( 'Relative', 'advanced-elementor-addon' ),
             'absolute' => esc_html__( 'Absolute', 'elementor' ),
-            'fixed' => esc_html__( 'Fixed', 'elementor' ),
-            'sticky' => esc_html__( 'Sticky', 'advanced-elementor-addon' ),
+            'fixed'    => esc_html__( 'Fixed', 'elementor' ),
+            'sticky'   => esc_html__( 'Sticky', 'advanced-elementor-addon' ),
         ];
 
-        // Prepare the new responsive control arguments.
-        // Use 'elementor%s-' so that:
-        //   absolute -> elementor-absolute  (Elementor's native CSS applies position:absolute)
-        //   fixed    -> elementor-fixed     (Elementor's native CSS applies position:fixed)
-        //   static, relative, sticky -> our custom CSS handles those
-        $desktop_args = array_merge(
-            $existing,
-            [
-                'options'      => $new_options,
-                'prefix_class' => 'elementor%s-',
-            ]
-        );
+        // ONLY update the options — do NOT override prefix_class.
+        // Elementor's own prefix_class already generates:
+        //   absolute → elementor-absolute  (Elementor native CSS handles position:absolute)
+        //   fixed    → elementor-fixed     (Elementor native CSS handles position:fixed)
+        // Our CSS in class-assets.php handles the new options: static, relative, sticky.
+        $element->update_control( $position_control_id, [
+            'options' => $new_options,
+        ] );
 
-        $tablet_args = array_merge( $desktop_args, [ 'model_to_settings' => false ] );
-        $mobile_args = array_merge( $desktop_args, [ 'model_to_settings' => false ] );
-
-        // Check if the new responsive controls system is active (Additional Custom Breakpoints)
-        $additional_breakpoints_active = \Elementor\Plugin::$instance->experiments->is_feature_active( 'additional_custom_breakpoints' );
-
-        // Modify the controls array using Closure binding on Controls_Manager stacks array
-        $controls_manager = \Elementor\Plugin::$instance->controls_manager;
-        $stack_id = $element->get_unique_name();
-
-        $inject_responsive_controls = function() use ( $stack_id, $position_control_id, $desktop_args, $tablet_args, $mobile_args, $additional_breakpoints_active ) {
-            if ( ! isset( $this->stacks[ $stack_id ] ) ) {
-                return;
-            }
-
-            $controls = $this->stacks[ $stack_id ]['controls'];
-            $new_controls = [];
-
-            if ( $additional_breakpoints_active ) {
-                // New Responsive Mode: Only register _position with is_responsive => true
-                $desktop_args['is_responsive'] = true;
-                $desktop_args['responsive'] = [];
-
-                foreach ( $controls as $key => $val ) {
-                    if ( $key === $position_control_id ) {
-                        $new_controls[ $position_control_id ] = $desktop_args;
-                        continue;
-                    }
-                    if ( $key === $position_control_id . '_tablet' || $key === $position_control_id . '_mobile' ) {
-                        continue;
-                    }
-                    $new_controls[ $key ] = $val;
-                }
-            } else {
-                // Old Responsive Mode: Register all three with parent/inheritors properties
-                $desktop_args['parent'] = null;
-                $desktop_args['inheritors'] = [ $position_control_id . '_tablet' ];
-                $desktop_args['responsive'] = [ 'max' => 'desktop' ];
-
-                $tablet_args['parent'] = $position_control_id;
-                $tablet_args['inheritors'] = [ $position_control_id . '_mobile' ];
-                $tablet_args['responsive'] = [ 'max' => 'tablet' ];
-
-                $mobile_args['parent'] = $position_control_id . '_tablet';
-                $mobile_args['inheritors'] = [];
-                $mobile_args['responsive'] = [ 'max' => 'mobile' ];
-
-                foreach ( $controls as $key => $val ) {
-                    if ( $key === $position_control_id ) {
-                        $new_controls[ $position_control_id ] = $desktop_args;
-                        $new_controls[ $position_control_id . '_tablet' ] = $tablet_args;
-                        $new_controls[ $position_control_id . '_mobile' ] = $mobile_args;
-                        continue;
-                    }
-                    if ( $key === $position_control_id . '_tablet' || $key === $position_control_id . '_mobile' ) {
-                        continue;
-                    }
-                    $new_controls[ $key ] = $val;
-                }
-            }
-
-            $this->stacks[ $stack_id ]['controls'] = $new_controls;
-        };
-
-        $inject_responsive_controls = \Closure::bind( $inject_responsive_controls, $controls_manager, 'Elementor\Controls_Manager' );
-        $inject_responsive_controls();
 
         $element->__aeo_position_replaced = true;
 
