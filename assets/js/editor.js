@@ -123,8 +123,6 @@
 
         /**
          * Rebuild and inject CSS rules for hover-bound elements inside the editor iframe.
-         *        /**
-         * Rebuild and inject CSS rules for hover-bound elements inside the editor iframe.
          */
         var updateEditorHoverBindStyles = function() {
             if (!window.elementor || !elementor.$preview || !elementor.$preview[0]) {
@@ -269,7 +267,7 @@
                     updateEditorHoverBindStyles();
                     return;
                 }
-            }   }
+            }
             if (startupTries < 150) { // Try for up to 7.5 seconds
                 setTimeout(runStartupHoverBind, 50);
             }
