@@ -2,7 +2,7 @@ jQuery(window).on('elementor/frontend/init', function () {
 
     const initSwiper = function ($scope) {
 
-        const slider = $scope.find('.amna-core-swiper');
+        const slider = $scope.find('.aeo-core-swiper');
 
         if (!slider.length) {
             return;
@@ -25,13 +25,13 @@ jQuery(window).on('elementor/frontend/init', function () {
                 loop: true,
 
                 pagination: {
-                    el: $this.find('.amna-core-swiper-pagination')[0],
+                    el: $this.find('.aeo-core-swiper-pagination')[0],
                     clickable: true,
                 },
 
                 navigation: {
-                    nextEl: $this.find('.amna-core-swiper-next')[0],
-                    prevEl: $this.find('.amna-core-swiper-prev')[0],
+                    nextEl: $this.find('.aeo-core-swiper-next')[0],
+                    prevEl: $this.find('.aeo-core-swiper-prev')[0],
                 },
 
                 breakpoints: {
@@ -56,7 +56,7 @@ jQuery(window).on('elementor/frontend/init', function () {
     };
 
     elementorFrontend.hooks.addAction(
-        'frontend/element_ready/amna_core_dynamic_posts.default',
+        'frontend/element_ready/aeo_core_dynamic_posts.default',
         initSwiper
     );
 

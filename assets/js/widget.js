@@ -2,9 +2,9 @@
 
     'use strict';
 
-    function initAmnaSwiper($scope) {
+    function initAEOSwiper($scope) {
 
-        let swiperContainers = $scope.find('.amna-core-swiper');
+        let swiperContainers = $scope.find('.aeo-core-swiper');
 
         if (!swiperContainers.length) {
             return;
@@ -52,7 +52,7 @@
 
             const direction = $(this).data('direction') || 'horizontal';
 
-            const $numbersContainer = $(this).find('.amna-carousel-numbers');
+            const $numbersContainer = $(this).find('.aeo-carousel-numbers');
             const showNumbers = $numbersContainer.length > 0;
             const numberFormat = $numbersContainer.data('format') || 'fraction';
 
@@ -71,8 +71,8 @@
                     totalStr = totalStr.padStart(2, '0');
                 }
 
-                $numbersContainer.find('.amna-carousel-number-current').text(currentStr);
-                $numbersContainer.find('.amna-carousel-number-total').text(totalStr);
+                $numbersContainer.find('.aeo-carousel-number-current').text(currentStr);
+                $numbersContainer.find('.aeo-carousel-number-total').text(totalStr);
             };
 
             /*
@@ -177,7 +177,7 @@
     |--------------------------------------------------------------------------
     */
 
-    $(document).on('click auxclick', '.amna-core-card-link-wrapper', function (e) {
+    $(document).on('click auxclick', '.aeo-core-card-link-wrapper', function (e) {
         if ($(e.target).closest('a, button, .swiper-pagination, .swiper-button-prev, .swiper-button-next').length) {
             return;
         }
@@ -201,7 +201,7 @@
     | LOAD MORE AJAX HANDLER
     |--------------------------------------------------------------------------
     */
-    $(document).on('click', '.amna-core-load-more-btn', function (e) {
+    $(document).on('click', '.aeo-core-load-more-btn', function (e) {
         e.preventDefault();
         
         const $btn = $(this);
@@ -227,7 +227,7 @@
             url: ajaxUrl,
             type: 'POST',
             data: {
-                action: 'amna_core_load_more',
+                action: 'aeo_core_load_more',
                 page: nextPage,
                 widget_type: widgetType,
                 settings: settings
@@ -235,7 +235,7 @@
             success: function (response) {
                 $btn.removeClass('loading');
                 if (response.success && response.data && response.data.html) {
-                    const $grid = $btn.closest('.elementor-widget-container').find('.amna-core-grid');
+                    const $grid = $btn.closest('.elementor-widget-container').find('.aeo-core-grid');
                     if ($grid.length) {
                         $grid.append(response.data.html);
                     }
@@ -244,12 +244,12 @@
                     $btn.text(originalText);
                     
                     if (nextPage >= maxPages) {
-                        $btn.parent('.amna-core-load-more-wrap').remove();
+                        $btn.parent('.aeo-core-load-more-wrap').remove();
                     }
                 } else {
                     $btn.text('No more posts');
                     setTimeout(() => {
-                        $btn.parent('.amna-core-load-more-wrap').remove();
+                        $btn.parent('.aeo-core-load-more-wrap').remove();
                     }, 2000);
                 }
             },
@@ -271,13 +271,13 @@
     */
     function initSingleAdvancedSwiper(swiperElement, $scope) {
         const $swiper = $(swiperElement);
-        const $wrapper = $swiper.find('.amna-advanced-swiper-wrapper');
+        const $wrapper = $swiper.find('.aeo-advanced-swiper-wrapper');
 
         // Wrap direct children in swiper-slide if they are not already wrapped (frontend rendering support)
         $wrapper.children('.elementor-element').each(function () {
             const $child = $(this);
-            if (!$child.parent().hasClass('amna-advanced-swiper-slide')) {
-                $child.wrap('<div class="swiper-slide"><div class="amna-advanced-swiper-slide"></div></div>');
+            if (!$child.parent().hasClass('aeo-advanced-swiper-slide')) {
+                $child.wrap('<div class="swiper-slide"><div class="aeo-advanced-swiper-slide"></div></div>');
             }
         });
 
@@ -334,8 +334,8 @@
         const hasArrows = $swiper.data('has-arrows') === 'yes';
         const hasPagination = $swiper.data('has-pagination') === 'yes';
         const paginationType = $swiper.data('pagination-type') || 'bullets';
-        const showNumbers = $scope.find('.amna-carousel-numbers').length > 0;
-        const numberFormat = $scope.find('.amna-carousel-numbers').data('format') || 'fraction';
+        const showNumbers = $scope.find('.aeo-carousel-numbers').length > 0;
+        const numberFormat = $scope.find('.aeo-carousel-numbers').data('format') || 'fraction';
 
         // Set transition easing curve
         let easingValue = 'ease';
@@ -475,15 +475,15 @@
             // Navigation
             if (hasArrows) {
                 swiperConfig.navigation = {
-                    prevEl: $scope.find('.amna-carousel-prev')[0],
-                    nextEl: $scope.find('.amna-carousel-next')[0],
+                    prevEl: $scope.find('.aeo-carousel-prev')[0],
+                    nextEl: $scope.find('.aeo-carousel-next')[0],
                 };
             }
 
             // Pagination
             if (hasPagination) {
                 swiperConfig.pagination = {
-                    el: $scope.find('.amna-carousel-pagination')[0],
+                    el: $scope.find('.aeo-carousel-pagination')[0],
                     clickable: true,
                     type: paginationType === 'dynamic' ? 'bullets' : paginationType,
                     dynamicBullets: paginationType === 'dynamic',
@@ -506,8 +506,8 @@
                     totalStr = totalStr.padStart(2, '0');
                 }
 
-                $scope.find('.amna-carousel-number-current').text(currentStr);
-                $scope.find('.amna-carousel-number-total').text(totalStr);
+                $scope.find('.aeo-carousel-number-current').text(currentStr);
+                $scope.find('.aeo-carousel-number-total').text(totalStr);
             };
 
             swiperConfig.on = {
@@ -540,24 +540,24 @@
         }, 500);
     }
 
-    function initAmnaAdvancedSwiper($scope) {
+    function initAEOAdvancedSwiper($scope) {
         if (window.elementorFrontend && elementorFrontend.isEditMode()) {
             return;
         }
-        let swiperContainers = $scope.find('.amna-advanced-swiper');
+        let swiperContainers = $scope.find('.aeo-advanced-swiper');
         if (!swiperContainers.length) {
             return;
         }
         swiperContainers.each(function () {
-            initSingleAdvancedSwiper(this, $(this).closest('.amna-advanced-carousel-wrapper'));
+            initSingleAdvancedSwiper(this, $(this).closest('.aeo-advanced-carousel-wrapper'));
         });
     }
 
     function initEditorAdvancedCarousel($scope) {
-        const swiperElement = $scope.find('.amna-advanced-swiper')[0];
+        const swiperElement = $scope.find('.aeo-advanced-swiper')[0];
         if (!swiperElement) return;
 
-        const $wrapper = $(swiperElement).find('.amna-advanced-swiper-wrapper');
+        const $wrapper = $(swiperElement).find('.aeo-advanced-swiper-wrapper');
         if (!$wrapper.length) return;
 
         const widgetId = $scope.closest('.elementor-element').data('id') || $scope.data('id');
@@ -714,7 +714,7 @@
             if (carouselType === null)         carouselType = $(swiperElement).attr('data-type') || 'standard';
             if (transitionEffect === null)     transitionEffect = $(swiperElement).attr('data-effect') || 'slide';
             if (paginationType === null)       paginationType = $(swiperElement).attr('data-pagination-type') || 'bullets';
-            if (showSlideNumbers === null)     showSlideNumbers = $scope.find('.amna-carousel-numbers').length > 0;
+            if (showSlideNumbers === null)     showSlideNumbers = $scope.find('.aeo-carousel-numbers').length > 0;
 
             return { spv, spvTablet, spvMobile, gap, gapTablet, gapMobile, autoplay, autoplayDelay, pauseHover, pauseInteraction, reverseDirection, carouselType, transitionEffect, paginationType, showSlideNumbers };
         };
@@ -742,8 +742,8 @@
             gap = parseInt(gap) || 0;
 
             $wrapper.css({
-                '--amna-editor-spv': spv,
-                '--amna-editor-gap': gap + 'px'
+                '--aeo-editor-spv': spv,
+                '--aeo-editor-gap': gap + 'px'
             });
 
             const $children = $wrapper.children('.elementor-element');
@@ -886,7 +886,7 @@
             }
 
             // ─── Pagination Bullets in Editor ───
-            const $pagContainer = $scope.find('.amna-carousel-pagination');
+            const $pagContainer = $scope.find('.aeo-carousel-pagination');
             if ($pagContainer.length) {
                 if (cfg.paginationType === 'none' || totalSlides === 0) {
                     $pagContainer.hide();
@@ -916,7 +916,7 @@
             }
 
             // ─── Slide Numbers in Editor ───
-            const $numbersContainer = $scope.find('.amna-carousel-numbers');
+            const $numbersContainer = $scope.find('.aeo-carousel-numbers');
             if ($numbersContainer.length) {
                 if (cfg.showSlideNumbers && totalSlides > 0) {
                     $numbersContainer.show();
@@ -930,8 +930,8 @@
                         totalStr = totalStr.padStart(2, '0');
                     }
 
-                    $numbersContainer.find('.amna-carousel-number-current').text(currentStr);
-                    $numbersContainer.find('.amna-carousel-number-total').text(totalStr);
+                    $numbersContainer.find('.aeo-carousel-number-current').text(currentStr);
+                    $numbersContainer.find('.aeo-carousel-number-total').text(totalStr);
                 } else {
                     $numbersContainer.hide();
                 }
@@ -1077,20 +1077,20 @@
         function handleArrowEvent(e) {
             if (!document.body.classList.contains('elementor-editor-active')) return;
 
-            const arrowBtn = e.target.closest('.amna-carousel-prev, .amna-carousel-next');
+            const arrowBtn = e.target.closest('.aeo-carousel-prev, .aeo-carousel-next');
             if (!arrowBtn) return;
 
-            const carouselWrapper = arrowBtn.closest('.amna-advanced-carousel-wrapper');
+            const carouselWrapper = arrowBtn.closest('.aeo-advanced-carousel-wrapper');
             if (!carouselWrapper) return;
 
-            const swiperEl = carouselWrapper.querySelector('.amna-advanced-swiper');
+            const swiperEl = carouselWrapper.querySelector('.aeo-advanced-swiper');
             if (!swiperEl || !swiperEl._amnaEditorNavigate) return;
 
             e.stopPropagation();
             e.preventDefault();
 
             if (e.type === 'mousedown' || e.type === 'pointerdown') {
-                const direction = arrowBtn.classList.contains('amna-carousel-prev') ? 'prev' : 'next';
+                const direction = arrowBtn.classList.contains('aeo-carousel-prev') ? 'prev' : 'next';
                 swiperEl._amnaEditorNavigate(direction);
             }
         }
@@ -1112,13 +1112,13 @@
         function handlePaginationEvent(e) {
             if (!document.body.classList.contains('elementor-editor-active')) return;
 
-            const bullet = e.target.closest('.amna-carousel-pagination .swiper-pagination-bullet');
+            const bullet = e.target.closest('.aeo-carousel-pagination .swiper-pagination-bullet');
             if (!bullet) return;
 
-            const carouselWrapper = bullet.closest('.amna-advanced-carousel-wrapper');
+            const carouselWrapper = bullet.closest('.aeo-advanced-carousel-wrapper');
             if (!carouselWrapper) return;
 
-            const swiperEl = carouselWrapper.querySelector('.amna-advanced-swiper');
+            const swiperEl = carouselWrapper.querySelector('.aeo-advanced-swiper');
             if (!swiperEl || !swiperEl._amnaEditorUpdateLayout) return;
 
             e.stopPropagation();
@@ -1147,8 +1147,8 @@
 
     $(window).on('load', function () {
 
-        initAmnaSwiper($(document));
-        initAmnaAdvancedSwiper($(document));
+        initAEOSwiper($(document));
+        initAEOAdvancedSwiper($(document));
 
     });
 
@@ -1161,10 +1161,10 @@
     jQuery(window).on('elementor/frontend/init', function () {
 
 		elementorFrontend.hooks.addAction(
-			'frontend/element_ready/amna_dynamic_post_carousel.default',
+			'frontend/element_ready/aeo_dynamic_post_carousel.default',
 			function ($scope) {
 
-				const swiperElement = $scope.find('.amna-core-swiper')[0];
+				const swiperElement = $scope.find('.aeo-core-swiper')[0];
 
 				if (!swiperElement) {
 					return;
@@ -1236,13 +1236,13 @@
 		);
 
 		elementorFrontend.hooks.addAction(
-			'frontend/element_ready/amna_advanced_dynamic_carousel.default',
+			'frontend/element_ready/aeo_advanced_dynamic_carousel.default',
 			function ($scope) {
 				if (elementorFrontend.isEditMode()) {
 					initEditorAdvancedCarousel($scope);
 					return;
 				}
-				const swiperElement = $scope.find('.amna-advanced-swiper')[0];
+				const swiperElement = $scope.find('.aeo-advanced-swiper')[0];
 				if (swiperElement) {
 					initSingleAdvancedSwiper(swiperElement, $scope);
 				}

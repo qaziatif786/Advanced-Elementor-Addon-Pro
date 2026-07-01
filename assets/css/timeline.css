@@ -1,4 +1,4 @@
-.amna-core-timeline-container {
+.aeo-core-timeline-container {
     --primary: #0073aa;
     --primary-glow: rgba(0, 115, 170, 0.3);
     --text-title: #222222;
@@ -13,18 +13,18 @@
 }
 
 /* Gradient Background Override */
-.amna-core-timeline-container.amna-core-timeline-container-gradient {
+.aeo-core-timeline-container.aeo-core-timeline-container-gradient {
     background: linear-gradient(135deg, var(--grad-start, transparent) 0%, var(--grad-end, transparent) 100%);
 }
 
-.amna-core-timeline-wrapper {
+.aeo-core-timeline-wrapper {
     position: relative;
     z-index: 1;
     width: 100%;
 }
 
 /* Timeline Vertical Line */
-.amna-core-timeline-line-wrapper {
+.aeo-core-timeline-line-wrapper {
     position: absolute;
     top: 0;
     bottom: 0;
@@ -32,19 +32,19 @@
     z-index: 1; /* Keep line below nodes */
 }
 
-.amna-core-timeline-line-bg, 
-.amna-core-timeline-line-progress {
+.aeo-core-timeline-line-bg, 
+.aeo-core-timeline-line-progress {
     position: absolute;
     top: 0;
     height: 100%;
     border-left: 2px solid transparent;
 }
 
-.amna-core-timeline-line-bg {
+.aeo-core-timeline-line-bg {
     border-left-color: #e0e0e0;
 }
 
-.amna-core-timeline-line-progress {
+.aeo-core-timeline-line-progress {
     border-left-color: var(--primary);
     height: 0%;
     filter: drop-shadow(0 0 8px var(--primary-glow));
@@ -52,7 +52,7 @@
 }
 
 /* Timeline Items */
-.amna-core-timeline-item {
+.aeo-core-timeline-item {
     position: relative;
     width: 100%;
     margin-bottom: 80px;
@@ -63,12 +63,12 @@
     z-index: 2; /* Keep items above vertical line */
 }
 
-.amna-core-timeline-item:last-child {
+.aeo-core-timeline-item:last-child {
     margin-bottom: 0 !important;
 }
 
 /* Nodes & Active States */
-.amna-core-timeline-node {
+.aeo-core-timeline-node {
     position: absolute;
     width: 50px;
     height: 50px;
@@ -76,7 +76,7 @@
     box-sizing: border-box;
 }
 
-.amna-core-timeline-node-inner {
+.aeo-core-timeline-node-inner {
     width: 100%;
     height: 100%;
     background: #ffffff;
@@ -94,7 +94,7 @@
     line-height: 1;
 }
 
-.amna-core-timeline-item.is-active .amna-core-timeline-node-inner {
+.aeo-core-timeline-item.is-active .aeo-core-timeline-node-inner {
     border-color: var(--primary);
     color: var(--primary);
     box-shadow: 0 0 15px var(--primary-glow);
@@ -105,99 +105,99 @@
    --------------------------------------------------------- */
 
 /* ALTERNATING COLUMNS */
-.amna-core-timeline-align-alternate .amna-core-timeline-line-wrapper {
+.aeo-core-timeline-align-alternate .aeo-core-timeline-line-wrapper {
     left: 50%;
     transform: translateX(-50%);
 }
 
-.amna-core-timeline-align-alternate .amna-core-timeline-line-bg, 
-.amna-core-timeline-align-alternate .amna-core-timeline-line-progress {
+.aeo-core-timeline-align-alternate .aeo-core-timeline-line-bg, 
+.aeo-core-timeline-align-alternate .aeo-core-timeline-line-progress {
     left: 50%;
     transform: translateX(-50%);
 }
 
 /* ALTERNATE STYLE: SAME-SIDE */
-.amna-core-timeline-style-same-side.amna-core-timeline-align-alternate .amna-core-timeline-item {
+.aeo-core-timeline-style-same-side.aeo-core-timeline-align-alternate .aeo-core-timeline-item {
     width: 50%;
 }
 
-.amna-core-timeline-style-same-side.amna-core-timeline-align-alternate .amna-core-timeline-layout-left {
+.aeo-core-timeline-style-same-side.aeo-core-timeline-align-alternate .aeo-core-timeline-layout-left {
     left: 0;
     justify-content: flex-end;
     padding-right: 45px;
 }
 
-.amna-core-timeline-style-same-side.amna-core-timeline-align-alternate .amna-core-timeline-layout-right {
+.aeo-core-timeline-style-same-side.aeo-core-timeline-align-alternate .aeo-core-timeline-layout-right {
     left: 50%;
     justify-content: flex-start;
     padding-left: 45px;
 }
 
-.amna-core-timeline-style-same-side.amna-core-timeline-align-alternate .amna-core-timeline-layout-left .amna-core-timeline-node {
+.aeo-core-timeline-style-same-side.aeo-core-timeline-align-alternate .aeo-core-timeline-layout-left .aeo-core-timeline-node {
     right: 0;
     top: 50%;
     transform: translate(50%, -50%);
 }
 
-.amna-core-timeline-style-same-side.amna-core-timeline-align-alternate .amna-core-timeline-layout-right .amna-core-timeline-node {
+.aeo-core-timeline-style-same-side.aeo-core-timeline-align-alternate .aeo-core-timeline-layout-right .aeo-core-timeline-node {
     left: 0;
     top: 50%;
     transform: translate(-50%, -50%);
 }
 
 /* ALTERNATE STYLE: SPLIT */
-.amna-core-timeline-style-split.amna-core-timeline-align-alternate .amna-core-timeline-item {
+.aeo-core-timeline-style-split.aeo-core-timeline-align-alternate .aeo-core-timeline-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
     width: 100%;
 }
 
-.amna-core-timeline-style-split.amna-core-timeline-align-alternate .amna-core-timeline-node {
+.aeo-core-timeline-style-split.aeo-core-timeline-align-alternate .aeo-core-timeline-node {
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
 }
 
-.amna-core-timeline-style-split .amna-core-timeline-img-col,
-.amna-core-timeline-style-split .amna-core-timeline-text-col {
+.aeo-core-timeline-style-split .aeo-core-timeline-img-col,
+.aeo-core-timeline-style-split .aeo-core-timeline-text-col {
     width: 44%;
     flex: 0 0 44%;
     box-sizing: border-box;
 }
 
 /* Alternating split order and auto-margins to push columns to respective sides */
-.amna-core-timeline-align-alternate.amna-core-timeline-style-split .amna-core-timeline-layout-left .amna-core-timeline-img-col {
+.aeo-core-timeline-align-alternate.aeo-core-timeline-style-split .aeo-core-timeline-layout-left .aeo-core-timeline-img-col {
     order: 2;
     margin-left: auto;
 }
 
-.amna-core-timeline-align-alternate.amna-core-timeline-style-split .amna-core-timeline-layout-left .amna-core-timeline-text-col {
+.aeo-core-timeline-align-alternate.aeo-core-timeline-style-split .aeo-core-timeline-layout-left .aeo-core-timeline-text-col {
     order: 1;
     margin-right: auto;
     text-align: left;
 }
 
-.amna-core-timeline-align-alternate.amna-core-timeline-style-split .amna-core-timeline-layout-right .amna-core-timeline-img-col {
+.aeo-core-timeline-align-alternate.aeo-core-timeline-style-split .aeo-core-timeline-layout-right .aeo-core-timeline-img-col {
     order: 1;
     margin-right: auto;
 }
 
-.amna-core-timeline-align-alternate.amna-core-timeline-style-split .amna-core-timeline-layout-right .amna-core-timeline-text-col {
+.aeo-core-timeline-align-alternate.aeo-core-timeline-style-split .aeo-core-timeline-layout-right .aeo-core-timeline-text-col {
     order: 2;
     margin-left: auto;
     text-align: left;
 }
 
-.amna-core-timeline-style-split .amna-core-timeline-card {
+.aeo-core-timeline-style-split .aeo-core-timeline-card {
     max-width: 100% !important;
     width: 100% !important;
     display: block !important; /* overrides inner card alignments in split mode */
 }
 
 /* If alignment is left or right and card has no image, let the text card expand to full width */
-.amna-core-timeline-align-left.amna-core-timeline-style-split .amna-core-timeline-item:not(:has(.amna-core-timeline-img-col)) .amna-core-timeline-text-col,
-.amna-core-timeline-align-right.amna-core-timeline-style-split .amna-core-timeline-item:not(:has(.amna-core-timeline-img-col)) .amna-core-timeline-text-col {
+.aeo-core-timeline-align-left.aeo-core-timeline-style-split .aeo-core-timeline-item:not(:has(.aeo-core-timeline-img-col)) .aeo-core-timeline-text-col,
+.aeo-core-timeline-align-right.aeo-core-timeline-style-split .aeo-core-timeline-item:not(:has(.aeo-core-timeline-img-col)) .aeo-core-timeline-text-col {
     width: 100% !important;
     flex: 0 0 100% !important;
     margin-left: 0 !important;
@@ -205,44 +205,44 @@
 }
 
 /* If alignment is alternate and card has no image, let the text card occupy its designated side */
-.amna-core-timeline-align-alternate.amna-core-timeline-style-split .amna-core-timeline-layout-left:not(:has(.amna-core-timeline-img-col)) .amna-core-timeline-text-col {
+.aeo-core-timeline-align-alternate.aeo-core-timeline-style-split .aeo-core-timeline-layout-left:not(:has(.aeo-core-timeline-img-col)) .aeo-core-timeline-text-col {
     margin-right: 56% !important;
     margin-left: 0 !important;
 }
 
-.amna-core-timeline-align-alternate.amna-core-timeline-style-split .amna-core-timeline-layout-right:not(:has(.amna-core-timeline-img-col)) .amna-core-timeline-text-col {
+.aeo-core-timeline-align-alternate.aeo-core-timeline-style-split .aeo-core-timeline-layout-right:not(:has(.aeo-core-timeline-img-col)) .aeo-core-timeline-text-col {
     margin-left: 56% !important;
     margin-right: 0 !important;
 }
 
 /* LEFT ALIGNED CONTENT (Line is Left, Cards are Right) */
-.amna-core-timeline-align-left .amna-core-timeline-line-wrapper {
+.aeo-core-timeline-align-left .aeo-core-timeline-line-wrapper {
     left: 25px;
 }
 
-.amna-core-timeline-align-left .amna-core-timeline-line-bg, 
-.amna-core-timeline-align-left .amna-core-timeline-line-progress {
+.aeo-core-timeline-align-left .aeo-core-timeline-line-bg, 
+.aeo-core-timeline-align-left .aeo-core-timeline-line-progress {
     left: 0;
 }
 
-.amna-core-timeline-align-left .amna-core-timeline-item {
+.aeo-core-timeline-align-left .aeo-core-timeline-item {
     padding-left: 70px;
     justify-content: flex-start;
 }
 
-.amna-core-timeline-align-left .amna-core-timeline-node {
+.aeo-core-timeline-align-left .aeo-core-timeline-node {
     left: 25px;
     top: 50%;
     transform: translate(-50%, -50%);
 }
 
 /* Left Align Split Layout: spacing inside items */
-.amna-core-timeline-style-split.amna-core-timeline-align-left .amna-core-timeline-img-col {
+.aeo-core-timeline-style-split.aeo-core-timeline-align-left .aeo-core-timeline-img-col {
     order: 1;
     width: 35%;
     flex: 0 0 35%;
 }
-.amna-core-timeline-style-split.amna-core-timeline-align-left .amna-core-timeline-text-col {
+.aeo-core-timeline-style-split.aeo-core-timeline-align-left .aeo-core-timeline-text-col {
     order: 2;
     width: 60%;
     flex: 0 0 60%;
@@ -250,40 +250,40 @@
 }
 
 /* RIGHT ALIGNED CONTENT (Line is Right, Cards are Left) */
-.amna-core-timeline-align-right .amna-core-timeline-line-wrapper {
+.aeo-core-timeline-align-right .aeo-core-timeline-line-wrapper {
     right: 25px;
 }
 
-.amna-core-timeline-align-right .amna-core-timeline-line-bg, 
-.amna-core-timeline-align-right .amna-core-timeline-line-progress {
+.aeo-core-timeline-align-right .aeo-core-timeline-line-bg, 
+.aeo-core-timeline-align-right .aeo-core-timeline-line-progress {
     right: 0;
 }
 
-.amna-core-timeline-align-right .amna-core-timeline-item {
+.aeo-core-timeline-align-right .aeo-core-timeline-item {
     padding-right: 70px;
     justify-content: flex-end;
 }
 
-.amna-core-timeline-align-right .amna-core-timeline-node {
+.aeo-core-timeline-align-right .aeo-core-timeline-node {
     right: 25px;
     top: 50%;
     transform: translate(50%, -50%);
 }
 
 /* Right Align Split Layout: spacing inside items */
-.amna-core-timeline-style-split.amna-core-timeline-align-right .amna-core-timeline-text-col {
+.aeo-core-timeline-style-split.aeo-core-timeline-align-right .aeo-core-timeline-text-col {
     order: 1;
     width: 60%;
     flex: 0 0 60%;
     margin-right: 5%;
 }
-.amna-core-timeline-style-split.amna-core-timeline-align-right .amna-core-timeline-img-col {
+.aeo-core-timeline-style-split.aeo-core-timeline-align-right .aeo-core-timeline-img-col {
     order: 2;
     width: 35%;
     flex: 0 0 35%;
 }
 
-.amna-core-timeline-card {
+.aeo-core-timeline-card {
     background: #ffffff;
     padding: 25px;
     border-radius: 8px;
@@ -299,28 +299,28 @@
 }
 
 /* Card alignment when custom Max Width is set */
-.amna-core-timeline-layout-left .amna-core-timeline-card {
+.aeo-core-timeline-layout-left .aeo-core-timeline-card {
     margin-left: auto;
     margin-right: 0;
 }
-.amna-core-timeline-layout-right .amna-core-timeline-card {
+.aeo-core-timeline-layout-right .aeo-core-timeline-card {
     margin-left: 0;
     margin-right: auto;
 }
 
 /* Override for global Left Aligned layout (all cards should align left) */
-.amna-core-timeline-align-left .amna-core-timeline-card {
+.aeo-core-timeline-align-left .aeo-core-timeline-card {
     margin-left: 0 !important;
     margin-right: auto !important;
 }
 
 /* Override for global Right Aligned layout (all cards should align right) */
-.amna-core-timeline-align-right .amna-core-timeline-card {
+.aeo-core-timeline-align-right .aeo-core-timeline-card {
     margin-left: auto !important;
     margin-right: 0 !important;
 }
 
-.amna-core-timeline-text-col {
+.aeo-core-timeline-text-col {
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -331,17 +331,17 @@
 /* ---------------------------------------------------------
    CARD HOVER EFFECTS
    --------------------------------------------------------- */
-[data-card-hover="lift"] .amna-core-timeline-card:hover {
+[data-card-hover="lift"] .aeo-core-timeline-card:hover {
     transform: translateY(-8px) !important;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1) !important;
 }
 
-[data-card-hover="scale"] .amna-core-timeline-card:hover {
+[data-card-hover="scale"] .aeo-core-timeline-card:hover {
     transform: scale(1.03) !important;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08) !important;
 }
 
-[data-card-hover="glow"] .amna-core-timeline-card:hover {
+[data-card-hover="glow"] .aeo-core-timeline-card:hover {
     border-color: var(--primary) !important;
     box-shadow: 0 0 20px var(--primary-glow) !important;
 }
@@ -349,7 +349,7 @@
 /* ---------------------------------------------------------
    BADGES & TYPOGRAPHY & BUTTONS
    --------------------------------------------------------- */
-.amna-core-timeline-badge {
+.aeo-core-timeline-badge {
     display: inline-block;
     align-self: flex-start;
     padding: 4px 12px;
@@ -362,12 +362,12 @@
     background: rgba(0, 0, 0, 0.02);
 }
 
-.amna-core-timeline-badge-blue { color: #0073aa; }
-.amna-core-timeline-badge-green { color: #46b450; }
-.amna-core-timeline-badge-purple { color: #826eb4; }
-.amna-core-timeline-badge-orange { color: #d54e21; }
+.aeo-core-timeline-badge-blue { color: #0073aa; }
+.aeo-core-timeline-badge-green { color: #46b450; }
+.aeo-core-timeline-badge-purple { color: #826eb4; }
+.aeo-core-timeline-badge-orange { color: #d54e21; }
 
-.amna-core-timeline-title {
+.aeo-core-timeline-title {
     font-size: 24px;
     font-weight: 700;
     margin: 0 0 10px 0;
@@ -375,17 +375,17 @@
     color: var(--text-title);
 }
 
-.amna-core-timeline-title a {
+.aeo-core-timeline-title a {
     color: inherit;
     text-decoration: none;
     transition: color 0.3s;
 }
 
-.amna-core-timeline-title a:hover {
+.aeo-core-timeline-title a:hover {
     color: var(--primary);
 }
 
-.amna-core-timeline-desc {
+.aeo-core-timeline-desc {
     font-size: 14px;
     line-height: 1.6;
     margin: 0;
@@ -393,17 +393,17 @@
 }
 
 /* WYSIWYG text styling inside descriptions */
-.amna-core-timeline-desc ul, 
-.amna-core-timeline-desc ol {
+.aeo-core-timeline-desc ul, 
+.aeo-core-timeline-desc ol {
     margin: 10px 0;
     padding-left: 20px;
 }
 
-.amna-core-timeline-readmore-wrapper {
+.aeo-core-timeline-readmore-wrapper {
     margin-top: 15px;
 }
 
-.amna-core-timeline-readmore {
+.aeo-core-timeline-readmore {
     display: inline-block;
     padding: 10px 20px;
     font-size: 13px;
@@ -415,7 +415,7 @@
     border-radius: 4px;
 }
 
-.amna-core-timeline-readmore:hover {
+.aeo-core-timeline-readmore:hover {
     color: #ffffff;
     background-color: #005177;
     text-decoration: none;
@@ -424,60 +424,60 @@
 /* ---------------------------------------------------------
    ENTRANCE ANIMATIONS & VIEWPORT TRIGGERING
    --------------------------------------------------------- */
-.amna-core-timeline-card, 
-.amna-core-timeline-img-card,
-.amna-core-timeline-node {
+.aeo-core-timeline-card, 
+.aeo-core-timeline-img-card,
+.aeo-core-timeline-node {
     opacity: 0;
     transition: all 0.8s cubic-bezier(0.215, 0.610, 0.355, 1);
 }
 
 /* Node Initial States for Entry */
-.amna-core-timeline-node {
+.aeo-core-timeline-node {
     /* Node fades in simply without grow effect */
 }
 
 /* Card Initial Animations */
-.anim-fade-up .amna-core-timeline-card,
-.anim-fade-up .amna-core-timeline-img-card { transform: translateY(60px); }
+.anim-fade-up .aeo-core-timeline-card,
+.anim-fade-up .aeo-core-timeline-img-card { transform: translateY(60px); }
 
-.anim-fade-in .amna-core-timeline-card,
-.anim-fade-in .amna-core-timeline-img-card { transform: scale(0.95); }
+.anim-fade-in .aeo-core-timeline-card,
+.anim-fade-in .aeo-core-timeline-img-card { transform: scale(0.95); }
 
-.anim-zoom-in .amna-core-timeline-card,
-.anim-zoom-in .amna-core-timeline-img-card { transform: scale(0.7); }
+.anim-zoom-in .aeo-core-timeline-card,
+.anim-zoom-in .aeo-core-timeline-img-card { transform: scale(0.7); }
 
-.anim-slide-left .amna-core-timeline-card,
-.anim-slide-left .amna-core-timeline-img-card { transform: translateX(60px); }
+.anim-slide-left .aeo-core-timeline-card,
+.anim-slide-left .aeo-core-timeline-img-card { transform: translateX(60px); }
 
-.anim-slide-right .amna-core-timeline-card,
-.anim-slide-right .amna-core-timeline-img-card { transform: translateX(-60px); }
+.anim-slide-right .aeo-core-timeline-card,
+.anim-slide-right .aeo-core-timeline-img-card { transform: translateX(-60px); }
 
-.anim-flip-x .amna-core-timeline-card,
-.anim-flip-x .amna-core-timeline-img-card { transform: perspective(400px) rotateX(45deg); }
+.anim-flip-x .aeo-core-timeline-card,
+.anim-flip-x .aeo-core-timeline-img-card { transform: perspective(400px) rotateX(45deg); }
 
-.anim-flip-y .amna-core-timeline-card,
-.anim-flip-y .amna-core-timeline-img-card { transform: perspective(400px) rotateY(45deg); }
+.anim-flip-y .aeo-core-timeline-card,
+.anim-flip-y .aeo-core-timeline-img-card { transform: perspective(400px) rotateY(45deg); }
 
 /* Entrance Active States */
-.amna-core-timeline-item.is-visible .amna-core-timeline-card,
-.amna-core-timeline-item.is-visible .amna-core-timeline-img-card {
+.aeo-core-timeline-item.is-visible .aeo-core-timeline-card,
+.aeo-core-timeline-item.is-visible .aeo-core-timeline-img-card {
     opacity: 1;
     transform: translate(0) scale(1) rotate(0) rotateX(0) rotateY(0);
 }
 
-.amna-core-timeline-item.is-visible .amna-core-timeline-node {
+.aeo-core-timeline-item.is-visible .aeo-core-timeline-node {
     opacity: 1;
 }
 
 /* Special Entrance Animations (Bounce, Rotate, Roll) */
-.amna-core-timeline-item.anim-bounce-in.is-visible .amna-core-timeline-card,
-.amna-core-timeline-item.anim-bounce-in.is-visible .amna-core-timeline-img-card { animation: amnaBounceIn 0.8s forwards; }
+.aeo-core-timeline-item.anim-bounce-in.is-visible .aeo-core-timeline-card,
+.aeo-core-timeline-item.anim-bounce-in.is-visible .aeo-core-timeline-img-card { animation: amnaBounceIn 0.8s forwards; }
 
-.amna-core-timeline-item.anim-rotate-in.is-visible .amna-core-timeline-card,
-.amna-core-timeline-item.anim-rotate-in.is-visible .amna-core-timeline-img-card { animation: amnaRotateIn 0.8s forwards; }
+.aeo-core-timeline-item.anim-rotate-in.is-visible .aeo-core-timeline-card,
+.aeo-core-timeline-item.anim-rotate-in.is-visible .aeo-core-timeline-img-card { animation: amnaRotateIn 0.8s forwards; }
 
-.amna-core-timeline-item.anim-roll-in.is-visible .amna-core-timeline-card,
-.amna-core-timeline-item.anim-roll-in.is-visible .amna-core-timeline-img-card { animation: amnaRollIn 0.8s forwards; }
+.aeo-core-timeline-item.anim-roll-in.is-visible .aeo-core-timeline-card,
+.aeo-core-timeline-item.anim-roll-in.is-visible .aeo-core-timeline-img-card { animation: amnaRollIn 0.8s forwards; }
 
 @keyframes amnaBounceIn {
     0% { opacity: 0; transform: scale(0.5); }
@@ -494,31 +494,31 @@
 }
 
 /* Node Animations */
-[data-node-anim="grow"] .amna-core-timeline-item.is-active .amna-core-timeline-node-inner {
+[data-node-anim="grow"] .aeo-core-timeline-item.is-active .aeo-core-timeline-node-inner {
     animation: nodeGrow 0.5s forwards;
 }
-[data-node-anim="pulse"] .amna-core-timeline-item.is-active .amna-core-timeline-node-inner {
+[data-node-anim="pulse"] .aeo-core-timeline-item.is-active .aeo-core-timeline-node-inner {
     animation: nodePulse 2s infinite;
 }
-[data-node-anim="spin"] .amna-core-timeline-item.is-active .amna-core-timeline-node-inner {
+[data-node-anim="spin"] .aeo-core-timeline-item.is-active .aeo-core-timeline-node-inner {
     animation: nodeSpin 1s forwards;
 }
-[data-node-anim="bounce"] .amna-core-timeline-item.is-active .amna-core-timeline-node-inner {
+[data-node-anim="bounce"] .aeo-core-timeline-item.is-active .aeo-core-timeline-node-inner {
     animation: nodeBounce 1.2s infinite;
 }
-[data-node-anim="shake"] .amna-core-timeline-item.is-active .amna-core-timeline-node-inner {
+[data-node-anim="shake"] .aeo-core-timeline-item.is-active .aeo-core-timeline-node-inner {
     animation: nodeShake 0.6s;
 }
-[data-node-anim="glow-pulse"] .amna-core-timeline-item.is-active .amna-core-timeline-node-inner {
+[data-node-anim="glow-pulse"] .aeo-core-timeline-item.is-active .aeo-core-timeline-node-inner {
     animation: nodeGlowPulse 1.5s infinite alternate;
 }
-[data-node-anim="pop"] .amna-core-timeline-item.is-active .amna-core-timeline-node-inner {
+[data-node-anim="pop"] .aeo-core-timeline-item.is-active .aeo-core-timeline-node-inner {
     animation: nodePop 0.5s forwards;
 }
-[data-node-anim="flip"] .amna-core-timeline-item.is-active .amna-core-timeline-node-inner {
+[data-node-anim="flip"] .aeo-core-timeline-item.is-active .aeo-core-timeline-node-inner {
     animation: nodeFlip 0.8s forwards;
 }
-[data-node-anim="heartbeat"] .amna-core-timeline-item.is-active .amna-core-timeline-node-inner {
+[data-node-anim="heartbeat"] .aeo-core-timeline-item.is-active .aeo-core-timeline-node-inner {
     animation: nodeHeartbeat 1.5s infinite;
 }
 
@@ -570,21 +570,21 @@
    --------------------------------------------------------- */
 @media (max-width: 992px) {
     /* Force timeline line to the left on mobile */
-    .amna-core-timeline-line-wrapper {
+    .aeo-core-timeline-line-wrapper {
         left: 25px !important;
         right: auto !important;
         transform: none !important;
     }
     
-    .amna-core-timeline-line-bg, 
-    .amna-core-timeline-line-progress {
+    .aeo-core-timeline-line-bg, 
+    .aeo-core-timeline-line-progress {
         left: 0 !important;
         right: auto !important;
         transform: none !important;
     }
 
     /* Force all items into left-align flow (line left, content right) */
-    .amna-core-timeline-item {
+    .aeo-core-timeline-item {
         width: 100% !important;
         left: 0 !important;
         padding-left: 70px !important;
@@ -596,8 +596,8 @@
         align-items: flex-start !important;
     }
 
-    .amna-core-timeline-style-split .amna-core-timeline-img-col,
-    .amna-core-timeline-style-split .amna-core-timeline-text-col {
+    .aeo-core-timeline-style-split .aeo-core-timeline-img-col,
+    .aeo-core-timeline-style-split .aeo-core-timeline-text-col {
         width: 100% !important;
         flex: 0 0 100% !important;
         margin-left: 0 !important;
@@ -605,30 +605,30 @@
         text-align: left !important;
     }
 
-    .amna-core-timeline-style-split .amna-core-timeline-img-col {
+    .aeo-core-timeline-style-split .aeo-core-timeline-img-col {
         order: 1 !important;
         margin-bottom: 20px;
     }
 
-    .amna-core-timeline-style-split .amna-core-timeline-text-col {
+    .aeo-core-timeline-style-split .aeo-core-timeline-text-col {
         order: 2 !important;
     }
 
     /* Nodes placed at mobile line position */
-    .amna-core-timeline-node {
+    .aeo-core-timeline-node {
         left: 25px !important;
         right: auto !important;
         top: 50% !important;
         transform: translate(-50%, -50%) !important;
     }
     
-    .amna-core-timeline-item.is-active .amna-core-timeline-node-inner {
+    .aeo-core-timeline-item.is-active .aeo-core-timeline-node-inner {
         transform: scale(1) !important;
         animation: none !important;
     }
 
     /* Cards are full width and default orientation */
-    .amna-core-timeline-card {
+    .aeo-core-timeline-card {
         max-width: 100% !important;
         margin-left: 0 !important;
         margin-right: auto !important;

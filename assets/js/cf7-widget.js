@@ -1,9 +1,9 @@
 (function($) {
     'use strict';
 
-    var AmnaCF7Widget = {
+    var AEOCF7Widget = {
         init: function($scope) {
-            var $container = $scope.find('.amna-cf7-container');
+            var $container = $scope.find('.aeo-cf7-container');
             if (!$container.length) return;
 
             var $form = $scope.find('.wpcf7-form');
@@ -33,17 +33,17 @@
                 }
 
                 // If image button is selected, output the image inside the button
-                if ($container.hasClass('amna-cf7-submit-image')) {
+                if ($container.hasClass('aeo-cf7-submit-image')) {
                     var imageUrl = $container.attr('data-submit-image-url');
                     if (imageUrl) {
-                        $button.html('<img src="' + imageUrl + '" alt="Submit" class="amna-cf7-submit-img-element">');
+                        $button.html('<img src="' + imageUrl + '" alt="Submit" class="aeo-cf7-submit-img-element">');
                     }
                 } else {
                     // Regular button with potential icon
                     var submitIcon = $container.attr('data-submit-icon');
                     var submitIconPosition = $container.attr('data-submit-icon-position') || 'left';
-                    if (submitIcon && !$button.find('.amna-submit-icon').length) {
-                        var iconClass = 'amna-submit-icon amna-submit-icon-' + submitIconPosition;
+                    if (submitIcon && !$button.find('.aeo-submit-icon').length) {
+                        var iconClass = 'aeo-submit-icon aeo-submit-icon-' + submitIconPosition;
                         var iconHTML = '<span class="' + iconClass + '">' + submitIcon + '</span>';
                         var currentText = $button.html();
                         if (submitIconPosition === 'left') {
@@ -61,7 +61,7 @@
                 var $input = $label.find('input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="url"], input[type="password"], textarea, select');
                 
                 if ($input.length) {
-                    if ($label.hasClass('amna-label-wrapped') || $label.hasClass('amna-floated-processed')) {
+                    if ($label.hasClass('aeo-label-wrapped') || $label.hasClass('aeo-floated-processed')) {
                         return;
                     }
 
@@ -88,17 +88,17 @@
                             
                             if (beforeNodes.length) {
                                 var $span;
-                                if ($container.hasClass('amna-cf7-floating-labels')) {
-                                    $span = $('<span class="amna-cf7-floating-label-active"></span>');
+                                if ($container.hasClass('aeo-cf7-floating-labels')) {
+                                    $span = $('<span class="aeo-cf7-floating-label-active"></span>');
                                 } else {
-                                    $span = $('<span class="amna-cf7-label-text"></span>');
+                                    $span = $('<span class="aeo-cf7-label-text"></span>');
                                 }
                                 
                                 controlDirectChild.before($span);
                                 $(beforeNodes).appendTo($span);
                                 
-                                if ($container.hasClass('amna-cf7-floating-labels')) {
-                                    $label.addClass('amna-floated-processed');
+                                if ($container.hasClass('aeo-cf7-floating-labels')) {
+                                    $label.addClass('aeo-floated-processed');
                                     $label.css('position', 'relative');
                                     
                                     $input.on('focus', function() {
@@ -113,7 +113,7 @@
                                         $span.addClass('floated');
                                     }
                                 } else {
-                                    $label.addClass('amna-label-wrapped');
+                                    $label.addClass('aeo-label-wrapped');
                                 }
                             }
                         }
@@ -123,11 +123,11 @@
                     var labelFor = $label.attr('for');
                     var $targetInput = labelFor ? $form.find('#' + labelFor) : $label.next().find('input, textarea, select');
                     
-                    if ($targetInput.length && !$label.hasClass('amna-label-wrapped') && !$label.hasClass('amna-floated-processed')) {
-                        if ($container.hasClass('amna-cf7-floating-labels')) {
-                            $label.addClass('amna-cf7-floating-label-active');
+                    if ($targetInput.length && !$label.hasClass('aeo-label-wrapped') && !$label.hasClass('aeo-floated-processed')) {
+                        if ($container.hasClass('aeo-cf7-floating-labels')) {
+                            $label.addClass('aeo-cf7-floating-label-active');
                             $label.parent().css('position', 'relative');
-                            $label.addClass('amna-floated-processed');
+                            $label.addClass('aeo-floated-processed');
 
                             $targetInput.on('focus', function() {
                                 $label.addClass('floated');
@@ -141,15 +141,15 @@
                                 $label.addClass('floated');
                             }
                         } else {
-                            $label.addClass('amna-cf7-label-text');
-                            $label.addClass('amna-label-wrapped');
+                            $label.addClass('aeo-cf7-label-text');
+                            $label.addClass('aeo-label-wrapped');
                         }
                     }
                 }
             });
 
             // 3. Initialize Input Icons
-            if ($container.hasClass('amna-cf7-has-icons')) {
+            if ($container.hasClass('aeo-cf7-has-icons')) {
                 this.initInputIcons($container, $form);
             }
         },
@@ -162,7 +162,7 @@
                 var $wrap = $(this);
                 var $input = $wrap.find('input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="url"], input[type="date"], input[type="password"]');
                 
-                if ($input.length && !$wrap.hasClass('amna-icons-processed')) {
+                if ($input.length && !$wrap.hasClass('aeo-icons-processed')) {
                     var inputType = $input.attr('type');
                     var iconHTML = '';
 
@@ -179,8 +179,8 @@
                     }
 
                     if (iconHTML) {
-                        $wrap.prepend('<span class="amna-cf7-input-icon">' + iconHTML + '</span>');
-                        $wrap.addClass('amna-icons-processed');
+                        $wrap.prepend('<span class="aeo-cf7-input-icon">' + iconHTML + '</span>');
+                        $wrap.addClass('aeo-icons-processed');
                     }
                 }
             });
@@ -190,17 +190,17 @@
     // Document Events for Contact Form 7 Ajax Submissions
     $(document).on('wpcf7beforesubmit', '.wpcf7', function(event) {
         var $form = $(event.target);
-        var $widget = $form.closest('.elementor-widget-amna_advanced_cf7');
+        var $widget = $form.closest('.elementor-widget-aeo_advanced_cf7');
         if (!$widget.length) return;
 
-        var $container = $widget.find('.amna-cf7-container');
+        var $container = $widget.find('.aeo-cf7-container');
         var showSpinner = $container.data('show-spinner') === 'yes';
         var spinnerType = $container.data('spinner-type') || 'default';
         var loadingText = $container.data('loading-text') || '';
         var $submit = $form.find('.wpcf7-submit');
 
         if ($submit.length) {
-            $submit.addClass('amna-cf7-button-loading');
+            $submit.addClass('aeo-cf7-button-loading');
             
             // Store original text
             var originalText = $submit.html();
@@ -209,13 +209,13 @@
             var spinnerHTML = '';
             if (showSpinner) {
                 if (spinnerType === 'circle') {
-                    spinnerHTML = '<span class="amna-cf7-spinner amna-cf7-spinner-circle"></span>';
+                    spinnerHTML = '<span class="aeo-cf7-spinner aeo-cf7-spinner-circle"></span>';
                 } else if (spinnerType === 'dots') {
-                    spinnerHTML = '<span class="amna-cf7-spinner amna-cf7-spinner-dots"><span></span><span></span><span></span></span>';
+                    spinnerHTML = '<span class="aeo-cf7-spinner aeo-cf7-spinner-dots"><span></span><span></span><span></span></span>';
                 } else if (spinnerType === 'pulse') {
-                    spinnerHTML = '<span class="amna-cf7-spinner amna-cf7-spinner-pulse"></span>';
+                    spinnerHTML = '<span class="aeo-cf7-spinner aeo-cf7-spinner-pulse"></span>';
                 } else {
-                    spinnerHTML = '<span class="amna-cf7-spinner amna-cf7-spinner-circle"></span>';
+                    spinnerHTML = '<span class="aeo-cf7-spinner aeo-cf7-spinner-circle"></span>';
                 }
             }
 
@@ -229,12 +229,12 @@
 
     $(document).on('wpcf7submit wpcf7mailsent wpcf7mailfailed', '.wpcf7', function(event) {
         var $form = $(event.target);
-        var $widget = $form.closest('.elementor-widget-amna_advanced_cf7');
+        var $widget = $form.closest('.elementor-widget-aeo_advanced_cf7');
         if (!$widget.length) return;
 
         var $submit = $form.find('.wpcf7-submit');
         if ($submit.length) {
-            $submit.removeClass('amna-cf7-button-loading');
+            $submit.removeClass('aeo-cf7-button-loading');
             var originalText = $submit.data('original-text');
             if (originalText !== undefined) {
                 $submit.html(originalText);
@@ -244,8 +244,8 @@
 
     // Elementor JS Handler Hook
     $(window).on('elementor/frontend/init', function() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/amna_advanced_cf7.default', function($scope) {
-            AmnaCF7Widget.init($scope);
+        elementorFrontend.hooks.addAction('frontend/element_ready/aeo_advanced_cf7.default', function($scope) {
+            AEOCF7Widget.init($scope);
         });
     });
 

@@ -30,7 +30,7 @@
         // ---------------------------------------------------------------
 
         /**
-         * Collect all containers that have amna_hover_bind_enabled = 'yes'
+         * Collect all containers that have aeo_hover_bind_enabled = 'yes'
          * Returns array of { id, label }
          */
         var getEnabledHoverContainers = function() {
@@ -50,8 +50,8 @@
 
                     if (elType === 'container' && settings) {
                         var enabled = typeof settings.get === 'function'
-                            ? settings.get('amna_hover_bind_enabled')
-                            : settings.amna_hover_bind_enabled;
+                            ? settings.get('aeo_hover_bind_enabled')
+                            : settings.aeo_hover_bind_enabled;
 
                         if (enabled === 'yes' && elId && !added.has(elId)) {
                             added.add(elId);
@@ -74,7 +74,7 @@
         /**
          * Rebuild options of the hover-bind dropdown for widgets
          */
-        jQuery(document).on('focus mousedown', 'select[data-setting="amna_element_hover_bind_to"]', function() {
+        jQuery(document).on('focus mousedown', 'select[data-setting="aeo_element_hover_bind_to"]', function() {
             var $select      = jQuery(this);
             var currentValue = $select.val();
             var containers   = getEnabledHoverContainers();
@@ -99,7 +99,7 @@
          * whenever the panel is re-rendered for a container element.
          */
         var updateContainerIdDisplay = function() {
-            var $infoBox = jQuery('.amna-container-element-id');
+            var $infoBox = jQuery('.aeo-container-element-id');
             if (!$infoBox.length) return;
 
             // Get the currently edited model from the Elementor panel
@@ -117,38 +117,164 @@
         };
 
         // Re-run when panel content changes (tab switch, section open, etc.)
-        jQuery(document).on('mouseenter', '.amna-hover-bind-info', function() {
+        jQuery(document).on('mouseenter', '.aeo-hover-bind-info', function() {
             updateContainerIdDisplay();
         });
+
+        /**
+         * Rebuild and inject CSS rules for hover-bound elements inside the editor iframe.
+         *        /**
+         * Rebuild and inject CSS rules for hover-bound elements inside the editor iframe.
+         */
+        var updateEditorHoverBindStyles = function() {
+            if (!window.elementor || !elementor.$preview || !elementor.$preview[0]) {
+                return;
+            }
+            
+            var iframe = elementor.$preview[0].contentWindow;
+            if (!iframe) {
+                return;
+            }
+            
+            var doc = iframe.document;
+            if (!doc || !doc.head) {
+                return;
+            }
+            
+            var containers = getEnabledHoverContainers();
+            var enabledIds = containers.map(function(c) { return c.id; });
+            var mappings = [];
+            
+            var traverse = function(models) {
+                models.forEach(function(el) {
+                    if (!el) return;
+                    var settings = typeof el.get === 'function' ? el.get('settings') : el.settings;
+                    var elId = typeof el.get === 'function' ? el.get('id') : el.id;
+                    
+                    if (settings) {
+                        var bindTo = typeof settings.get === 'function' ? settings.get('aeo_element_hover_bind_to') : settings.aeo_element_hover_bind_to;
+                        if (bindTo && enabledIds.indexOf(bindTo) !== -1) {
+                            mappings.push({ childId: elId, parentId: bindTo });
+                        }
+                    }
+                    
+                    var children = typeof el.get === 'function' ? el.get('elements') : el.elements;
+                    if (children) {
+                        if (children.models) traverse(children.models);
+                        else if (Array.isArray(children)) traverse(children);
+                    }
+                });
+            };
+            
+            if (window.elementor && elementor.elements && elementor.elements.models) {
+                traverse(elementor.elements.models);
+            } else {
+                return;
+            }
+            
+            if (mappings.length === 0) {
+                var $style = jQuery(doc).find('#aeo-hover-bind-editor-styles');
+                if ($style.length) $style.remove();
+                return;
+            }
+            
+            var customCss = '';
+            var sheets = doc.styleSheets;
+            
+            for (var i = 0; i < sheets.length; i++) {
+                var sheet = sheets[i];
+                try {
+                    var rules = sheet.cssRules || sheet.rules;
+                    if (!rules) continue;
+                    
+                    for (var j = 0; j < rules.length; j++) {
+                        var rule = rules[j];
+                        if (rule.type === 1) { // CSSStyleRule
+                            var selector = rule.selectorText;
+                            if (!selector) continue;
+                            
+                            mappings.forEach(function(m) {
+                                var childSel = '.elementor-element-' + m.childId;
+                                var parentSel = '.elementor-element-' + m.parentId;
+                                
+                                if (selector.indexOf(childSel) !== -1 && selector.indexOf(':hover') !== -1) {
+                                    // Replace child:hover with parent:hover child
+                                    var newSelector = selector.replace(childSel + ':hover', parentSel + ':hover ' + childSel);
+                                    customCss += newSelector + ' { ' + rule.style.cssText + ' }\n';
+                                }
+                            });
+                        }
+                    }
+                } catch (e) {
+                    // Cross-origin warning, ignore
+                }
+            }
+            
+            // Inject or update style tag in iframe
+            var $style = jQuery(doc).find('#aeo-hover-bind-editor-styles');
+            if (!$style.length) {
+                $style = jQuery('<style id="aeo-hover-bind-editor-styles">').appendTo(doc.head);
+            }
+            $style.text(customCss);
+        };
 
         // Run whenever Elementor opens/changes the panel
         if (window.elementor && elementor.channels && elementor.channels.editor) {
             elementor.channels.editor.on('change', function(controlView) {
                 if (!controlView || !controlView.model) return;
-
+ 
                 var controlName = controlView.model.get('name');
-
+ 
                 // When hover bind toggle is changed, refresh the info box
-                if (controlName === 'amna_hover_bind_enabled') {
+                if (controlName === 'aeo_hover_bind_enabled') {
                     setTimeout(updateContainerIdDisplay, 100);
+                }
+                
+                // Update CSS rules in the editor preview frame
+                if (controlName === 'aeo_hover_bind_enabled' || controlName === 'aeo_element_hover_bind_to') {
+                    setTimeout(updateEditorHoverBindStyles, 300);
                 }
             });
         }
-
+ 
         // Hook into panel render to inject the element ID
         if (window.elementor) {
             elementor.on('panel:open', function() {
                 setTimeout(updateContainerIdDisplay, 200);
+                setTimeout(updateEditorHoverBindStyles, 500);
             });
-
+            
+            elementor.on('preview:loaded', function() {
+                setTimeout(updateEditorHoverBindStyles, 1000);
+            });
+ 
             jQuery(document).on('click', '.elementor-panel-navigation-tab', function() {
                 setTimeout(updateContainerIdDisplay, 200);
+                setTimeout(updateEditorHoverBindStyles, 300);
             });
-
+ 
             jQuery(document).on('click', '.elementor-control-section__toggle', function() {
                 setTimeout(updateContainerIdDisplay, 150);
+                setTimeout(updateEditorHoverBindStyles, 350);
             });
         }
+ 
+        // Startup runner: wait until Elementor is fully loaded and elements are available, then run once
+        var startupTries = 0;
+        var runStartupHoverBind = function() {
+            startupTries++;
+            if (window.elementor && elementor.elements && elementor.elements.models && elementor.$preview && elementor.$preview[0]) {
+                var iframe = elementor.$preview[0].contentWindow;
+                if (iframe && iframe.document && (iframe.document.readyState === 'complete' || iframe.document.readyState === 'interactive')) {
+                    updateEditorHoverBindStyles();
+                    return;
+                }
+            }   }
+            if (startupTries < 150) { // Try for up to 7.5 seconds
+                setTimeout(runStartupHoverBind, 50);
+            }
+        };
+        runStartupHoverBind();
     };
 
     // Helper to patch elementsManager
@@ -159,7 +285,6 @@
                 try {
                     const type = element.getType ? element.getType() : null;
                     if (type && this.elements && this.elements.hasOwnProperty(type)) {
-                        console.warn('Prevented duplicate registration of Elementor element type:', type);
                         return this;
                     }
                 } catch (e) {
@@ -171,7 +296,6 @@
                 } catch (err) {
                     const errMsg = err && err.message ? err.message : (err ? err.toString() : '');
                     if (errMsg.indexOf('already registered') !== -1) {
-                        console.warn('Caught and ignored Elementor element type registration error:', errMsg);
                         return this;
                     }
                     throw err;
@@ -189,7 +313,6 @@
             let activeLookups = new Set();
             elementor.getContainer = function (id) {
                 if (depth > 100 || (id && activeLookups.has(id))) {
-                    console.warn('Prevented infinite recursion in getContainer. ID:', id, 'Depth:', depth);
                     return null;
                 }
                 depth++;
@@ -241,7 +364,6 @@
                             }
                         };
                         cmdClass.prototype.deselectRecursive.isPatched = true;
-                        console.log('Amna Core successfully patched Delete.deselectRecursive directly on document/elements/delete command.');
                     }
                     patchedTarget = true;
                 }
@@ -285,7 +407,6 @@
                                             }
                                         };
                                         cmdClass.prototype.deselectRecursive.isPatched = true;
-                                        console.log(`Amna Fallback Patched deselectRecursive in component "${compKey}" command "${cmdKey}"`);
                                     }
                                 }
                             }
@@ -295,9 +416,9 @@
             }
 
             // Keep track of retries to prevent infinite loops
-            window.AmnaPatchRetries = window.AmnaPatchRetries || 0;
-            if (!patchedTarget && window.AmnaPatchRetries < 200) {
-                window.AmnaPatchRetries++;
+            window.AEOPatchRetries = window.AEOPatchRetries || 0;
+            if (!patchedTarget && window.AEOPatchRetries < 200) {
+                window.AEOPatchRetries++;
                 // If elements/delete is not ready/registered yet, retry in 50ms
                 setTimeout(patchDeleteCommand, 50);
             }
@@ -325,24 +446,21 @@
                             callbackObj.callback = function (args, result) {
                                 try {
                                     if (result === null || result === undefined) {
-                                        console.warn(`Amna Core: Prevented crash in hook ${id} by ignoring null/undefined result.`);
                                         return;
                                     }
                                     if (Array.isArray(result)) {
                                         const filtered = result.filter(Boolean);
                                         if (filtered.length === 0) {
-                                            console.warn(`Amna Core: Prevented crash in hook ${id} by ignoring empty/null result array.`);
                                             return;
                                         }
                                         arguments[1] = filtered;
                                     }
                                 } catch (err) {
-                                    console.error(`Error in Amna hook wrapper for ${id}:`, err);
+                                    console.error(`Error in AEO hook wrapper for ${id}:`, err);
                                 }
                                 return originalCallback.apply(this, arguments);
                             };
                             callbackObj.callback.isPatched = true;
-                            console.log(`Amna Core successfully patched Hook: ${id}`);
                         }
                     } else {
                         allPatched = false;
@@ -352,9 +470,9 @@
                 allPatched = false;
             }
 
-            window.AmnaDupPatchRetries = window.AmnaDupPatchRetries || 0;
-            if (!allPatched && window.AmnaDupPatchRetries < 300) {
-                window.AmnaDupPatchRetries++;
+            window.AEODupPatchRetries = window.AEODupPatchRetries || 0;
+            if (!allPatched && window.AEODupPatchRetries < 300) {
+                window.AEODupPatchRetries++;
                 setTimeout(patchAtomicDuplicateHooks, 50);
             }
         } catch (e) {
@@ -410,7 +528,7 @@
                                     }
                                 }
                             } catch (err) {
-                                console.error('Amna Core: failed to find child container by ID in duplicate hook:', err);
+                                console.error('AEO Core: failed to find child container by ID in duplicate hook:', err);
                             }
                             
                             // Fallback to index-based view search if ID lookup failed
@@ -421,12 +539,11 @@
                                         childContainer = childView.getContainer();
                                     }
                                 } catch (err) {
-                                    console.error('Amna Core: failed to find child container by index in duplicate hook:', err);
+                                    // console.error('AEO Core: failed to find child container by index in duplicate hook:', err);
                                 }
                             }
                             
                             if (!childContainer) {
-                                console.warn('Amna Core: child container not found for index', index);
                                 return originalCallback.apply(this, arguments);
                             }
                             
@@ -439,7 +556,7 @@
                             });
                             
                             const widgetType = container.settings.get('widgetType');
-                            const isAtomic = widgetType === 'amna_advanced_dynamic_carousel' || 
+                            const isAtomic = widgetType === 'aeo_advanced_dynamic_carousel' || 
                                              (elementor.widgetsCache && elementor.widgetsCache[widgetType] && 
                                               elementor.widgetsCache[widgetType].support_nesting && 
                                               elementor.widgetsCache[widgetType].support_atomic_repeaters);
@@ -471,7 +588,7 @@
                                         }
                                         dispatchEvent(resolvedContainer);
                                     }).catch((err) => {
-                                        console.error('Amna Core: error during duplicate promise resolution:', err);
+                                        console.error('AEO Core: error during duplicate promise resolution:', err);
                                     });
                                 } else {
                                     let resolvedContainer = result;
@@ -489,15 +606,14 @@
                             return true;
                         };
                         callbackObj.callback.isPatched = true;
-                        console.log('Amna Core successfully patched Hook:', hookId);
                     }
                     return;
                 }
             }
             
-            window.AmnaNestedDupPatchRetries = window.AmnaNestedDupPatchRetries || 0;
-            if (window.AmnaNestedDupPatchRetries < 300) {
-                window.AmnaNestedDupPatchRetries++;
+            window.AEONestedDupPatchRetries = window.AEONestedDupPatchRetries || 0;
+            if (window.AEONestedDupPatchRetries < 300) {
+                window.AEONestedDupPatchRetries++;
                 setTimeout(patchNestedRepeaterDuplicateHook, 50);
             }
         } catch (e) {
@@ -506,13 +622,13 @@
     };
 
 
-    class AmnaCarouselPopulateBeforeHook extends $e.modules.hookUI.Before {
+    class AEOCarouselPopulateBeforeHook extends $e.modules.hookUI.Before {
         getCommand() {
             return 'document/elements/create';
         }
 
         getId() {
-            return 'amna-carousel-populate-before-hook';
+            return 'aeo-carousel-populate-before-hook';
         }
 
         getConditions(args) {
@@ -528,7 +644,7 @@
             }
 
             const widgetType = parentContainer.model.get('widgetType');
-            if (widgetType !== 'amna_advanced_dynamic_carousel') {
+            if (widgetType !== 'aeo_advanced_dynamic_carousel') {
                 return false;
             }
 
@@ -612,7 +728,6 @@
                         const unclaimedId = repeaterIds.find(id => !claimedIds.has(id));
                         if (unclaimedId) {
                             model.settings._slide_id = unclaimedId;
-                            console.log('Amna Core set _slide_id on duplicated/new container in Before hook:', unclaimedId);
                         }
                     }
                 }
@@ -741,7 +856,6 @@
             }
 
             if (changed) {
-                console.log('Amna Core: slides re-sequenced successfully. Resynchronizing settings view.');
                 try {
                     if (typeof slides.trigger === 'function') {
                         slides.trigger('change');
@@ -752,11 +866,11 @@
                         settingsModel.trigger('change change:slides');
                     }
                 } catch (err) {
-                    console.error('Amna Core: failed to trigger settings model/collection change:', err);
+                    console.error('AEO Core: failed to trigger settings model/collection change:', err);
                 }
             }
         } catch (e) {
-            console.error('Amna Core: error re-sequencing slide names:', e);
+            console.error('AEO Core: error re-sequencing slide names:', e);
         }
     };
 
@@ -874,7 +988,7 @@
 
             const NestedView = nestedElementsComponent.exports.NestedView;
 
-            class AmnaCarouselNestedView extends NestedView {
+            class AEOCarouselNestedView extends NestedView {
                 initialize() {
                     if (super.initialize) {
                         super.initialize(...arguments);
@@ -1006,13 +1120,13 @@
                 }
             }
 
-            class AmnaCarouselNestedElement extends elementor.modules.elements.types.NestedElementBase {
+            class AEOCarouselNestedElement extends elementor.modules.elements.types.NestedElementBase {
                 getType() {
-                    return 'amna_advanced_dynamic_carousel';
+                    return 'aeo_advanced_dynamic_carousel';
                 }
 
                 getView() {
-                    return AmnaCarouselNestedView;
+                    return AEOCarouselNestedView;
                 }
 
                 getEmptyView() {
@@ -1025,7 +1139,7 @@
                 }
             }
 
-            const typeName = 'amna_advanced_dynamic_carousel';
+            const typeName = 'aeo_advanced_dynamic_carousel';
 
             if (elementor.elementsManager && elementor.elementsManager.elements) {
                 if (elementor.elementsManager.elements.hasOwnProperty(typeName)) {
@@ -1033,16 +1147,16 @@
                 }
             }
 
-            elementor.elementsManager.registerElementType(new AmnaCarouselNestedElement());
+            elementor.elementsManager.registerElementType(new AEOCarouselNestedElement());
 
-            if ($e.hooks && !window.AmnaCarouselHooksRegistered) {
-                $e.hooks.registerUIBefore(new AmnaCarouselPopulateBeforeHook());
-                window.AmnaCarouselHooksRegistered = true;
+            if ($e.hooks && !window.AEOCarouselHooksRegistered) {
+                $e.hooks.registerUIBefore(new AEOCarouselPopulateBeforeHook());
+                window.AEOCarouselHooksRegistered = true;
             }
 
             return true;
         } catch (error) {
-            console.error('Error registering Amna Advanced Dynamic Carousel Nested Element:', error);
+            console.error('Error registering AEO Advanced Dynamic Carousel Nested Element:', error);
             return false;
         }
     };

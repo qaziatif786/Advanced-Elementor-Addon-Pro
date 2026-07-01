@@ -4,7 +4,7 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-content{
+.aeo-core-content{
     width: 100%;
 }
 
@@ -14,24 +14,24 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-grid {
+.aeo-core-grid {
     display: grid;
     gap: 30px;
 }
 
-.amna-core-grid.columns-1 {
+.aeo-core-grid.columns-1 {
     grid-template-columns: repeat(1, 1fr);
 }
 
-.amna-core-grid.columns-2 {
+.aeo-core-grid.columns-2 {
     grid-template-columns: repeat(2, 1fr);
 }
 
-.amna-core-grid.columns-3 {
+.aeo-core-grid.columns-3 {
     grid-template-columns: repeat(3, 1fr);
 }
 
-.amna-core-grid.columns-4 {
+.aeo-core-grid.columns-4 {
     grid-template-columns: repeat(4, 1fr);
 }
 
@@ -43,17 +43,17 @@
 
 @media(max-width:1024px){
 
-    .amna-core-grid.columns-3,
-    .amna-core-grid.columns-4 {
+    .aeo-core-grid.columns-3,
+    .aeo-core-grid.columns-4 {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media(max-width:767px){
 
-    .amna-core-grid.columns-2,
-    .amna-core-grid.columns-3,
-    .amna-core-grid.columns-4 {
+    .aeo-core-grid.columns-2,
+    .aeo-core-grid.columns-3,
+    .aeo-core-grid.columns-4 {
         grid-template-columns: repeat(1, 1fr);
     }
 }
@@ -64,12 +64,12 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-swiper{
+.aeo-core-swiper{
 
-    --amna-arrow-size: 40px;
-    --amna-arrow-radius: 0px;
-    --amna-arrow-horizontal: 0px;
-    --amna-arrow-vertical: 0px;
+    --aeo-arrow-size: 40px;
+    --aeo-arrow-radius: 0px;
+    --aeo-arrow-horizontal: 0px;
+    --aeo-arrow-vertical: 0px;
 }
 
 /*
@@ -77,17 +77,17 @@
 | SWIPER FIX
 |--------------------------------------------------------------------------
 */
-.amna-core-swiper {
+.aeo-core-swiper {
     width: 100%;
     overflow: hidden;
 	position: static;
 }
 
-.amna-core-swiper .swiper-wrapper {
+.aeo-core-swiper .swiper-wrapper {
     display: flex;
 }
 
-.amna-core-swiper .swiper-slide {
+.aeo-core-swiper .swiper-slide {
     flex-shrink: 0;
     height: auto;
     box-sizing: border-box;
@@ -100,19 +100,19 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-card {
+.aeo-core-card {
     height: 100%;
     position: relative;
     overflow: hidden;
 }
 
-.amna-core-card.has-bg-image {
+.aeo-core-card.has-bg-image {
     background-repeat: no-repeat;
     background-position: center center;
     background-size: cover;
 }
 
-.amna-core-card-overlay {
+.aeo-core-card-overlay {
     position: absolute;
     top: 0;
     left: 0;
@@ -123,7 +123,7 @@
     pointer-events: none;
 }
 
-.amna-core-card > *:not(.amna-core-card-overlay) {
+.aeo-core-card > *:not(.aeo-core-card-overlay) {
     position: relative;
     z-index: 2;
 }
@@ -134,15 +134,15 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-swiper .swiper-button-prev,
-.amna-core-swiper .swiper-button-next {
+.aeo-core-swiper .swiper-button-prev,
+.aeo-core-swiper .swiper-button-next {
     width: 40px;
     height: 40px;
 }
 
-.amna-core-swiper .swiper-button-prev:after,
-.amna-core-swiper .swiper-button-next:after {
-    font-size: calc(var(--amna-arrow-size) / 2.2);
+.aeo-core-swiper .swiper-button-prev:after,
+.aeo-core-swiper .swiper-button-next:after {
+    font-size: calc(var(--aeo-arrow-size) / 2.2);
 }
 
 /*
@@ -151,13 +151,13 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-swiper .swiper-button-prev,
-.amna-core-swiper .swiper-button-next {
+.aeo-core-swiper .swiper-button-prev,
+.aeo-core-swiper .swiper-button-next {
 
-    width: var(--amna-arrow-size);
-    height: var(--amna-arrow-size);
-    border-radius: var(--amna-arrow-radius);
-    margin-top: var(--amna-arrow-vertical);
+    width: var(--aeo-arrow-size);
+    height: var(--aeo-arrow-size);
+    border-radius: var(--aeo-arrow-radius);
+    margin-top: var(--aeo-arrow-vertical);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -170,33 +170,33 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-swiper.arrow-position-outside{
+.aeo-core-swiper.arrow-position-outside{
 
     width: calc(100% - 60px);
     margin-left: auto;
     margin-right: auto;
 }
 
-.amna-core-swiper.arrow-position-outside .swiper-button-prev{
-    left: calc(-5px - var(--amna-arrow-horizontal));
+.aeo-core-swiper.arrow-position-outside .swiper-button-prev{
+    left: calc(-5px - var(--aeo-arrow-horizontal));
 }
 
-.amna-core-swiper.arrow-position-outside .swiper-button-next{
-    right: calc(-5px - var(--amna-arrow-horizontal));
+.aeo-core-swiper.arrow-position-outside .swiper-button-next{
+    right: calc(-5px - var(--aeo-arrow-horizontal));
 }
 
 @media(max-width:767px){
 
-    .amna-core-swiper.arrow-position-outside{
+    .aeo-core-swiper.arrow-position-outside{
 
         width: calc(100% - 80px);
     }
 
-    .amna-core-swiper.arrow-position-outside .swiper-button-prev{
+    .aeo-core-swiper.arrow-position-outside .swiper-button-prev{
         left: -40px;
     }
 
-    .amna-core-swiper.arrow-position-outside .swiper-button-next{
+    .aeo-core-swiper.arrow-position-outside .swiper-button-next{
         right: -40px;
     }
 }
@@ -207,16 +207,16 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-swiper.arrow-inside{
+.aeo-core-swiper.arrow-inside{
 
     width: 100%;
 }
 
-.amna-core-swiper.arrow-inside .swiper-button-prev{
+.aeo-core-swiper.arrow-inside .swiper-button-prev{
     left: 10px;
 }
 
-.amna-core-swiper.arrow-inside .swiper-button-next{
+.aeo-core-swiper.arrow-inside .swiper-button-next{
     right: 10px;
 }
 
@@ -226,7 +226,7 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-swiper.arrow-outside{
+.aeo-core-swiper.arrow-outside{
 
     width: calc(100% - 60px);
 
@@ -240,18 +240,18 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-swiper.arrow-position-top-left .swiper-button-prev,
-.amna-core-swiper.arrow-position-top-left .swiper-button-next {
+.aeo-core-swiper.arrow-position-top-left .swiper-button-prev,
+.aeo-core-swiper.arrow-position-top-left .swiper-button-next {
 
     top: 0;
     bottom: auto;
 }
 
-.amna-core-swiper.arrow-position-top-left .swiper-button-prev {
+.aeo-core-swiper.arrow-position-top-left .swiper-button-prev {
     left: 0;
 }
 
-.amna-core-swiper.arrow-position-top-left .swiper-button-next {
+.aeo-core-swiper.arrow-position-top-left .swiper-button-next {
     left: 50px;
 }
 
@@ -261,18 +261,18 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-swiper.arrow-position-top-center .swiper-button-prev,
-.amna-core-swiper.arrow-position-top-center .swiper-button-next {
+.aeo-core-swiper.arrow-position-top-center .swiper-button-prev,
+.aeo-core-swiper.arrow-position-top-center .swiper-button-next {
 
     top: 0;
     bottom: auto;
 }
 
-.amna-core-swiper.arrow-position-top-center .swiper-button-prev {
+.aeo-core-swiper.arrow-position-top-center .swiper-button-prev {
     left: calc(50% - 45px);
 }
 
-.amna-core-swiper.arrow-position-top-center .swiper-button-next {
+.aeo-core-swiper.arrow-position-top-center .swiper-button-next {
     left: calc(50% + 5px);
 }
 
@@ -282,19 +282,19 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-swiper.arrow-position-top-right .swiper-button-prev,
-.amna-core-swiper.arrow-position-top-right .swiper-button-next {
+.aeo-core-swiper.arrow-position-top-right .swiper-button-prev,
+.aeo-core-swiper.arrow-position-top-right .swiper-button-next {
 
     top: 0;
     bottom: auto;
 }
 
-.amna-core-swiper.arrow-position-top-right .swiper-button-prev {
+.aeo-core-swiper.arrow-position-top-right .swiper-button-prev {
     right: 50px;
     left: auto;
 }
 
-.amna-core-swiper.arrow-position-top-right .swiper-button-next {
+.aeo-core-swiper.arrow-position-top-right .swiper-button-next {
     right: 0;
 }
 
@@ -304,18 +304,18 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-swiper.arrow-position-bottom-left .swiper-button-prev,
-.amna-core-swiper.arrow-position-bottom-left .swiper-button-next {
+.aeo-core-swiper.arrow-position-bottom-left .swiper-button-prev,
+.aeo-core-swiper.arrow-position-bottom-left .swiper-button-next {
 
     top: auto;
     bottom: 0;
 }
 
-.amna-core-swiper.arrow-position-bottom-left .swiper-button-prev {
+.aeo-core-swiper.arrow-position-bottom-left .swiper-button-prev {
     left: 0;
 }
 
-.amna-core-swiper.arrow-position-bottom-left .swiper-button-next {
+.aeo-core-swiper.arrow-position-bottom-left .swiper-button-next {
     left: 50px;
 }
 
@@ -325,18 +325,18 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-swiper.arrow-position-bottom-center .swiper-button-prev,
-.amna-core-swiper.arrow-position-bottom-center .swiper-button-next {
+.aeo-core-swiper.arrow-position-bottom-center .swiper-button-prev,
+.aeo-core-swiper.arrow-position-bottom-center .swiper-button-next {
 
     top: auto;
     bottom: 0;
 }
 
-.amna-core-swiper.arrow-position-bottom-center .swiper-button-prev {
+.aeo-core-swiper.arrow-position-bottom-center .swiper-button-prev {
     left: calc(50% - 45px);
 }
 
-.amna-core-swiper.arrow-position-bottom-center .swiper-button-next {
+.aeo-core-swiper.arrow-position-bottom-center .swiper-button-next {
     left: calc(50% + 5px);
 }
 
@@ -346,19 +346,19 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-swiper.arrow-position-bottom-right .swiper-button-prev,
-.amna-core-swiper.arrow-position-bottom-right .swiper-button-next {
+.aeo-core-swiper.arrow-position-bottom-right .swiper-button-prev,
+.aeo-core-swiper.arrow-position-bottom-right .swiper-button-next {
 
     top: auto;
     bottom: 0;
 }
 
-.amna-core-swiper.arrow-position-bottom-right .swiper-button-prev {
+.aeo-core-swiper.arrow-position-bottom-right .swiper-button-prev {
     right: 50px;
     left: auto;
 }
 
-.amna-core-swiper.arrow-position-bottom-right .swiper-button-next {
+.aeo-core-swiper.arrow-position-bottom-right .swiper-button-next {
     right: 0;
 }
 /*
@@ -367,14 +367,14 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-button {
+.aeo-core-button {
     display: inline-flex;
     align-items: center;
     gap: 10px;
 }
 
-.amna-core-button i,
-.amna-core-button svg {
+.aeo-core-button i,
+.aeo-core-button svg {
     width: 16px;
     height: 16px;
     font-size: 16px;
@@ -387,14 +387,14 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-title,
-.amna-core-excerpt,
-.amna-core-date,
-.amna-core-custom-text,
-.amna-core-meta-item,
-.amna-core-button,
-.amna-core-image img,
-.amna-core-card {
+.aeo-core-title,
+.aeo-core-excerpt,
+.aeo-core-date,
+.aeo-core-custom-text,
+.aeo-core-meta-item,
+.aeo-core-button,
+.aeo-core-image img,
+.aeo-core-card {
     transition: all .3s ease;
 }
 /*
@@ -403,7 +403,7 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-button {
+.aeo-core-button {
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -429,7 +429,7 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-pagination{
+.aeo-core-pagination{
 
     display: flex;
     justify-content: center;
@@ -440,7 +440,7 @@
     margin-top: 40px;
 }
 
-.amna-core-pagination .page-numbers{
+.aeo-core-pagination .page-numbers{
 
     min-width: 40px;
     height: 40px;
@@ -454,7 +454,7 @@
     transition: all .3s ease;
 }
 
-.amna-core-pagination .current{
+.aeo-core-pagination .current{
 
     font-weight: 700;
 }
@@ -464,21 +464,21 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-swiper .swiper-pagination{
+.aeo-core-swiper .swiper-pagination{
 
     position: relative;
 
     margin-top: 30px;
 }
 
-.amna-core-swiper .swiper-pagination-bullet{
+.aeo-core-swiper .swiper-pagination-bullet{
 
     opacity: 1;
 
     transition: all .3s ease;
 }
 
-.amna-core-swiper .swiper-pagination-bullet-active{
+.aeo-core-swiper .swiper-pagination-bullet-active{
 
     border-radius: 100px;
 }
@@ -488,7 +488,7 @@
 | WHOLE CARD LINK OVERLAY/WRAPPER
 |--------------------------------------------------------------------------
 */
-.amna-core-card-link-wrapper {
+.aeo-core-card-link-wrapper {
     cursor: pointer;
     text-decoration: none;
     color: inherit;
@@ -501,14 +501,14 @@
 | EXCERPT MORE
 |--------------------------------------------------------------------------
 */
-.amna-core-excerpt-more {
+.aeo-core-excerpt-more {
     display: inline-block;
     margin-left: 5px;
     font-weight: 600;
     text-decoration: none;
 }
 
-.amna-core-excerpt-more:hover {
+.aeo-core-excerpt-more:hover {
     text-decoration: underline;
 }
 
@@ -517,7 +517,7 @@
 | POST CONTENT
 |--------------------------------------------------------------------------
 */
-.amna-core-post-content {
+.aeo-core-post-content {
     width: 100%;
 }
 
@@ -526,12 +526,12 @@
 | IMAGE ALIGNMENT OVERRIDES
 |--------------------------------------------------------------------------
 */
-.amna-core-image {
+.aeo-core-image {
     display: block;
     width: 100%;
 }
 
-.amna-core-image img {
+.aeo-core-image img {
     display: inline-block !important;
     vertical-align: middle;
 }
@@ -541,21 +541,21 @@
 | ADVANCED DYNAMIC CAROUSEL
 |--------------------------------------------------------------------------
 */
-.amna-advanced-carousel-wrapper {
+.aeo-advanced-carousel-wrapper {
     position: relative;
     width: 100%;
     margin-left: auto;
     margin-right: auto;
 }
 
-.amna-advanced-swiper {
+.aeo-advanced-swiper {
     position: relative;
     width: 100%;
     height: auto;
     overflow: hidden;
 }
 
-.amna-advanced-swiper-slide {
+.aeo-advanced-swiper-slide {
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -565,39 +565,39 @@
 }
 
 /* Slide elements styling */
-.amna-slide-element {
+.aeo-slide-element {
     width: 100%;
     margin: 0 0 15px 0;
 }
-.amna-slide-element:last-child {
+.aeo-slide-element:last-child {
     margin-bottom: 0;
 }
 
-.amna-slide-media img {
+.aeo-slide-media img {
     max-width: 100%;
     height: auto;
 }
 
-.amna-slide-media i,
-.amna-slide-media svg {
+.aeo-slide-media i,
+.aeo-slide-media svg {
     display: inline-block;
 }
 
-.amna-slide-heading {
+.aeo-slide-heading {
     margin: 0 0 10px 0;
 }
 
-.amna-slide-desc {
+.aeo-slide-desc {
     margin: 0 0 15px 0;
 }
 
-.amna-slide-divider hr {
+.aeo-slide-divider hr {
     border: none;
     border-top: 1px solid #ccc;
     margin: 0;
 }
 
-.amna-slide-button {
+.aeo-slide-button {
     display: inline-block;
     padding: 10px 20px;
     text-decoration: none;
@@ -605,15 +605,15 @@
 }
 
 /* Equal Height option */
-.amna-carousel-equal-height .swiper-wrapper {
+.aeo-carousel-equal-height .swiper-wrapper {
     display: flex;
     align-items: stretch;
 }
-.amna-carousel-equal-height .swiper-slide {
+.aeo-carousel-equal-height .swiper-slide {
     height: auto;
     display: flex;
 }
-.amna-carousel-equal-height .amna-advanced-swiper-slide {
+.aeo-carousel-equal-height .aeo-advanced-swiper-slide {
     height: 100%;
     flex: 1;
 }
@@ -621,8 +621,8 @@
 /* Arrows Position Presets
    !important + full resets on every rule to defeat Swiper's own
    .swiper-button-prev/next CSS that sets left/right/top defaults */
-.amna-advanced-carousel-wrapper .amna-carousel-prev,
-.amna-advanced-carousel-wrapper .amna-carousel-next {
+.aeo-advanced-carousel-wrapper .aeo-carousel-prev,
+.aeo-advanced-carousel-wrapper .aeo-carousel-next {
     position: absolute;
     display: flex;
     align-items: center;
@@ -633,141 +633,141 @@
 }
 
 /* Middle Sides (default) */
-.amna-advanced-carousel-wrapper.arrow-pos-middle-left .amna-carousel-prev {
+.aeo-advanced-carousel-wrapper.arrow-pos-middle-left .aeo-carousel-prev {
     left: 10px !important; right: auto !important;
     top: 50% !important;   bottom: auto !important;
     transform: translateY(-50%) !important;
 }
-.amna-advanced-carousel-wrapper.arrow-pos-middle-left .amna-carousel-next {
+.aeo-advanced-carousel-wrapper.arrow-pos-middle-left .aeo-carousel-next {
     right: 10px !important; left: auto !important;
     top: 50% !important;    bottom: auto !important;
     transform: translateY(-50%) !important;
 }
 
 /* Top Left */
-.amna-advanced-carousel-wrapper.arrow-pos-top-left .amna-carousel-prev {
+.aeo-advanced-carousel-wrapper.arrow-pos-top-left .aeo-carousel-prev {
     left: 10px !important; right: auto !important;
     top: 10px !important;  bottom: auto !important;
     transform: none !important;
 }
-.amna-advanced-carousel-wrapper.arrow-pos-top-left .amna-carousel-next {
+.aeo-advanced-carousel-wrapper.arrow-pos-top-left .aeo-carousel-next {
     left: 60px !important; right: auto !important;
     top: 10px !important;  bottom: auto !important;
     transform: none !important;
 }
 
 /* Top Center */
-.amna-advanced-carousel-wrapper.arrow-pos-top-center .amna-carousel-prev {
+.aeo-advanced-carousel-wrapper.arrow-pos-top-center .aeo-carousel-prev {
     left: calc(50% - 50px) !important; right: auto !important;
     top: 10px !important;               bottom: auto !important;
     transform: none !important;
 }
-.amna-advanced-carousel-wrapper.arrow-pos-top-center .amna-carousel-next {
+.aeo-advanced-carousel-wrapper.arrow-pos-top-center .aeo-carousel-next {
     left: calc(50% + 10px) !important; right: auto !important;
     top: 10px !important;               bottom: auto !important;
     transform: none !important;
 }
 
 /* Top Right */
-.amna-advanced-carousel-wrapper.arrow-pos-top-right .amna-carousel-prev {
+.aeo-advanced-carousel-wrapper.arrow-pos-top-right .aeo-carousel-prev {
     right: 60px !important; left: auto !important;
     top: 10px !important;   bottom: auto !important;
     transform: none !important;
 }
-.amna-advanced-carousel-wrapper.arrow-pos-top-right .amna-carousel-next {
+.aeo-advanced-carousel-wrapper.arrow-pos-top-right .aeo-carousel-next {
     right: 10px !important; left: auto !important;
     top: 10px !important;   bottom: auto !important;
     transform: none !important;
 }
 
 /* Bottom Left */
-.amna-advanced-carousel-wrapper.arrow-pos-bottom-left .amna-carousel-prev {
+.aeo-advanced-carousel-wrapper.arrow-pos-bottom-left .aeo-carousel-prev {
     left: 10px !important; right: auto !important;
     bottom: 10px !important; top: auto !important;
     transform: none !important;
 }
-.amna-advanced-carousel-wrapper.arrow-pos-bottom-left .amna-carousel-next {
+.aeo-advanced-carousel-wrapper.arrow-pos-bottom-left .aeo-carousel-next {
     left: 60px !important; right: auto !important;
     bottom: 10px !important; top: auto !important;
     transform: none !important;
 }
 
 /* Bottom Center */
-.amna-advanced-carousel-wrapper.arrow-pos-bottom-center .amna-carousel-prev {
+.aeo-advanced-carousel-wrapper.arrow-pos-bottom-center .aeo-carousel-prev {
     left: calc(50% - 50px) !important; right: auto !important;
     bottom: 10px !important; top: auto !important;
     transform: none !important;
 }
-.amna-advanced-carousel-wrapper.arrow-pos-bottom-center .amna-carousel-next {
+.aeo-advanced-carousel-wrapper.arrow-pos-bottom-center .aeo-carousel-next {
     left: calc(50% + 10px) !important; right: auto !important;
     bottom: 10px !important; top: auto !important;
     transform: none !important;
 }
 
 /* Bottom Right */
-.amna-advanced-carousel-wrapper.arrow-pos-bottom-right .amna-carousel-prev {
+.aeo-advanced-carousel-wrapper.arrow-pos-bottom-right .aeo-carousel-prev {
     right: 60px !important; left: auto !important;
     bottom: 10px !important; top: auto !important;
     transform: none !important;
 }
-.amna-advanced-carousel-wrapper.arrow-pos-bottom-right .amna-carousel-next {
+.aeo-advanced-carousel-wrapper.arrow-pos-bottom-right .aeo-carousel-next {
     right: 10px !important; left: auto !important;
     bottom: 10px !important; top: auto !important;
     transform: none !important;
 }
 
 /* Custom — controlled by Elementor selectors (arrow_pos_top / left / right) */
-.amna-advanced-carousel-wrapper.arrow-pos-custom .amna-carousel-prev,
-.amna-advanced-carousel-wrapper.arrow-pos-custom .amna-carousel-next {
+.aeo-advanced-carousel-wrapper.arrow-pos-custom .aeo-carousel-prev,
+.aeo-advanced-carousel-wrapper.arrow-pos-custom .aeo-carousel-next {
     top: 50%;
     transform: translateY(-50%);
 }
 
 /* Pagination Position Presets */
-.amna-advanced-carousel-wrapper .amna-carousel-pagination {
+.aeo-advanced-carousel-wrapper .aeo-carousel-pagination {
     position: absolute;
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 10;
     width: auto;
-    --amna-pag-x: 0px;
-    --amna-pag-y: 0px;
+    --aeo-pag-x: 0px;
+    --aeo-pag-y: 0px;
 }
 
-.amna-advanced-carousel-wrapper.pag-pos-bottom-center .amna-carousel-pagination {
-    bottom: calc(15px - var(--amna-pag-y));
-    left: calc(50% + var(--amna-pag-x));
+.aeo-advanced-carousel-wrapper.pag-pos-bottom-center .aeo-carousel-pagination {
+    bottom: calc(15px - var(--aeo-pag-y));
+    left: calc(50% + var(--aeo-pag-x));
     transform: translateX(-50%);
     width: 100% !important;
 }
-.amna-advanced-carousel-wrapper.pag-pos-bottom-left .amna-carousel-pagination {
-    bottom: calc(15px - var(--amna-pag-y));
-    left: calc(15px + var(--amna-pag-x));
+.aeo-advanced-carousel-wrapper.pag-pos-bottom-left .aeo-carousel-pagination {
+    bottom: calc(15px - var(--aeo-pag-y));
+    left: calc(15px + var(--aeo-pag-x));
 }
-.amna-advanced-carousel-wrapper.pag-pos-bottom-right .amna-carousel-pagination {
-    bottom: calc(15px - var(--amna-pag-y));
-    right: calc(15px - var(--amna-pag-x));
+.aeo-advanced-carousel-wrapper.pag-pos-bottom-right .aeo-carousel-pagination {
+    bottom: calc(15px - var(--aeo-pag-y));
+    right: calc(15px - var(--aeo-pag-x));
 }
-.amna-advanced-carousel-wrapper.pag-pos-top-left .amna-carousel-pagination {
-    top: calc(15px + var(--amna-pag-y));
-    left: calc(15px + var(--amna-pag-x));
+.aeo-advanced-carousel-wrapper.pag-pos-top-left .aeo-carousel-pagination {
+    top: calc(15px + var(--aeo-pag-y));
+    left: calc(15px + var(--aeo-pag-x));
 }
-.amna-advanced-carousel-wrapper.pag-pos-top-center .amna-carousel-pagination {
-    top: calc(15px + var(--amna-pag-y));
-    left: calc(50% + var(--amna-pag-x));
+.aeo-advanced-carousel-wrapper.pag-pos-top-center .aeo-carousel-pagination {
+    top: calc(15px + var(--aeo-pag-y));
+    left: calc(50% + var(--aeo-pag-x));
     transform: translateX(-50%);
     width: 100% !important;
 }
-.amna-advanced-carousel-wrapper.pag-pos-top-right .amna-carousel-pagination {
-    top: calc(15px + var(--amna-pag-y));
-    right: calc(15px - var(--amna-pag-x));
+.aeo-advanced-carousel-wrapper.pag-pos-top-right .aeo-carousel-pagination {
+    top: calc(15px + var(--aeo-pag-y));
+    right: calc(15px - var(--aeo-pag-x));
 }
 
 /* Slide Numbers Presets — num-pos-* classes on wrapper, numbers inside swiper
    (swiper has position:relative, so absolute values are relative to swiper area)
    Use !important to defeat Swiper's own CSS defaults */
-.amna-carousel-numbers {
+.aeo-carousel-numbers {
     position: absolute;
     z-index: 10;
     display: inline-flex;
@@ -776,80 +776,80 @@
     box-sizing: border-box;
 }
 
-.amna-advanced-carousel-wrapper.num-pos-top-left .amna-carousel-numbers,
-.amna-carousel-numbers.position-top-left {
+.aeo-advanced-carousel-wrapper.num-pos-top-left .aeo-carousel-numbers,
+.aeo-carousel-numbers.position-top-left {
     top: 15px !important; left: 15px !important;
     right: auto !important; bottom: auto !important;
     transform: none !important;
 }
-.amna-advanced-carousel-wrapper.num-pos-top-center .amna-carousel-numbers,
-.amna-carousel-numbers.position-top-center {
+.aeo-advanced-carousel-wrapper.num-pos-top-center .aeo-carousel-numbers,
+.aeo-carousel-numbers.position-top-center {
     top: 15px !important; left: 50% !important;
     right: auto !important; bottom: auto !important;
     transform: translateX(-50%) !important;
 }
-.amna-advanced-carousel-wrapper.num-pos-top-right .amna-carousel-numbers,
-.amna-carousel-numbers.position-top-right {
+.aeo-advanced-carousel-wrapper.num-pos-top-right .aeo-carousel-numbers,
+.aeo-carousel-numbers.position-top-right {
     top: 15px !important; right: 15px !important;
     left: auto !important; bottom: auto !important;
     transform: none !important;
 }
-.amna-advanced-carousel-wrapper.num-pos-bottom-left .amna-carousel-numbers,
-.amna-carousel-numbers.position-bottom-left {
+.aeo-advanced-carousel-wrapper.num-pos-bottom-left .aeo-carousel-numbers,
+.aeo-carousel-numbers.position-bottom-left {
     bottom: 15px !important; left: 15px !important;
     right: auto !important; top: auto !important;
     transform: none !important;
 }
-.amna-advanced-carousel-wrapper.num-pos-bottom-center .amna-carousel-numbers,
-.amna-carousel-numbers.position-bottom-center {
+.aeo-advanced-carousel-wrapper.num-pos-bottom-center .aeo-carousel-numbers,
+.aeo-carousel-numbers.position-bottom-center {
     bottom: 15px !important; left: 50% !important;
     right: auto !important; top: auto !important;
     transform: translateX(-50%) !important;
 }
-.amna-advanced-carousel-wrapper.num-pos-bottom-right .amna-carousel-numbers,
-.amna-carousel-numbers.position-bottom-right {
+.aeo-advanced-carousel-wrapper.num-pos-bottom-right .aeo-carousel-numbers,
+.aeo-carousel-numbers.position-bottom-right {
     bottom: 15px !important; right: 15px !important;
     left: auto !important; top: auto !important;
     transform: none !important;
 }
-.amna-advanced-carousel-wrapper.num-pos-custom .amna-carousel-numbers,
-.amna-carousel-numbers.position-custom {
+.aeo-advanced-carousel-wrapper.num-pos-custom .aeo-carousel-numbers,
+.aeo-carousel-numbers.position-custom {
     top: auto; right: auto; bottom: auto; left: auto;
 }
 
 /* Default Bullets */
-.amna-carousel-pagination .swiper-pagination-bullet {
+.aeo-carousel-pagination .swiper-pagination-bullet {
     transition: all 0.3s ease !important;
 }
 
 /* Editor-specific styles for Advanced Dynamic Carousel */
-.elementor-editor-active .amna-advanced-swiper {
+.elementor-editor-active .aeo-advanced-swiper {
     overflow: hidden !important;
     width: 100% !important;
 }
 
-.elementor-editor-active .amna-advanced-swiper-wrapper {
+.elementor-editor-active .aeo-advanced-swiper-wrapper {
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
-    gap: var(--amna-editor-gap, 20px) !important;
+    gap: var(--aeo-editor-gap, 20px) !important;
     transition: transform 0.3s ease-in-out !important;
     width: 100% !important;
 }
 
 /* Style each slide container as a distinct, editable card in the editor */
-.elementor-editor-active .amna-advanced-swiper-wrapper > .elementor-element {
+.elementor-editor-active .aeo-advanced-swiper-wrapper > .elementor-element {
     /* Layout — !important required to enforce horizontal grid */
     display: flex !important;
     flex-direction: column !important;
-    width: calc((100% - (var(--amna-editor-spv, 3) - 1) * var(--amna-editor-gap, 20px)) / var(--amna-editor-spv, 3)) !important;
+    width: calc((100% - (var(--aeo-editor-spv, 3) - 1) * var(--aeo-editor-gap, 20px)) / var(--aeo-editor-spv, 3)) !important;
     max-width: 100% !important;
     flex-shrink: 0 !important;
     box-sizing: border-box !important;
 }
 
 /* Slide container visual defaults with zero specificity so Elementor per-element CSS can override */
-:where(.elementor-editor-active .amna-advanced-swiper-wrapper > .elementor-element) {
+:where(.elementor-editor-active .aeo-advanced-swiper-wrapper > .elementor-element) {
     min-height: 150px;
     margin-bottom: 0;
     border: 2px dashed rgba(0, 0, 0, 0.12);
@@ -858,24 +858,24 @@
 }
 
 /* Empty helper state visual feedback */
-.elementor-editor-active .amna-advanced-swiper-wrapper > .elementor-element:empty,
-.elementor-editor-active .amna-advanced-swiper-wrapper > .elementor-element > .elementor-empty-view {
+.elementor-editor-active .aeo-advanced-swiper-wrapper > .elementor-element:empty,
+.elementor-editor-active .aeo-advanced-swiper-wrapper > .elementor-element > .elementor-empty-view {
     min-height: 150px !important;
 }
-:where(.elementor-editor-active .amna-advanced-swiper-wrapper > .elementor-element:empty),
-:where(.elementor-editor-active .amna-advanced-swiper-wrapper > .elementor-element > .elementor-empty-view) {
+:where(.elementor-editor-active .aeo-advanced-swiper-wrapper > .elementor-element:empty),
+:where(.elementor-editor-active .aeo-advanced-swiper-wrapper > .elementor-element > .elementor-empty-view) {
     border-color: #d4008e; /* highlight active editing zone border color */
     background-color: rgba(212, 0, 142, 0.02);
 }
 
 /* Editor selection helpers for the parent carousel widget */
-.elementor-editor-active .amna-advanced-carousel-wrapper {
+.elementor-editor-active .aeo-advanced-carousel-wrapper {
     position: relative !important;
     overflow: visible !important;
 }
 
 /* Parent carousel wrapper visual defaults with zero specificity so Elementor controls can override */
-:where(.elementor-editor-active .amna-advanced-carousel-wrapper) {
+:where(.elementor-editor-active .aeo-advanced-carousel-wrapper) {
     border: 2px dashed rgba(212, 0, 142, 0.25);
     border-radius: 8px;
     margin-top: 56px;
@@ -884,7 +884,7 @@
 }
 
 /* Label bar floats ABOVE the carousel using negative top — gives visible spacing */
-.elementor-editor-active .amna-advanced-carousel-wrapper::before {
+.elementor-editor-active .aeo-advanced-carousel-wrapper::before {
     content: "\2630  Advanced Carousel  —  click here to edit settings" !important;
     position: absolute !important;
     top: -48px !important;
@@ -907,14 +907,14 @@
     pointer-events: auto !important;
 }
 
-:where(.elementor-editor-active .amna-advanced-carousel-wrapper:hover) {
+:where(.elementor-editor-active .aeo-advanced-carousel-wrapper:hover) {
     border-color: rgba(212, 0, 142, 0.5);
     background-color: rgba(212, 0, 142, 0.03);
 }
 
 /* Disable default Swiper ::after icons */
-.amna-carousel-prev::after,
-.amna-carousel-next::after {
+.aeo-carousel-prev::after,
+.aeo-carousel-next::after {
     content: '' !important;
     display: none !important;
 }
@@ -924,8 +924,8 @@
  * Only display, cursor, z-index enforced with !important.
  * Width/height are set by user's arrow_box_width control (which also uses !important).
  */
-.elementor-editor-active .amna-advanced-carousel-wrapper .amna-carousel-prev,
-.elementor-editor-active .amna-advanced-carousel-wrapper .amna-carousel-next {
+.elementor-editor-active .aeo-advanced-carousel-wrapper .aeo-carousel-prev,
+.elementor-editor-active .aeo-advanced-carousel-wrapper .aeo-carousel-next {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -936,11 +936,11 @@
 
 /*
  * Editor arrow VISUAL defaults — :where() gives zero specificity so
- * Elementor's per-widget CSS (.elementor-element-XXXXX .amna-carousel-prev)
+ * Elementor's per-widget CSS (.elementor-element-XXXXX .aeo-carousel-prev)
  * overrides these instantly when the user changes any style control.
  */
-:where(.elementor-editor-active .amna-advanced-carousel-wrapper) .amna-carousel-prev,
-:where(.elementor-editor-active .amna-advanced-carousel-wrapper) .amna-carousel-next {
+:where(.elementor-editor-active .aeo-advanced-carousel-wrapper) .aeo-carousel-prev,
+:where(.elementor-editor-active .aeo-advanced-carousel-wrapper) .aeo-carousel-next {
     width: 40px;
     height: 40px;
     background-color: rgba(255, 255, 255, 0.95);
@@ -951,8 +951,8 @@
     font-size: 16px;
 }
 
-:where(.elementor-editor-active .amna-advanced-carousel-wrapper) .amna-carousel-prev:hover,
-:where(.elementor-editor-active .amna-advanced-carousel-wrapper) .amna-carousel-next:hover {
+:where(.elementor-editor-active .aeo-advanced-carousel-wrapper) .aeo-carousel-prev:hover,
+:where(.elementor-editor-active .aeo-advanced-carousel-wrapper) .aeo-carousel-next:hover {
     background-color: #d4008e;
     color: #fff;
     border-color: #d4008e;
@@ -965,37 +965,37 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-category {
+.aeo-core-category {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
 }
 
-.amna-core-category-item {
+.aeo-core-category-item {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     transition: all .3s ease;
 }
 
-.amna-core-category-item a {
+.aeo-core-category-item a {
     color: inherit;
     text-decoration: none;
     display: inline-block;
 }
 
-.amna-core-category-separator {
+.aeo-core-category-separator {
     color: inherit;
     opacity: 0.8;
 }
 
 /* Badge Style Preset Defaults */
-.amna-category-style-badge .amna-core-category-separator {
+.aeo-category-style-badge .aeo-core-category-separator {
     display: none;
 }
 
-.amna-category-style-badge .amna-core-category-item {
+.aeo-category-style-badge .aeo-core-category-item {
     font-size: 11px;
     font-weight: 600;
     text-transform: uppercase;
@@ -1006,7 +1006,7 @@
     color: #475569;
 }
 
-.amna-category-style-badge .amna-core-category-item:hover {
+.aeo-category-style-badge .aeo-core-category-item:hover {
     background-color: #e2e8f0;
     color: #1e293b;
 }
@@ -1017,40 +1017,40 @@
 |--------------------------------------------------------------------------
 */
 
-.amna-core-container {
+.aeo-core-container {
     box-sizing: border-box;
     max-width: 100%;
 }
 
 /* Horizontal layout (Orientation) */
-.amna-card-dir-horizontal .amna-core-grid {
+.aeo-card-dir-horizontal .aeo-core-grid {
     grid-template-columns: 1fr !important;
 }
 
-.amna-card-dir-horizontal .amna-core-card {
+.aeo-card-dir-horizontal .aeo-core-card {
     display: flex;
     flex-direction: row;
     align-items: stretch;
 }
 
-.amna-card-dir-horizontal .amna-core-image-wrap {
+.aeo-card-dir-horizontal .aeo-core-image-wrap {
     flex: 0 0 45%;
     width: 45%;
     overflow: hidden;
 }
 
-.amna-card-dir-horizontal .amna-core-image {
+.aeo-card-dir-horizontal .aeo-core-image {
     height: 100%;
     margin-bottom: 0 !important;
 }
 
-.amna-card-dir-horizontal .amna-core-image img {
+.aeo-card-dir-horizontal .aeo-core-image img {
     height: 100%;
     width: 100%;
     object-fit: cover;
 }
 
-.amna-card-dir-horizontal .amna-core-content {
+.aeo-card-dir-horizontal .aeo-core-content {
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -1058,11 +1058,11 @@
 }
 
 @media(max-width: 767px) {
-    .amna-card-dir-horizontal .amna-core-card {
+    .aeo-card-dir-horizontal .aeo-core-card {
         flex-direction: column;
     }
     
-    .amna-card-dir-horizontal .amna-core-image-wrap {
+    .aeo-card-dir-horizontal .aeo-core-image-wrap {
         width: 100% !important;
         flex: 0 0 auto !important;
     }
@@ -1073,16 +1073,16 @@
 | DATE & READING TIME ICONS
 |--------------------------------------------------------------------------
 */
-.amna-core-date,
-.amna-core-reading-time {
+.aeo-core-date,
+.aeo-core-reading-time {
     display: inline-flex;
     align-items: center;
     gap: 8px;
 }
-.amna-core-date svg,
-.amna-core-reading-time svg,
-.amna-core-date i,
-.amna-core-reading-time i {
+.aeo-core-date svg,
+.aeo-core-reading-time svg,
+.aeo-core-date i,
+.aeo-core-reading-time i {
     width: 1em;
     height: 1em;
     fill: currentColor;
@@ -1094,12 +1094,12 @@
 | LOAD MORE BUTTON
 |--------------------------------------------------------------------------
 */
-.amna-core-load-more-wrap {
+.aeo-core-load-more-wrap {
     text-align: center;
     margin-top: 40px;
     width: 100%;
 }
-.amna-core-load-more-btn {
+.aeo-core-load-more-btn {
     background-color: #d4008e;
     color: #ffffff;
     font-family: inherit;
@@ -1115,14 +1115,14 @@
     justify-content: center;
     outline: none;
 }
-.amna-core-load-more-btn:hover {
+.aeo-core-load-more-btn:hover {
     background-color: #b00075;
     transform: translateY(-2px);
 }
-.amna-core-load-more-btn:active {
+.aeo-core-load-more-btn:active {
     transform: translateY(1px);
 }
-.amna-core-load-more-btn.loading {
+.aeo-core-load-more-btn.loading {
     background-color: #e07bb9;
     cursor: not-allowed;
     transform: none;
@@ -1134,18 +1134,18 @@
 | RATING STARS
 |--------------------------------------------------------------------------
 */
-.amna-core-rating {
+.aeo-core-rating {
     display: inline-flex;
     align-items: center;
     gap: 4px;
     font-size: 16px;
     line-height: 1;
 }
-.amna-core-rating .star-filled,
-.amna-core-rating .filled {
+.aeo-core-rating .star-filled,
+.aeo-core-rating .filled {
     color: #ffcc00;
 }
-.amna-core-rating .star-empty,
-.amna-core-rating .empty {
+.aeo-core-rating .star-empty,
+.aeo-core-rating .empty {
     color: #cccccc;
 }

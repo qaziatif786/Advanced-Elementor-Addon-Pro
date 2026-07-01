@@ -1,13 +1,19 @@
 <?php
+namespace AdvancedElementorAddon\Pro;
 
-if (!defined('ABSPATH')) {
-    exit;
-}
+if (!defined('ABSPATH')) exit;
 
-class Amna_Core_Assets {
+/**
+ * Class Assets
+ * Handles registering and enqueuing stylesheets and scripts for frontend and editor.
+ * PHP 8.2+ compatible.
+ */
+class Assets {
 
+    /**
+     * Assets constructor.
+     */
     public function __construct() {
-
         add_action(
             'wp_enqueue_scripts',
             [$this, 'register_assets']
@@ -39,28 +45,41 @@ class Amna_Core_Assets {
         );
     }
 
-    public function enqueue_editor_styles() {
-
+    /**
+     * Enqueue styles specifically for the Elementor Editor.
+     *
+     * @return void
+     */
+    public function enqueue_editor_styles(): void {
         wp_enqueue_style(
-            'amna-core-editor',
-            set_url_scheme(AMNA_CORE_URL . 'assets/css/editor.css'),
+            'aeo-core-editor',
+            set_url_scheme(AEO_CORE_URL . 'assets/css/editor.css'),
             [],
             time()
         );
     }
 
-    public function enqueue_editor_scripts() {
-
+    /**
+     * Enqueue scripts specifically for the Elementor Editor.
+     *
+     * @return void
+     */
+    public function enqueue_editor_scripts(): void {
         wp_enqueue_script(
-            'amna-core-editor-js',
-            set_url_scheme(AMNA_CORE_URL . 'assets/js/editor.js'),
+            'aeo-core-editor-js',
+            set_url_scheme(AEO_CORE_URL . 'assets/js/editor.js'),
             ['jquery'],
             time(),
             true
         );
     }
 
-    public function print_editor_styles() {
+    /**
+     * Print editor styling overrides (including corner badges for widgets).
+     *
+     * @return void
+     */
+    public function print_editor_styles(): void {
         ?>
         <style>
             /*
@@ -68,76 +87,76 @@ class Amna_Core_Assets {
             | WIDGET CORNER BADGES
             |--------------------------------------------------------------------------
             */
-            .elementor-element-amna_dynamic_post_grid,
-            .elementor-element-amna-dynamic-post-grid,
-            .elementor-element-amna_dynamic_post_carousel,
-            .elementor-element-amna-dynamic-post-carousel,
-            .elementor-element-amna_advanced_cf7,
-            .elementor-element-amna_timeline,
-            .elementor-widget-amna_dynamic_post_grid,
-            .elementor-widget-amna-dynamic-post-grid,
-            .elementor-widget-amna_dynamic_post_carousel,
-            .elementor-widget-amna-dynamic-post-carousel,
-            .elementor-widget-amna_advanced_cf7,
-            .elementor-widget-amna_timeline,
-            .amna_dynamic_post_grid,
-            .amna-dynamic-post-grid,
-            .amna_dynamic_post_carousel,
-            .amna-dynamic-post-carousel,
-            .amna_advanced_cf7,
-            .amna_dynamic_heading,
-            .amna-dynamic-heading,
-            .amna_timeline,
-            .elementor-element[data-element_type="amna_dynamic_post_grid"],
-            .elementor-element[data-element_type="amna_dynamic_post_carousel"],
-            .elementor-element[data-element_type="amna_advanced_dynamic_carousel"],
-            .elementor-element[data-element_type="amna_advanced_cf7"],
-            .elementor-element[data-element_type="amna_dynamic_heading"],
-            .elementor-element[data-element_type="amna_timeline"],
-            .elementor-element[data-library-element-type="amna_dynamic_post_grid"],
-            .elementor-element[data-library-element-type="amna_dynamic_post_carousel"],
-            .elementor-element[data-library-element-type="amna_dynamic_posts"],
-            .elementor-element[data-library-element-type="amna_advanced_dynamic_carousel"],
-            .elementor-element[data-library-element-type="amna_advanced_cf7"],
-            .elementor-element[data-library-element-type="amna_dynamic_heading"],
-            .elementor-element[data-library-element-type="amna_timeline"] {
+            .elementor-element-aeo_dynamic_post_grid,
+            .elementor-element-aeo-dynamic-post-grid,
+            .elementor-element-aeo_dynamic_post_carousel,
+            .elementor-element-aeo-dynamic-post-carousel,
+            .elementor-element-aeo_advanced_cf7,
+            .elementor-element-aeo_timeline,
+            .elementor-widget-aeo_dynamic_post_grid,
+            .elementor-widget-aeo-dynamic-post-grid,
+            .elementor-widget-aeo_dynamic_post_carousel,
+            .elementor-widget-aeo-dynamic-post-carousel,
+            .elementor-widget-aeo_advanced_cf7,
+            .elementor-widget-aeo_timeline,
+            .aeo_dynamic_post_grid,
+            .aeo-dynamic-post-grid,
+            .aeo_dynamic_post_carousel,
+            .aeo-dynamic-post-carousel,
+            .aeo_advanced_cf7,
+            .aeo_dynamic_heading,
+            .aeo-dynamic-heading,
+            .aeo_timeline,
+            .elementor-element[data-element_type="aeo_dynamic_post_grid"],
+            .elementor-element[data-element_type="aeo_dynamic_post_carousel"],
+            .elementor-element[data-element_type="aeo_advanced_dynamic_carousel"],
+            .elementor-element[data-element_type="aeo_advanced_cf7"],
+            .elementor-element[data-element_type="aeo_dynamic_heading"],
+            .elementor-element[data-element_type="aeo_timeline"],
+            .elementor-element[data-library-element-type="aeo_dynamic_post_grid"],
+            .elementor-element[data-library-element-type="aeo_dynamic_post_carousel"],
+            .elementor-element[data-library-element-type="aeo_dynamic_posts"],
+            .elementor-element[data-library-element-type="aeo_advanced_dynamic_carousel"],
+            .elementor-element[data-library-element-type="aeo_advanced_cf7"],
+            .elementor-element[data-library-element-type="aeo_dynamic_heading"],
+            .elementor-element[data-library-element-type="aeo_timeline"] {
                 position: relative !important;
             }
 
-            .elementor-element-amna_dynamic_post_grid::after,
-            .elementor-element-amna-dynamic-post-grid::after,
-            .elementor-element-amna_dynamic_post_carousel::after,
-            .elementor-element-amna-dynamic-post-carousel::after,
-            .elementor-element-amna_advanced_cf7::after,
-            .elementor-element-amna_timeline::after,
-            .elementor-widget-amna_dynamic_post_grid::after,
-            .elementor-widget-amna-dynamic-post-grid::after,
-            .elementor-widget-amna_dynamic_post_carousel::after,
-            .elementor-widget-amna-dynamic-post-carousel::after,
-            .elementor-widget-amna_advanced_cf7::after,
-            .elementor-widget-amna_timeline::after,
-            .amna_dynamic_post_grid::after,
-            .amna-dynamic-post-grid::after,
-            .amna_dynamic_post_carousel::after,
-            .amna-dynamic-post-carousel::after,
-            .amna_advanced_cf7::after,
-            .amna_dynamic_heading::after,
-            .amna-dynamic-heading::after,
-            .amna_timeline::after,
-            .elementor-element[data-element_type="amna_dynamic_post_grid"]::after,
-            .elementor-element[data-element_type="amna_dynamic_post_carousel"]::after,
-            .elementor-element[data-element_type="amna_advanced_dynamic_carousel"]::after,
-            .elementor-element[data-element_type="amna_advanced_cf7"]::after,
-            .elementor-element[data-element_type="amna_dynamic_heading"]::after,
-            .elementor-element[data-element_type="amna_timeline"]::after,
-            .elementor-element[data-library-element-type="amna_dynamic_post_grid"]::after,
-            .elementor-element[data-library-element-type="amna_dynamic_post_carousel"]::after,
-            .elementor-element[data-library-element-type="amna_dynamic_posts"]::after,
-            .elementor-element[data-library-element-type="amna_advanced_dynamic_carousel"]::after,
-            .elementor-element[data-library-element-type="amna_advanced_cf7"]::after,
-            .elementor-element[data-library-element-type="amna_dynamic_heading"]::after,
-            .elementor-element[data-library-element-type="amna_timeline"]::after {
-                content: "Amna" !important;
+            .elementor-element-aeo_dynamic_post_grid::after,
+            .elementor-element-aeo-dynamic-post-grid::after,
+            .elementor-element-aeo_dynamic_post_carousel::after,
+            .elementor-element-aeo-dynamic-post-carousel::after,
+            .elementor-element-aeo_advanced_cf7::after,
+            .elementor-element-aeo_timeline::after,
+            .elementor-widget-aeo_dynamic_post_grid::after,
+            .elementor-widget-aeo-dynamic-post-grid::after,
+            .elementor-widget-aeo_dynamic_post_carousel::after,
+            .elementor-widget-aeo-dynamic-post-carousel::after,
+            .elementor-widget-aeo_advanced_cf7::after,
+            .elementor-widget-aeo_timeline::after,
+            .aeo_dynamic_post_grid::after,
+            .aeo-dynamic-post-grid::after,
+            .aeo_dynamic_post_carousel::after,
+            .aeo-dynamic-post-carousel::after,
+            .aeo_advanced_cf7::after,
+            .aeo_dynamic_heading::after,
+            .aeo-dynamic-heading::after,
+            .aeo_timeline::after,
+            .elementor-element[data-element_type="aeo_dynamic_post_grid"]::after,
+            .elementor-element[data-element_type="aeo_dynamic_post_carousel"]::after,
+            .elementor-element[data-element_type="aeo_advanced_dynamic_carousel"]::after,
+            .elementor-element[data-element_type="aeo_advanced_cf7"]::after,
+            .elementor-element[data-element_type="aeo_dynamic_heading"]::after,
+            .elementor-element[data-element_type="aeo_timeline"]::after,
+            .elementor-element[data-library-element-type="aeo_dynamic_post_grid"]::after,
+            .elementor-element[data-library-element-type="aeo_dynamic_post_carousel"]::after,
+            .elementor-element[data-library-element-type="aeo_dynamic_posts"]::after,
+            .elementor-element[data-library-element-type="aeo_advanced_dynamic_carousel"]::after,
+            .elementor-element[data-library-element-type="aeo_advanced_cf7"]::after,
+            .elementor-element[data-library-element-type="aeo_dynamic_heading"]::after,
+            .elementor-element[data-library-element-type="aeo_timeline"]::after {
+                content: "AEO" !important;
                 position: absolute !important;
                 top: 5px !important;
                 right: 5px !important;
@@ -157,14 +176,17 @@ class Amna_Core_Assets {
         <?php
     }
 
-    public function register_assets() {
-
+    /**
+     * Register scripts and styles for frontend and editor rendering.
+     *
+     * @return void
+     */
+    public function register_assets(): void {
         /*
         |--------------------------------------------------------------------------
         | SWIPER CSS
         |--------------------------------------------------------------------------
         */
-
         wp_register_style(
             'swiper',
             'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css',
@@ -177,7 +199,6 @@ class Amna_Core_Assets {
         | SWIPER JS
         |--------------------------------------------------------------------------
         */
-
         wp_register_script(
             'swiper',
             'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js',
@@ -191,71 +212,72 @@ class Amna_Core_Assets {
         | WIDGET CSS
         |--------------------------------------------------------------------------
         */
-
         wp_register_style(
-            'amna-core-dynamic-posts',
-            AMNA_CORE_URL . 'assets/css/widget.css',
+            'aeo-core-dynamic-posts',
+            AEO_CORE_URL . 'assets/css/widget.css',
             ['swiper'],
             time()
         );
 
         wp_register_style(
-            'amna-core-cf7-widget',
-            AMNA_CORE_URL . 'assets/css/cf7-widget.css',
+            'aeo-core-cf7-widget',
+            AEO_CORE_URL . 'assets/css/cf7-widget.css',
             [],
             time()
         );
 
         wp_register_style(
-            'amna-core-dynamic-heading',
-            AMNA_CORE_URL . 'assets/css/dynamic-heading.css',
+            'aeo-core-dynamic-heading',
+            AEO_CORE_URL . 'assets/css/dynamic-heading.css',
             [],
             time()
         );
 
         wp_register_style(
-            'amna-core-timeline',
-            AMNA_CORE_URL . 'assets/css/timeline.css',
+            'aeo-core-timeline',
+            AEO_CORE_URL . 'assets/css/timeline.css',
             [],
             time()
         );
-
 
         /*
         |--------------------------------------------------------------------------
         | WIDGET JS
         |--------------------------------------------------------------------------
         */
-
         wp_register_script(
-            'amna-core-widget',
-            AMNA_CORE_URL . 'assets/js/widget.js',
+            'aeo-core-widget',
+            AEO_CORE_URL . 'assets/js/widget.js',
             ['jquery', 'swiper'],
             time(),
             true
         );
 
         wp_register_script(
-            'amna-core-cf7-widget',
-            AMNA_CORE_URL . 'assets/js/cf7-widget.js',
+            'aeo-core-cf7-widget',
+            AEO_CORE_URL . 'assets/js/cf7-widget.js',
             ['jquery'],
             time(),
             true
         );
 
         wp_register_script(
-            'amna-core-timeline',
-            AMNA_CORE_URL . 'assets/js/timeline.js',
+            'aeo-core-timeline',
+            AEO_CORE_URL . 'assets/js/timeline.js',
             ['jquery', 'elementor-frontend'],
             time(),
             true
         );
-
     }
 
-    public function print_frontend_styles() {
+    /**
+     * Print frontend styling overrides (such as responsive overrides).
+     *
+     * @return void
+     */
+    public function print_frontend_styles(): void {
         ?>
-        <style id="amna-core-position-responsive">
+        <style id="aeo-core-position-responsive">
             /* Custom Responsive Position CSS overrides */
             .elementor-position-static { position: static !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; }
             .elementor-position-relative { position: relative !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; }

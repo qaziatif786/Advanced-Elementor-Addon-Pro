@@ -1,13 +1,14 @@
 <?php
+namespace AdvancedElementorAddon\Pro;
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
+class Dynamic_Heading_Widget extends \Elementor\Widget_Base {
 
     public function get_name() {
-        return 'amna_dynamic_heading';
+        return 'aeo_dynamic_heading';
     }
 
     public function get_title() {
@@ -19,11 +20,11 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
     }
 
     public function get_categories() {
-        return ['amna-core'];
+        return ['aeo-core'];
     }
 
     public function get_style_depends() {
-        return ['amna-core-dynamic-heading'];
+        return ['aeo-core-dynamic-heading'];
     }
 
     public function get_html_wrapper_class() {
@@ -89,7 +90,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-dynamic-heading-wrapper' => 'text-align: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-dynamic-heading-wrapper' => 'text-align: {{VALUE}};',
                 ],
             ]
         );
@@ -180,7 +181,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'global_typography',
-                'selector' => '{{WRAPPER}} .amna-dynamic-heading',
+                'selector' => '{{WRAPPER}} .aeo-dynamic-heading',
             ]
         );
 
@@ -203,7 +204,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
                 'label' => 'Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-dynamic-heading, {{WRAPPER}} .amna-dynamic-heading a' => 'color: {{VALUE}}; -webkit-text-fill-color: initial; background-image: none;',
+                    '{{WRAPPER}} .aeo-dynamic-heading, {{WRAPPER}} .aeo-dynamic-heading a' => 'color: {{VALUE}}; -webkit-text-fill-color: initial; background-image: none;',
                 ],
                 'condition' => [
                     'global_color_type' => 'solid',
@@ -297,7 +298,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
                     'unit' => 'deg',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-dynamic-heading' => 'background-image: linear-gradient({{SIZE}}deg, {{global_grad_color1.VALUE}} {{global_grad_location1.SIZE}}%, {{global_grad_color2.VALUE}} {{global_grad_location2.SIZE}}%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;',
+                    '{{WRAPPER}} .aeo-dynamic-heading' => 'background-image: linear-gradient({{SIZE}}deg, {{global_grad_color1.VALUE}} {{global_grad_location1.SIZE}}%, {{global_grad_color2.VALUE}} {{global_grad_location2.SIZE}}%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;',
                 ],
                 'condition' => [
                     'global_color_type' => 'gradient',
@@ -334,7 +335,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
                     'block' => 'Block',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-dynamic-heading-part-1' => 'display: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-dynamic-heading-part-1' => 'display: {{VALUE}};',
                 ],
             ]
         );
@@ -343,7 +344,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'part_1_typography',
-                'selector' => '{{WRAPPER}} .amna-dynamic-heading-part-1',
+                'selector' => '{{WRAPPER}} .aeo-dynamic-heading-part-1',
             ]
         );
 
@@ -366,7 +367,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
                 'label' => 'Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-dynamic-heading-part-1' => 'color: {{VALUE}}; -webkit-text-fill-color: initial; background-image: none;',
+                    '{{WRAPPER}} .aeo-dynamic-heading-part-1' => 'color: {{VALUE}}; -webkit-text-fill-color: initial; background-image: none;',
                 ],
                 'condition' => [
                     'part_1_color_type' => 'solid',
@@ -460,7 +461,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
                     'unit' => 'deg',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-dynamic-heading-part-1' => 'background-image: linear-gradient({{SIZE}}deg, {{part_1_grad_color1.VALUE}} {{part_1_grad_location1.SIZE}}%, {{part_1_grad_color2.VALUE}} {{part_1_grad_location2.SIZE}}%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;',
+                    '{{WRAPPER}} .aeo-dynamic-heading-part-1' => 'background-image: linear-gradient({{SIZE}}deg, {{part_1_grad_color1.VALUE}} {{part_1_grad_location1.SIZE}}%, {{part_1_grad_color2.VALUE}} {{part_1_grad_location2.SIZE}}%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;',
                 ],
                 'condition' => [
                     'part_1_color_type' => 'gradient',
@@ -481,7 +482,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-dynamic-heading-part-1' => 'margin-right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-dynamic-heading-part-1' => 'margin-right: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -515,7 +516,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
                     'block' => 'Block',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-dynamic-heading-part-2' => 'display: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-dynamic-heading-part-2' => 'display: {{VALUE}};',
                 ],
             ]
         );
@@ -524,7 +525,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'part_2_typography',
-                'selector' => '{{WRAPPER}} .amna-dynamic-heading-part-2',
+                'selector' => '{{WRAPPER}} .aeo-dynamic-heading-part-2',
             ]
         );
 
@@ -547,7 +548,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
                 'label' => 'Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-dynamic-heading-part-2' => 'color: {{VALUE}}; -webkit-text-fill-color: initial; background-image: none;',
+                    '{{WRAPPER}} .aeo-dynamic-heading-part-2' => 'color: {{VALUE}}; -webkit-text-fill-color: initial; background-image: none;',
                 ],
                 'condition' => [
                     'part_2_color_type' => 'solid',
@@ -641,7 +642,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
                     'unit' => 'deg',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-dynamic-heading-part-2' => 'background-image: linear-gradient({{SIZE}}deg, {{part_2_grad_color1.VALUE}} {{part_2_grad_location1.SIZE}}%, {{part_2_grad_color2.VALUE}} {{part_2_grad_location2.SIZE}}%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;',
+                    '{{WRAPPER}} .aeo-dynamic-heading-part-2' => 'background-image: linear-gradient({{SIZE}}deg, {{part_2_grad_color1.VALUE}} {{part_2_grad_location1.SIZE}}%, {{part_2_grad_color2.VALUE}} {{part_2_grad_location2.SIZE}}%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;',
                 ],
                 'condition' => [
                     'part_2_color_type' => 'gradient',
@@ -662,7 +663,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-dynamic-heading-part-2' => 'margin-right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-dynamic-heading-part-2' => 'margin-right: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -696,7 +697,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
                     'block' => 'Block',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-dynamic-heading-part-3' => 'display: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-dynamic-heading-part-3' => 'display: {{VALUE}};',
                 ],
             ]
         );
@@ -705,7 +706,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'part_3_typography',
-                'selector' => '{{WRAPPER}} .amna-dynamic-heading-part-3',
+                'selector' => '{{WRAPPER}} .aeo-dynamic-heading-part-3',
             ]
         );
 
@@ -728,7 +729,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
                 'label' => 'Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-dynamic-heading-part-3' => 'color: {{VALUE}}; -webkit-text-fill-color: initial; background-image: none;',
+                    '{{WRAPPER}} .aeo-dynamic-heading-part-3' => 'color: {{VALUE}}; -webkit-text-fill-color: initial; background-image: none;',
                 ],
                 'condition' => [
                     'part_3_color_type' => 'solid',
@@ -822,7 +823,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
                     'unit' => 'deg',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-dynamic-heading-part-3' => 'background-image: linear-gradient({{SIZE}}deg, {{part_3_grad_color1.VALUE}} {{part_3_grad_location1.SIZE}}%, {{part_3_grad_color2.VALUE}} {{part_3_grad_location2.SIZE}}%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;',
+                    '{{WRAPPER}} .aeo-dynamic-heading-part-3' => 'background-image: linear-gradient({{SIZE}}deg, {{part_3_grad_color1.VALUE}} {{part_3_grad_location1.SIZE}}%, {{part_3_grad_color2.VALUE}} {{part_3_grad_location2.SIZE}}%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;',
                 ],
                 'condition' => [
                     'part_3_color_type' => 'gradient',
@@ -843,7 +844,7 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-dynamic-heading-part-3' => 'margin-right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-dynamic-heading-part-3' => 'margin-right: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -872,13 +873,13 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
             $text_key = 'text_part_' . $i;
             if (!empty($settings[$text_key])) {
                 $part_classes = [
-                    'amna-dynamic-heading-part',
-                    'amna-dynamic-heading-part-' . $i
+                    'aeo-dynamic-heading-part',
+                    'aeo-dynamic-heading-part-' . $i
                 ];
 
                 $color_type_key = 'part_' . $i . '_color_type';
                 if ($settings[$color_type_key] === 'gradient') {
-                    $part_classes[] = 'amna-dynamic-heading-gradient-text';
+                    $part_classes[] = 'aeo-dynamic-heading-gradient-text';
                 }
 
                 $parts_html .= sprintf(
@@ -895,13 +896,13 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
         }
 
         // Global classes
-        $heading_classes = ['elementor-heading-title', 'amna-dynamic-heading'];
+        $heading_classes = ['elementor-heading-title', 'aeo-dynamic-heading'];
         if ($settings['global_color_type'] === 'gradient') {
-            $heading_classes[] = 'amna-dynamic-heading-gradient-text';
+            $heading_classes[] = 'aeo-dynamic-heading-gradient-text';
         }
 
         // Print output
-        echo '<div class="amna-dynamic-heading-wrapper">';
+        echo '<div class="aeo-dynamic-heading-wrapper">';
         printf(
             '<%1$s class="%2$s">%3$s%4$s%5$s</%1$s>',
             $html_tag,
@@ -930,21 +931,21 @@ class Amna_Core_Dynamic_Heading_Widget extends \Elementor\Widget_Base {
             var text_key = 'text_part_' + i;
             var color_type_key = 'part_' + i + '_color_type';
             if (settings[text_key]) {
-                var classes = 'amna-dynamic-heading-part amna-dynamic-heading-part-' + i;
+                var classes = 'aeo-dynamic-heading-part aeo-dynamic-heading-part-' + i;
                 if (settings[color_type_key] === 'gradient') {
-                    classes += ' amna-dynamic-heading-gradient-text';
+                    classes += ' aeo-dynamic-heading-gradient-text';
                 }
                 parts_html += '<span class="' + classes + '">' + settings[text_key] + '</span>';
             }
         }
         
         if (parts_html) {
-            var heading_classes = 'elementor-heading-title amna-dynamic-heading';
+            var heading_classes = 'elementor-heading-title aeo-dynamic-heading';
             if (settings.global_color_type === 'gradient') {
-                heading_classes += ' amna-dynamic-heading-gradient-text';
+                heading_classes += ' aeo-dynamic-heading-gradient-text';
             }
             #>
-            <div class="amna-dynamic-heading-wrapper">
+            <div class="aeo-dynamic-heading-wrapper">
                 <{{{ html_tag }}} class="{{ heading_classes }}">
                     {{{ link_start }}}
                     {{{ parts_html }}}

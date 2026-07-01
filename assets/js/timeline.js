@@ -1,13 +1,13 @@
 (function ($) {
     'use strict';
 
-    class AmnaTimelineHandler {
+    class AEOTimelineHandler {
         constructor($scope) {
             this.$scope = $scope;
-            this.$container = $scope.find('.amna-core-timeline-container');
-            this.$wrapper = $scope.find('.amna-core-timeline-wrapper');
-            this.$lineProgress = $scope.find('.amna-core-timeline-line-progress');
-            this.$items = $scope.find('.amna-core-timeline-item');
+            this.$container = $scope.find('.aeo-core-timeline-container');
+            this.$wrapper = $scope.find('.aeo-core-timeline-wrapper');
+            this.$lineProgress = $scope.find('.aeo-core-timeline-line-progress');
+            this.$items = $scope.find('.aeo-core-timeline-item');
             
             this.scrollTicking = false;
             
@@ -81,7 +81,7 @@
             // Dynamically manage active state of nodes based on progress line crossing node center
             this.$items.each((index, el) => {
                 const $item = $(el);
-                const $node = $item.find('.amna-core-timeline-node');
+                const $node = $item.find('.aeo-core-timeline-node');
                 if ($node.length) {
                     const nodeRect = $node[0].getBoundingClientRect();
                     const nodeCenterY = nodeRect.top + nodeRect.height / 2;
@@ -105,9 +105,9 @@
 
     $(window).on('elementor/frontend/init', function () {
         elementorFrontend.hooks.addAction(
-            'frontend/element_ready/amna_timeline.default',
+            'frontend/element_ready/aeo_timeline.default',
             function ($scope) {
-                new AmnaTimelineHandler($scope);
+                new AEOTimelineHandler($scope);
             }
         );
     });

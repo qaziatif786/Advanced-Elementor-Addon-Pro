@@ -1,4 +1,5 @@
 <?php
+namespace AdvancedElementorAddon\Pro;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -7,10 +8,10 @@ if (!defined('ABSPATH')) {
 use Elementor\Modules\NestedElements\Base\Widget_Nested_Base;
 use Elementor\Modules\NestedElements\Controls\Control_Nested_Repeater;
 
-class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
+class Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
 
     public function get_name() {
-        return 'amna_advanced_dynamic_carousel';
+        return 'aeo_advanced_dynamic_carousel';
     }
 
     public function get_title() {
@@ -22,15 +23,15 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
     }
 
     public function get_categories() {
-        return ['amna-core'];
+        return ['aeo-core'];
     }
 
     public function get_style_depends() {
-        return ['amna-core-dynamic-posts', 'swiper'];
+        return ['aeo-core-dynamic-posts', 'swiper'];
     }
 
     public function get_script_depends() {
-        return ['amna-core-widget', 'swiper'];
+        return ['aeo-core-widget', 'swiper'];
     }
 
     protected function get_default_children_elements(): array {
@@ -39,7 +40,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'id' => $this->generate_elementor_id(),
                 'elType' => 'container',
                 'settings' => [
-                    '_title' => esc_html__( 'Slide #1', 'amna-core' ),
+                    '_title' => esc_html__( 'Slide #1', 'aeo-core' ),
                     'background_background' => 'classic',
                     'background_color' => '#ffffff',
                     'border_radius' => [
@@ -106,7 +107,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'id' => $this->generate_elementor_id(),
                 'elType' => 'container',
                 'settings' => [
-                    '_title' => esc_html__( 'Slide #2', 'amna-core' ),
+                    '_title' => esc_html__( 'Slide #2', 'aeo-core' ),
                     'background_background' => 'classic',
                     'background_color' => '#ffffff',
                     'border_radius' => [
@@ -173,7 +174,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'id' => $this->generate_elementor_id(),
                 'elType' => 'container',
                 'settings' => [
-                    '_title' => esc_html__( 'Slide #3', 'amna-core' ),
+                    '_title' => esc_html__( 'Slide #3', 'aeo-core' ),
                     'background_background' => 'classic',
                     'background_color' => '#ffffff',
                     'border_radius' => [
@@ -240,7 +241,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'id' => $this->generate_elementor_id(),
                 'elType' => 'container',
                 'settings' => [
-                    '_title' => esc_html__( 'Slide #4', 'amna-core' ),
+                    '_title' => esc_html__( 'Slide #4', 'aeo-core' ),
                     'background_background' => 'classic',
                     'background_color' => '#ffffff',
                     'border_radius' => [
@@ -307,7 +308,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
     }
 
     protected function get_default_children_placeholder_selector(): string {
-        return '.amna-advanced-swiper-wrapper';
+        return '.aeo-advanced-swiper-wrapper';
     }
 
     protected function get_default_repeater_title_setting_key(): string {
@@ -921,7 +922,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     'carousel_type!' => 'marquee',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-prev, {{WRAPPER}} .amna-carousel-next' => 'top: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-carousel-prev, {{WRAPPER}} .aeo-carousel-next' => 'top: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -944,7 +945,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     'carousel_type!' => 'marquee',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-prev' => 'left: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-carousel-prev' => 'left: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -967,7 +968,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     'carousel_type!' => 'marquee',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-next' => 'right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-carousel-next' => 'right: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -999,7 +1000,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'default' => 10,
                 'render_type' => 'template',
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-prev, {{WRAPPER}} .amna-carousel-next' => 'z-index: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-carousel-prev, {{WRAPPER}} .aeo-carousel-next' => 'z-index: {{VALUE}};',
                 ],
                 'condition' => [
                     'show_arrows' => 'yes',
@@ -1071,7 +1072,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     'carousel_type!' => 'marquee',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-pagination' => 'top: {{SIZE}}{{UNIT}}; bottom: auto;',
+                    '{{WRAPPER}} .aeo-carousel-pagination' => 'top: {{SIZE}}{{UNIT}}; bottom: auto;',
                 ],
             ]
         );
@@ -1095,7 +1096,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     'carousel_type!' => 'marquee',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-pagination' => 'left: {{SIZE}}{{UNIT}}; right: auto;',
+                    '{{WRAPPER}} .aeo-carousel-pagination' => 'left: {{SIZE}}{{UNIT}}; right: auto;',
                 ],
             ]
         );
@@ -1176,7 +1177,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     'carousel_type!' => 'marquee',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-numbers' => 'top: {{SIZE}}{{UNIT}}; bottom: auto;',
+                    '{{WRAPPER}} .aeo-carousel-numbers' => 'top: {{SIZE}}{{UNIT}}; bottom: auto;',
                 ],
             ]
         );
@@ -1200,7 +1201,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     'carousel_type!' => 'marquee',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-numbers' => 'left: {{SIZE}}{{UNIT}}; right: auto;',
+                    '{{WRAPPER}} .aeo-carousel-numbers' => 'left: {{SIZE}}{{UNIT}}; right: auto;',
                 ],
             ]
         );
@@ -1241,8 +1242,8 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     'size' => 18,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-prev i, {{WRAPPER}} .amna-carousel-next i' => 'font-size: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .amna-carousel-prev svg, {{WRAPPER}} .amna-carousel-next svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-carousel-prev i, {{WRAPPER}} .aeo-carousel-next i' => 'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-carousel-prev svg, {{WRAPPER}} .aeo-carousel-next svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -1264,7 +1265,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     'size' => 45,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-prev, {{WRAPPER}} .amna-carousel-next' => 'width: {{SIZE}}{{UNIT}} !important; height: {{SIZE}}{{UNIT}} !important; min-width: {{SIZE}}{{UNIT}} !important; min-height: {{SIZE}}{{UNIT}} !important; line-height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-carousel-prev, {{WRAPPER}} .aeo-carousel-next' => 'width: {{SIZE}}{{UNIT}} !important; height: {{SIZE}}{{UNIT}} !important; min-width: {{SIZE}}{{UNIT}} !important; min-height: {{SIZE}}{{UNIT}} !important; line-height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -1276,7 +1277,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-prev, {{WRAPPER}} .amna-carousel-next' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-carousel-prev, {{WRAPPER}} .aeo-carousel-next' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1296,7 +1297,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Arrow Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-prev, {{WRAPPER}} .amna-carousel-next' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-carousel-prev, {{WRAPPER}} .aeo-carousel-next' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             ]
         );
@@ -1307,7 +1308,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Background Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-prev, {{WRAPPER}} .amna-carousel-next' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-carousel-prev, {{WRAPPER}} .aeo-carousel-next' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1316,7 +1317,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name' => 'arrow_border',
-                'selector' => '{{WRAPPER}} .amna-carousel-prev, {{WRAPPER}} .amna-carousel-next',
+                'selector' => '{{WRAPPER}} .aeo-carousel-prev, {{WRAPPER}} .aeo-carousel-next',
             ]
         );
 
@@ -1327,7 +1328,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-prev, {{WRAPPER}} .amna-carousel-next' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-carousel-prev, {{WRAPPER}} .aeo-carousel-next' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1336,7 +1337,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'arrow_box_shadow',
-                'selector' => '{{WRAPPER}} .amna-carousel-prev, {{WRAPPER}} .amna-carousel-next',
+                'selector' => '{{WRAPPER}} .aeo-carousel-prev, {{WRAPPER}} .aeo-carousel-next',
             ]
         );
 
@@ -1353,7 +1354,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-prev, {{WRAPPER}} .amna-carousel-next' => 'opacity: {{SIZE}};',
+                    '{{WRAPPER}} .aeo-carousel-prev, {{WRAPPER}} .aeo-carousel-next' => 'opacity: {{SIZE}};',
                 ],
             ]
         );
@@ -1373,7 +1374,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-prev:hover, {{WRAPPER}} .amna-carousel-next:hover' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-carousel-prev:hover, {{WRAPPER}} .aeo-carousel-next:hover' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             ]
         );
@@ -1384,7 +1385,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Background Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-prev:hover, {{WRAPPER}} .amna-carousel-next:hover' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-carousel-prev:hover, {{WRAPPER}} .aeo-carousel-next:hover' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1393,7 +1394,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name' => 'arrow_hover_border',
-                'selector' => '{{WRAPPER}} .amna-carousel-prev:hover, {{WRAPPER}} .amna-carousel-next:hover',
+                'selector' => '{{WRAPPER}} .aeo-carousel-prev:hover, {{WRAPPER}} .aeo-carousel-next:hover',
             ]
         );
 
@@ -1401,7 +1402,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'arrow_hover_box_shadow',
-                'selector' => '{{WRAPPER}} .amna-carousel-prev:hover, {{WRAPPER}} .amna-carousel-next:hover',
+                'selector' => '{{WRAPPER}} .aeo-carousel-prev:hover, {{WRAPPER}} .aeo-carousel-next:hover',
             ]
         );
 
@@ -1418,7 +1419,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-prev:hover, {{WRAPPER}} .amna-carousel-next:hover' => 'transform: scale({{SIZE}});',
+                    '{{WRAPPER}} .aeo-carousel-prev:hover, {{WRAPPER}} .aeo-carousel-next:hover' => 'transform: scale({{SIZE}});',
                 ],
             ]
         );
@@ -1460,7 +1461,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-pagination' => '--amna-pag-y: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-carousel-pagination' => '--aeo-pag-y: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -1478,7 +1479,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-pagination' => '--amna-pag-x: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-carousel-pagination' => '--aeo-pag-x: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -1496,7 +1497,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-pagination .swiper-pagination-bullet' => 'margin-left: {{SIZE}}px; margin-right: {{SIZE}}px;',
+                    '{{WRAPPER}} .aeo-carousel-pagination .swiper-pagination-bullet' => 'margin-left: {{SIZE}}px; margin-right: {{SIZE}}px;',
                 ],
             ]
         );
@@ -1522,7 +1523,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-pagination .swiper-pagination-bullet' => 'width: {{SIZE}}px;',
+                    '{{WRAPPER}} .aeo-carousel-pagination .swiper-pagination-bullet' => 'width: {{SIZE}}px;',
                 ],
             ]
         );
@@ -1539,7 +1540,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-pagination .swiper-pagination-bullet' => 'height: {{SIZE}}px;',
+                    '{{WRAPPER}} .aeo-carousel-pagination .swiper-pagination-bullet' => 'height: {{SIZE}}px;',
                 ],
             ]
         );
@@ -1550,7 +1551,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-pagination .swiper-pagination-bullet' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-carousel-pagination .swiper-pagination-bullet' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1567,7 +1568,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-pagination .swiper-pagination-bullet' => 'border-radius: {{SIZE}}px;',
+                    '{{WRAPPER}} .aeo-carousel-pagination .swiper-pagination-bullet' => 'border-radius: {{SIZE}}px;',
                 ],
             ]
         );
@@ -1576,7 +1577,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name' => 'bullet_border',
-                'selector' => '{{WRAPPER}} .amna-carousel-pagination .swiper-pagination-bullet',
+                'selector' => '{{WRAPPER}} .aeo-carousel-pagination .swiper-pagination-bullet',
             ]
         );
 
@@ -1593,7 +1594,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-pagination .swiper-pagination-bullet' => 'opacity: {{SIZE}};',
+                    '{{WRAPPER}} .aeo-carousel-pagination .swiper-pagination-bullet' => 'opacity: {{SIZE}};',
                 ],
             ]
         );
@@ -1619,7 +1620,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-pagination .swiper-pagination-bullet-active' => 'width: {{SIZE}}px;',
+                    '{{WRAPPER}} .aeo-carousel-pagination .swiper-pagination-bullet-active' => 'width: {{SIZE}}px;',
                 ],
             ]
         );
@@ -1636,7 +1637,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-pagination .swiper-pagination-bullet-active' => 'height: {{SIZE}}px;',
+                    '{{WRAPPER}} .aeo-carousel-pagination .swiper-pagination-bullet-active' => 'height: {{SIZE}}px;',
                 ],
             ]
         );
@@ -1647,7 +1648,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Active Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-pagination .swiper-pagination-bullet-active' => 'background-color: {{VALUE}}; opacity: 1;',
+                    '{{WRAPPER}} .aeo-carousel-pagination .swiper-pagination-bullet-active' => 'background-color: {{VALUE}}; opacity: 1;',
                 ],
             ]
         );
@@ -1656,7 +1657,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name' => 'bullet_active_border',
-                'selector' => '{{WRAPPER}} .amna-carousel-pagination .swiper-pagination-bullet-active',
+                'selector' => '{{WRAPPER}} .aeo-carousel-pagination .swiper-pagination-bullet-active',
             ]
         );
 
@@ -1664,7 +1665,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'bullet_active_box_shadow',
-                'selector' => '{{WRAPPER}} .amna-carousel-pagination .swiper-pagination-bullet-active',
+                'selector' => '{{WRAPPER}} .aeo-carousel-pagination .swiper-pagination-bullet-active',
             ]
         );
 
@@ -1681,7 +1682,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-pagination .swiper-pagination-bullet-active' => 'transform: scale({{SIZE}});',
+                    '{{WRAPPER}} .aeo-carousel-pagination .swiper-pagination-bullet-active' => 'transform: scale({{SIZE}});',
                 ],
             ]
         );
@@ -1714,7 +1715,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'numbers_typography',
-                'selector' => '{{WRAPPER}} .amna-carousel-numbers',
+                'selector' => '{{WRAPPER}} .aeo-carousel-numbers',
             ]
         );
 
@@ -1724,7 +1725,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Text Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-numbers' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-carousel-numbers' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -1735,7 +1736,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Background Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-numbers' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-carousel-numbers' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1747,7 +1748,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-numbers' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-carousel-numbers' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1756,7 +1757,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name' => 'numbers_border',
-                'selector' => '{{WRAPPER}} .amna-carousel-numbers',
+                'selector' => '{{WRAPPER}} .aeo-carousel-numbers',
             ]
         );
 
@@ -1767,7 +1768,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-numbers' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-carousel-numbers' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1784,7 +1785,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-numbers' => 'width: {{SIZE}}px; text-align: center; justify-content: center;',
+                    '{{WRAPPER}} .aeo-carousel-numbers' => 'width: {{SIZE}}px; text-align: center; justify-content: center;',
                 ],
             ]
         );
@@ -1801,7 +1802,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-numbers' => 'height: {{SIZE}}px; line-height: {{SIZE}}px; display: inline-flex; align-items: center;',
+                    '{{WRAPPER}} .aeo-carousel-numbers' => 'height: {{SIZE}}px; line-height: {{SIZE}}px; display: inline-flex; align-items: center;',
                 ],
             ]
         );
@@ -1810,7 +1811,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'numbers_box_shadow',
-                'selector' => '{{WRAPPER}} .amna-carousel-numbers',
+                'selector' => '{{WRAPPER}} .aeo-carousel-numbers',
             ]
         );
 
@@ -1843,7 +1844,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-advanced-swiper-slide, {{WRAPPER}} .amna-advanced-swiper-wrapper > .elementor-element' => 'min-height: {{SIZE}}{{UNIT}}; display: flex; flex-direction: column;',
+                    '{{WRAPPER}} .aeo-advanced-swiper-slide, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'min-height: {{SIZE}}{{UNIT}}; display: flex; flex-direction: column;',
                 ],
             ]
         );
@@ -1861,7 +1862,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-advanced-swiper-slide, {{WRAPPER}} .amna-advanced-swiper-wrapper > .elementor-element' => 'max-width: {{SIZE}}{{UNIT}}; margin-left: auto; margin-right: auto;',
+                    '{{WRAPPER}} .aeo-advanced-swiper-slide, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'max-width: {{SIZE}}{{UNIT}}; margin-left: auto; margin-right: auto;',
                 ],
             ]
         );
@@ -1873,7 +1874,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-advanced-swiper-slide, {{WRAPPER}} .amna-advanced-swiper-wrapper > .elementor-element' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-advanced-swiper-slide, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1885,7 +1886,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-advanced-swiper-slide, {{WRAPPER}} .amna-advanced-swiper-wrapper > .elementor-element' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-advanced-swiper-slide, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1895,7 +1896,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
             [
                 'name' => 'slide_background',
                 'types' => ['classic', 'gradient'],
-                'selector' => '{{WRAPPER}} .amna-advanced-swiper-slide, {{WRAPPER}} .amna-advanced-swiper-wrapper > .elementor-element',
+                'selector' => '{{WRAPPER}} .aeo-advanced-swiper-slide, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element',
             ]
         );
 
@@ -1903,7 +1904,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name' => 'slide_border',
-                'selector' => '{{WRAPPER}} .amna-advanced-swiper-slide, {{WRAPPER}} .amna-advanced-swiper-wrapper > .elementor-element',
+                'selector' => '{{WRAPPER}} .aeo-advanced-swiper-slide, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element',
             ]
         );
 
@@ -1914,7 +1915,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-advanced-swiper-slide, {{WRAPPER}} .amna-advanced-swiper-wrapper > .elementor-element' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-advanced-swiper-slide, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1923,7 +1924,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'slide_box_shadow',
-                'selector' => '{{WRAPPER}} .amna-advanced-swiper-slide, {{WRAPPER}} .amna-advanced-swiper-wrapper > .elementor-element',
+                'selector' => '{{WRAPPER}} .aeo-advanced-swiper-slide, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element',
             ]
         );
 
@@ -1950,7 +1951,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .swiper-slide-active .amna-advanced-swiper-slide' => 'transform: scale({{SIZE}}); transition: transform 0.5s ease;',
+                    '{{WRAPPER}} .swiper-slide-active .aeo-advanced-swiper-slide' => 'transform: scale({{SIZE}}); transition: transform 0.5s ease;',
                 ],
             ]
         );
@@ -1968,7 +1969,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .swiper-slide-active .amna-advanced-swiper-slide' => 'opacity: {{SIZE}}; transition: opacity 0.5s ease;',
+                    '{{WRAPPER}} .swiper-slide-active .aeo-advanced-swiper-slide' => 'opacity: {{SIZE}}; transition: opacity 0.5s ease;',
                 ],
             ]
         );
@@ -1985,7 +1986,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .swiper-slide-active .amna-advanced-swiper-slide' => 'filter: blur({{SIZE}}px); transition: filter 0.5s ease;',
+                    '{{WRAPPER}} .swiper-slide-active .aeo-advanced-swiper-slide' => 'filter: blur({{SIZE}}px); transition: filter 0.5s ease;',
                 ],
             ]
         );
@@ -2012,7 +2013,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .swiper-slide:not(.swiper-slide-active) .amna-advanced-swiper-slide' => 'transform: scale({{SIZE}}); transition: transform 0.5s ease;',
+                    '{{WRAPPER}} .swiper-slide:not(.swiper-slide-active) .aeo-advanced-swiper-slide' => 'transform: scale({{SIZE}}); transition: transform 0.5s ease;',
                 ],
             ]
         );
@@ -2030,7 +2031,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .swiper-slide:not(.swiper-slide-active) .amna-advanced-swiper-slide' => 'opacity: {{SIZE}}; transition: opacity 0.5s ease;',
+                    '{{WRAPPER}} .swiper-slide:not(.swiper-slide-active) .aeo-advanced-swiper-slide' => 'opacity: {{SIZE}}; transition: opacity 0.5s ease;',
                 ],
             ]
         );
@@ -2047,7 +2048,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .swiper-slide:not(.swiper-slide-active) .amna-advanced-swiper-slide' => 'filter: blur({{SIZE}}px); transition: filter 0.5s ease;',
+                    '{{WRAPPER}} .swiper-slide:not(.swiper-slide-active) .aeo-advanced-swiper-slide' => 'filter: blur({{SIZE}}px); transition: filter 0.5s ease;',
                 ],
             ]
         );
@@ -2064,7 +2065,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .swiper-slide:not(.swiper-slide-active) .amna-advanced-swiper-slide' => 'filter: grayscale({{SIZE}}%); transition: filter 0.5s ease;',
+                    '{{WRAPPER}} .swiper-slide:not(.swiper-slide-active) .aeo-advanced-swiper-slide' => 'filter: grayscale({{SIZE}}%); transition: filter 0.5s ease;',
                 ],
             ]
         );
@@ -2098,7 +2099,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-advanced-carousel-wrapper' => 'width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-advanced-carousel-wrapper' => 'width: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -2116,7 +2117,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-advanced-carousel-wrapper' => 'max-width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-advanced-carousel-wrapper' => 'max-width: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -2134,7 +2135,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-advanced-swiper' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-advanced-swiper' => 'height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -2150,7 +2151,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     'visible' => 'Visible',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-advanced-swiper' => 'overflow: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-advanced-swiper' => 'overflow: {{VALUE}};',
                 ],
             ]
         );
@@ -2163,7 +2164,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'default' => 'no',
                 'render_type' => 'template',
                 'selectors' => [
-                    '{{WRAPPER}} .amna-advanced-swiper' => '-webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,1) var(--amna-fade-width, 10%), rgba(0,0,0,1) calc(100% - var(--amna-fade-width, 10%)), rgba(0,0,0,0)); mask-image: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,1) var(--amna-fade-width, 10%), rgba(0,0,0,1) calc(100% - var(--amna-fade-width, 10%)), rgba(0,0,0,0));',
+                    '{{WRAPPER}} .aeo-advanced-swiper' => '-webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,1) var(--aeo-fade-width, 10%), rgba(0,0,0,1) calc(100% - var(--aeo-fade-width, 10%)), rgba(0,0,0,0)); mask-image: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,1) var(--aeo-fade-width, 10%), rgba(0,0,0,1) calc(100% - var(--aeo-fade-width, 10%)), rgba(0,0,0,0));',
                 ],
             ]
         );
@@ -2189,7 +2190,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                     'enable_fade_edges' => 'yes',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-advanced-swiper' => '--amna-fade-width: {{SIZE}}%;',
+                    '{{WRAPPER}} .aeo-advanced-swiper' => '--aeo-fade-width: {{SIZE}}%;',
                 ],
             ]
         );
@@ -2199,7 +2200,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
             [
                 'name' => 'carousel_background',
                 'types' => ['classic', 'gradient'],
-                'selector' => '{{WRAPPER}} .amna-advanced-carousel-wrapper',
+                'selector' => '{{WRAPPER}} .aeo-advanced-carousel-wrapper',
             ]
         );
 
@@ -2207,7 +2208,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name' => 'carousel_border',
-                'selector' => '{{WRAPPER}} .amna-advanced-carousel-wrapper',
+                'selector' => '{{WRAPPER}} .aeo-advanced-carousel-wrapper',
             ]
         );
 
@@ -2218,7 +2219,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-advanced-carousel-wrapper' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-advanced-carousel-wrapper' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -2230,7 +2231,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-advanced-carousel-wrapper' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-advanced-carousel-wrapper' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -2242,7 +2243,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-advanced-carousel-wrapper' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-advanced-carousel-wrapper' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -2251,7 +2252,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'carousel_box_shadow',
-                'selector' => '{{WRAPPER}} .amna-advanced-carousel-wrapper',
+                'selector' => '{{WRAPPER}} .aeo-advanced-carousel-wrapper',
             ]
         );
 
@@ -2323,7 +2324,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
 
         // Build container class list
         $wrapper_classes = [
-            'amna-advanced-carousel-wrapper',
+            'aeo-advanced-carousel-wrapper',
             'arrow-align-' . esc_attr($settings['arrow_alignment']),
             'arrow-pos-' . esc_attr($settings['arrow_position_preset']),
             'pag-pos-' . esc_attr($settings['pagination_position_preset']),
@@ -2331,7 +2332,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
         ];
 
         if ($settings['equal_height'] === 'yes') {
-            $wrapper_classes[] = 'amna-carousel-equal-height';
+            $wrapper_classes[] = 'aeo-carousel-equal-height';
         }
 
         // Convert attributes array to string
@@ -2343,9 +2344,9 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
         ?>
         <div class="<?php echo esc_attr(implode(' ', $wrapper_classes)); ?>">
             
-            <div class="swiper amna-advanced-swiper"<?php echo $attributes_string; ?>>
+            <div class="swiper aeo-advanced-swiper"<?php echo $attributes_string; ?>>
                 
-                <div class="swiper-wrapper amna-advanced-swiper-wrapper">
+                <div class="swiper-wrapper aeo-advanced-swiper-wrapper">
                     <?php 
                     $children = $this->get_children();
                     $children_by_slide_id = [];
@@ -2385,28 +2386,28 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
 
             <!-- Pagination Bullets -->
             <?php if ($settings['pagination_type'] !== 'none') : ?>
-                <div class="swiper-pagination amna-carousel-pagination"></div>
+                <div class="swiper-pagination aeo-carousel-pagination"></div>
             <?php endif; ?>
 
             <!-- Custom Slide Numbers Navigation -->
             <?php if ($settings['show_slide_numbers'] === 'yes') : ?>
-                <div class="amna-carousel-numbers" data-format="<?php echo esc_attr($settings['number_format']); ?>">
-                    <span class="amna-carousel-number-current">1</span>
+                <div class="aeo-carousel-numbers" data-format="<?php echo esc_attr($settings['number_format']); ?>">
+                    <span class="aeo-carousel-number-current">1</span>
                     <?php if ($settings['number_format'] !== 'current') : ?>
-                        <span class="amna-carousel-number-separator">
+                        <span class="aeo-carousel-number-separator">
                             <?php echo ($settings['number_format'] === 'dash') ? '-' : '/'; ?>
                         </span>
-                        <span class="amna-carousel-number-total"><?php echo str_pad(count($settings['slides']), ($settings['number_format'] === 'padded' ? 2 : 1), '0', STR_PAD_LEFT); ?></span>
+                        <span class="aeo-carousel-number-total"><?php echo str_pad(count($settings['slides']), ($settings['number_format'] === 'padded' ? 2 : 1), '0', STR_PAD_LEFT); ?></span>
                     <?php endif; ?>
                 </div>
             <?php endif; ?>
 
             <!-- Navigation Arrows -->
             <?php if ($settings['show_arrows'] === 'yes') : ?>
-                <button class="swiper-button-prev amna-carousel-prev elementor-clickable" type="button" aria-label="Previous slide">
+                <button class="swiper-button-prev aeo-carousel-prev elementor-clickable" type="button" aria-label="Previous slide">
                     <?php \Elementor\Icons_Manager::render_icon($settings['prev_arrow_icon'], ['aria-hidden' => 'true']); ?>
                 </button>
-                <button class="swiper-button-next amna-carousel-next elementor-clickable" type="button" aria-label="Next slide">
+                <button class="swiper-button-next aeo-carousel-next elementor-clickable" type="button" aria-label="Next slide">
                     <?php \Elementor\Icons_Manager::render_icon($settings['next_arrow_icon'], ['aria-hidden' => 'true']); ?>
                 </button>
             <?php endif; ?>
@@ -2417,8 +2418,8 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
 
     protected function content_template() {
         ?>
-        <div class="amna-advanced-carousel-wrapper arrow-align-{{ settings.arrow_alignment }} arrow-pos-{{ settings.arrow_position_preset || 'middle-left' }} pag-pos-{{ settings.pagination_position_preset || 'bottom-center' }} num-pos-{{ settings.number_position_preset || 'top-right' }} {{ settings.equal_height === 'yes' ? 'amna-carousel-equal-height' : '' }}">
-            <div class="swiper amna-advanced-swiper"
+        <div class="aeo-advanced-carousel-wrapper arrow-align-{{ settings.arrow_alignment }} arrow-pos-{{ settings.arrow_position_preset || 'middle-left' }} pag-pos-{{ settings.pagination_position_preset || 'bottom-center' }} num-pos-{{ settings.number_position_preset || 'top-right' }} {{ settings.equal_height === 'yes' ? 'aeo-carousel-equal-height' : '' }}">
+            <div class="swiper aeo-advanced-swiper"
                 data-spv="{{ settings.slides_per_view || '3' }}"
                 data-spv-tablet="{{ settings.slides_per_view_tablet || settings.slides_per_view || '2' }}"
                 data-spv-mobile="{{ settings.slides_per_view_mobile || settings.slides_per_view || '1' }}"
@@ -2440,25 +2441,25 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 data-pause-interaction="{{ settings.pause_on_interaction || 'yes' }}"
                 data-reverse="{{ settings.reverse_direction || 'no' }}"
             >
-                <div class="swiper-wrapper amna-advanced-swiper-wrapper"></div>
+                <div class="swiper-wrapper aeo-advanced-swiper-wrapper"></div>
             </div>
 
             <# if ( settings.pagination_type && settings.pagination_type !== 'none' ) { #>
-                <div class="swiper-pagination amna-carousel-pagination"></div>
+                <div class="swiper-pagination aeo-carousel-pagination"></div>
             <# } #>
 
             <# if ( settings.show_slide_numbers === 'yes' ) { #>
-                <div class="amna-carousel-numbers" data-format="{{ settings.number_format || 'fraction' }}">
-                    <span class="amna-carousel-number-current">1</span>
+                <div class="aeo-carousel-numbers" data-format="{{ settings.number_format || 'fraction' }}">
+                    <span class="aeo-carousel-number-current">1</span>
                     <# if ( settings.number_format !== 'current' ) { #>
-                        <span class="amna-carousel-number-separator">{{ settings.number_format === 'dash' ? '-' : '/' }}</span>
-                        <span class="amna-carousel-number-total">?</span>
+                        <span class="aeo-carousel-number-separator">{{ settings.number_format === 'dash' ? '-' : '/' }}</span>
+                        <span class="aeo-carousel-number-total">?</span>
                     <# } #>
                 </div>
             <# } #>
 
             <# if ( settings.show_arrows === 'yes' ) { #>
-                <button class="swiper-button-prev amna-carousel-prev elementor-clickable" type="button" aria-label="Previous slide">
+                <button class="swiper-button-prev aeo-carousel-prev elementor-clickable" type="button" aria-label="Previous slide">
                     <#
                     var iconHTML = elementor.helpers.renderIcon( view, settings.prev_arrow_icon, { 'aria-hidden': true }, 'i', 'object' );
                     if ( iconHTML && iconHTML.value ) { #>
@@ -2467,7 +2468,7 @@ class Amna_Core_Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                         <i class="fas fa-chevron-left"></i>
                     <# } #>
                 </button>
-                <button class="swiper-button-next amna-carousel-next elementor-clickable" type="button" aria-label="Next slide">
+                <button class="swiper-button-next aeo-carousel-next elementor-clickable" type="button" aria-label="Next slide">
                     <#
                     var iconHTMLNext = elementor.helpers.renderIcon( view, settings.next_arrow_icon, { 'aria-hidden': true }, 'i', 'object' );
                     if ( iconHTMLNext && iconHTMLNext.value ) { #>

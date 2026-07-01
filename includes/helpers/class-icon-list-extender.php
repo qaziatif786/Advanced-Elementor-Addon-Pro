@@ -1,13 +1,19 @@
 <?php
+namespace AdvancedElementorAddon\Pro;
 
-if (!defined('ABSPATH')) {
-    exit;
-}
+if (!defined('ABSPATH')) exit;
 
-class Amna_Core_Icon_List_Extender {
+/**
+ * Class Icon_List_Extender
+ * Extends Elementor's native Icon List widget with advanced list item styling options.
+ * PHP 8.2+ compatible.
+ */
+class Icon_List_Extender {
 
+    /**
+     * Icon_List_Extender constructor.
+     */
     public function __construct() {
-
         // Inject controls after the last built-in style section of the Icon List widget
         add_action(
             'elementor/element/icon-list/section_icon_style/after_section_end',
@@ -22,13 +28,13 @@ class Amna_Core_Icon_List_Extender {
      *
      * @param \Elementor\Widget_Base $widget
      * @param array                  $args
+     * @return void
      */
-    public function register_list_item_style_controls($widget, $args) {
-
+    public function register_list_item_style_controls($widget, $args): void {
         $widget->start_controls_section(
-            'amna_icon_list_item_style_section',
+            'aeo_icon_list_item_style_section',
             [
-                'label' => esc_html__('List Style', 'amna-core'),
+                'label' => esc_html__('List Style', 'advanced-elementor-addon'),
                 'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
@@ -38,14 +44,12 @@ class Amna_Core_Icon_List_Extender {
         | NORMAL / HOVER TABS
         |--------------------------------------------------------------------------
         */
-
-        $widget->start_controls_tabs('amna_icon_list_item_tabs');
+        $widget->start_controls_tabs('aeo_icon_list_item_tabs');
 
         /* ── NORMAL TAB ─────────────────────────────────────────────────────── */
-
         $widget->start_controls_tab(
-            'amna_icon_list_item_tab_normal',
-            ['label' => esc_html__('Normal', 'amna-core')]
+            'aeo_icon_list_item_tab_normal',
+            ['label' => esc_html__('Normal', 'advanced-elementor-addon')]
         );
 
         /*
@@ -53,11 +57,10 @@ class Amna_Core_Icon_List_Extender {
         | PADDING
         |--------------------------------------------------------------------------
         */
-
         $widget->add_responsive_control(
-            'amna_icon_list_item_padding',
+            'aeo_icon_list_item_padding',
             [
-                'label'      => esc_html__('Padding', 'amna-core'),
+                'label'      => esc_html__('Padding', 'advanced-elementor-addon'),
                 'type'       => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors'  => [
@@ -72,11 +75,10 @@ class Amna_Core_Icon_List_Extender {
         | BACKGROUND COLOR
         |--------------------------------------------------------------------------
         */
-
         $widget->add_control(
-            'amna_icon_list_item_bg_color',
+            'aeo_icon_list_item_bg_color',
             [
-                'label'     => esc_html__('Background Color', 'amna-core'),
+                'label'     => esc_html__('Background Color', 'advanced-elementor-addon'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .elementor-icon-list-item' => 'background-color: {{VALUE}};',
@@ -89,12 +91,11 @@ class Amna_Core_Icon_List_Extender {
         | BORDER
         |--------------------------------------------------------------------------
         */
-
         $widget->add_group_control(
             \Elementor\Group_Control_Border::get_type(),
             [
-                'name'     => 'amna_icon_list_item_border',
-                'label'    => esc_html__('Border', 'amna-core'),
+                'name'     => 'aeo_icon_list_item_border',
+                'label'    => esc_html__('Border', 'advanced-elementor-addon'),
                 'selector' => '{{WRAPPER}} .elementor-icon-list-item',
             ]
         );
@@ -104,11 +105,10 @@ class Amna_Core_Icon_List_Extender {
         | BORDER RADIUS
         |--------------------------------------------------------------------------
         */
-
         $widget->add_responsive_control(
-            'amna_icon_list_item_border_radius',
+            'aeo_icon_list_item_border_radius',
             [
-                'label'      => esc_html__('Border Radius', 'amna-core'),
+                'label'      => esc_html__('Border Radius', 'advanced-elementor-addon'),
                 'type'       => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors'  => [
@@ -123,12 +123,11 @@ class Amna_Core_Icon_List_Extender {
         | BOX SHADOW
         |--------------------------------------------------------------------------
         */
-
         $widget->add_group_control(
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
-                'name'     => 'amna_icon_list_item_box_shadow',
-                'label'    => esc_html__('Box Shadow', 'amna-core'),
+                'name'     => 'aeo_icon_list_item_box_shadow',
+                'label'    => esc_html__('Box Shadow', 'advanced-elementor-addon'),
                 'selector' => '{{WRAPPER}} .elementor-icon-list-item',
             ]
         );
@@ -136,10 +135,9 @@ class Amna_Core_Icon_List_Extender {
         $widget->end_controls_tab();
 
         /* ── HOVER TAB ──────────────────────────────────────────────────────── */
-
         $widget->start_controls_tab(
-            'amna_icon_list_item_tab_hover',
-            ['label' => esc_html__('Hover', 'amna-core')]
+            'aeo_icon_list_item_tab_hover',
+            ['label' => esc_html__('Hover', 'advanced-elementor-addon')]
         );
 
         /*
@@ -147,11 +145,10 @@ class Amna_Core_Icon_List_Extender {
         | HOVER BACKGROUND COLOR
         |--------------------------------------------------------------------------
         */
-
         $widget->add_control(
-            'amna_icon_list_item_hover_bg_color',
+            'aeo_icon_list_item_hover_bg_color',
             [
-                'label'     => esc_html__('Background Color', 'amna-core'),
+                'label'     => esc_html__('Background Color', 'advanced-elementor-addon'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .elementor-icon-list-item:hover' => 'background-color: {{VALUE}};',
@@ -164,11 +161,10 @@ class Amna_Core_Icon_List_Extender {
         | HOVER BORDER COLOR
         |--------------------------------------------------------------------------
         */
-
         $widget->add_control(
-            'amna_icon_list_item_hover_border_color',
+            'aeo_icon_list_item_hover_border_color',
             [
-                'label'     => esc_html__('Border Color', 'amna-core'),
+                'label'     => esc_html__('Border Color', 'advanced-elementor-addon'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .elementor-icon-list-item:hover' => 'border-color: {{VALUE}};',
@@ -181,12 +177,11 @@ class Amna_Core_Icon_List_Extender {
         | HOVER BOX SHADOW
         |--------------------------------------------------------------------------
         */
-
         $widget->add_group_control(
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
-                'name'     => 'amna_icon_list_item_hover_box_shadow',
-                'label'    => esc_html__('Box Shadow', 'amna-core'),
+                'name'     => 'aeo_icon_list_item_hover_box_shadow',
+                'label'    => esc_html__('Box Shadow', 'advanced-elementor-addon'),
                 'selector' => '{{WRAPPER}} .elementor-icon-list-item:hover',
             ]
         );
@@ -196,11 +191,10 @@ class Amna_Core_Icon_List_Extender {
         | HOVER TRANSITION
         |--------------------------------------------------------------------------
         */
-
         $widget->add_control(
-            'amna_icon_list_item_transition',
+            'aeo_icon_list_item_transition',
             [
-                'label'      => esc_html__('Transition Duration (ms)', 'amna-core'),
+                'label'      => esc_html__('Transition Duration (ms)', 'advanced-elementor-addon'),
                 'type'       => \Elementor\Controls_Manager::SLIDER,
                 'default'    => ['size' => 300],
                 'range'      => [

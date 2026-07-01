@@ -1,63 +1,58 @@
 <?php
+namespace AdvancedElementorAddon\Pro;
 
-if (!defined('ABSPATH')) {
-    exit;
-}
+if (!defined('ABSPATH')) exit;
 
-class Amna_Core_Render_Helper {
+/**
+ * Class Render_Helper
+ * Provides static helper methods to render various post elements for widgets.
+ * PHP 8.2+ compatible.
+ */
+class Render_Helper {
 
-    /*
-    |--------------------------------------------------------------------------
-    | TITLE
-    |--------------------------------------------------------------------------
-    */
-
-    public static function render_title($item = []) {
-
+    /**
+     * Render the post title.
+     *
+     * @param array $item
+     * @return void
+     */
+    public static function render_title(array $item = []): void {
         $repeater_class = '';
 
         if (!empty($item['_id'])) {
-            $repeater_class =
-                ' elementor-repeater-item-' . $item['_id'];
+            $repeater_class = ' elementor-repeater-item-' . $item['_id'];
         }
 
-        echo '<h3 class="amna-core-title' . esc_attr($repeater_class) . '">';
-
+        echo '<h3 class="aeo-core-title' . esc_attr($repeater_class) . '">';
         the_title();
-
         echo '</h3>';
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | EXCERPT
-    |--------------------------------------------------------------------------
-    */
-
-    public static function render_excerpt($item = []) {
-
+    /**
+     * Render the post excerpt.
+     *
+     * @param array $item
+     * @return void
+     */
+    public static function render_excerpt(array $item = []): void {
         $repeater_class = '';
 
         if (!empty($item['_id'])) {
-            $repeater_class =
-                ' elementor-repeater-item-' . $item['_id'];
+            $repeater_class = ' elementor-repeater-item-' . $item['_id'];
         }
 
-        echo '<div class="amna-core-excerpt' . esc_attr($repeater_class) . '">';
-
-        echo get_the_excerpt();
-
+        echo '<div class="aeo-core-excerpt' . esc_attr($repeater_class) . '">';
+        echo wp_kses_post(get_the_excerpt());
         echo '</div>';
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | IMAGE
-    |--------------------------------------------------------------------------
-    */
-
-    public static function render_image($item = []) {
-
+    /**
+     * Render the post thumbnail image.
+     *
+     * @param array $item
+     * @return void
+     */
+    public static function render_image(array $item = []): void {
         if (!has_post_thumbnail()) {
             return;
         }
@@ -65,47 +60,40 @@ class Amna_Core_Render_Helper {
         $repeater_class = '';
 
         if (!empty($item['_id'])) {
-            $repeater_class =
-                ' elementor-repeater-item-' . $item['_id'];
+            $repeater_class = ' elementor-repeater-item-' . $item['_id'];
         }
 
-        echo '<div class="amna-core-image' . esc_attr($repeater_class) . '">';
-
+        echo '<div class="aeo-core-image' . esc_attr($repeater_class) . '">';
         the_post_thumbnail('large');
-
         echo '</div>';
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | DATE
-    |--------------------------------------------------------------------------
-    */
-
-    public static function render_date($item = []) {
-
+    /**
+     * Render the post date.
+     *
+     * @param array $item
+     * @return void
+     */
+    public static function render_date(array $item = []): void {
         $repeater_class = '';
 
         if (!empty($item['_id'])) {
-            $repeater_class =
-                ' elementor-repeater-item-' . $item['_id'];
+            $repeater_class = ' elementor-repeater-item-' . $item['_id'];
         }
 
-        echo '<div class="amna-core-date' . esc_attr($repeater_class) . '">';
-
-        echo get_the_date();
-
+        echo '<div class="aeo-core-date' . esc_attr($repeater_class) . '">';
+        echo esc_html(get_the_date());
         echo '</div>';
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | META
-    |--------------------------------------------------------------------------
-    */
-
-    public static function render_meta($meta_key, $item = []) {
-
+    /**
+     * Render custom post meta value.
+     *
+     * @param string $meta_key
+     * @param array $item
+     * @return void
+     */
+    public static function render_meta(string $meta_key, array $item = []): void {
         if (empty($meta_key)) {
             return;
         }
@@ -123,25 +111,22 @@ class Amna_Core_Render_Helper {
         $repeater_class = '';
 
         if (!empty($item['_id'])) {
-            $repeater_class =
-                ' elementor-repeater-item-' . $item['_id'];
+            $repeater_class = ' elementor-repeater-item-' . $item['_id'];
         }
 
-        echo '<div class="amna-core-meta-item' . esc_attr($repeater_class) . '">';
-
+        echo '<div class="aeo-core-meta-item' . esc_attr($repeater_class) . '">';
         echo esc_html($value);
-
         echo '</div>';
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | RATING
-    |--------------------------------------------------------------------------
-    */
-
-    public static function render_rating($meta_key, $item = []) {
-
+    /**
+     * Render custom star rating based on meta value.
+     *
+     * @param string $meta_key
+     * @param array $item
+     * @return void
+     */
+    public static function render_rating(string $meta_key, array $item = []): void {
         if (empty($meta_key)) {
             return;
         }
@@ -159,35 +144,30 @@ class Amna_Core_Render_Helper {
         $repeater_class = '';
 
         if (!empty($item['_id'])) {
-            $repeater_class =
-                ' elementor-repeater-item-' . $item['_id'];
+            $repeater_class = ' elementor-repeater-item-' . $item['_id'];
         }
 
-        echo '<div class="amna-core-rating' . esc_attr($repeater_class) . '">';
+        echo '<div class="aeo-core-rating' . esc_attr($repeater_class) . '">';
 
         for ($i = 1; $i <= 5; $i++) {
-
             if ($i <= $rating) {
-
-                echo '<span class="amna-core-star filled">★</span>';
-
+                echo '<span class="aeo-core-star filled">★</span>';
             } else {
-
-                echo '<span class="amna-core-star empty">★</span>';
+                echo '<span class="aeo-core-star empty">★</span>';
             }
         }
 
         echo '</div>';
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | LINK
-    |--------------------------------------------------------------------------
-    */
-
-    public static function render_link($meta_key, $item = []) {
-
+    /**
+     * Render a custom meta URL link.
+     *
+     * @param string $meta_key
+     * @param array $item
+     * @return void
+     */
+    public static function render_link(string $meta_key, array $item = []): void {
         if (empty($meta_key)) {
             return;
         }
@@ -205,18 +185,13 @@ class Amna_Core_Render_Helper {
         $repeater_class = '';
 
         if (!empty($item['_id'])) {
-            $repeater_class =
-                ' elementor-repeater-item-' . $item['_id'];
+            $repeater_class = ' elementor-repeater-item-' . $item['_id'];
         }
 
-        echo '<div class="amna-core-link-wrap' . esc_attr($repeater_class) . '">';
-
-        echo '<a href="' . esc_url($url) . '" class="amna-core-link">';
-
+        echo '<div class="aeo-core-link-wrap' . esc_attr($repeater_class) . '">';
+        echo '<a href="' . esc_url($url) . '" class="aeo-core-link">';
         echo esc_html($url);
-
         echo '</a>';
-
         echo '</div>';
     }
 }

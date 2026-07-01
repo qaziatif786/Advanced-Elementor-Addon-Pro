@@ -1,13 +1,14 @@
 <?php
+namespace AdvancedElementorAddon\Pro;
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
+class Advanced_CF7_Widget extends \Elementor\Widget_Base {
 
     public function get_name() {
-        return 'amna_advanced_cf7';
+        return 'aeo_advanced_cf7';
     }
 
     public function get_title() {
@@ -19,15 +20,15 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
     }
 
     public function get_categories() {
-        return ['amna-core'];
+        return ['aeo-core'];
     }
 
     public function get_style_depends() {
-        return ['amna-core-cf7-widget'];
+        return ['aeo-core-cf7-widget'];
     }
 
     public function get_script_depends() {
-        return ['amna-core-cf7-widget'];
+        return ['aeo-core-cf7-widget'];
     }
 
     protected function register_controls() {
@@ -218,7 +219,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'unit' => 'px',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container' => '--amna-glass-blur: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container' => '--aeo-glass-blur: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'enable_glassmorphism' => 'yes',
@@ -242,7 +243,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'size' => 0.2,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container' => '--amna-glass-opacity: {{SIZE}};',
+                    '{{WRAPPER}} .aeo-cf7-container' => '--aeo-glass-opacity: {{SIZE}};',
                 ],
                 'condition' => [
                     'enable_glassmorphism' => 'yes',
@@ -320,8 +321,8 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-spinner' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; font-size: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .amna-cf7-spinner-dots span' => 'width: calc({{SIZE}}{{UNIT}} / 3); height: calc({{SIZE}}{{UNIT}} / 3);',
+                    '{{WRAPPER}} .aeo-cf7-spinner' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-spinner-dots span' => 'width: calc({{SIZE}}{{UNIT}} / 3); height: calc({{SIZE}}{{UNIT}} / 3);',
                 ],
                 'condition' => [
                     'show_spinner' => 'yes',
@@ -335,9 +336,9 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Spinner Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-spinner' => 'color: {{VALUE}}; border-top-color: {{VALUE}} !important;',
-                    '{{WRAPPER}} .amna-cf7-spinner-dots span' => 'background-color: {{VALUE}};',
-                    '{{WRAPPER}} .amna-cf7-spinner-pulse' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-spinner' => 'color: {{VALUE}}; border-top-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-spinner-dots span' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-spinner-pulse' => 'background-color: {{VALUE}};',
                 ],
                 'condition' => [
                     'show_spinner' => 'yes',
@@ -382,7 +383,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     '%' => ['min' => 10, 'max' => 100],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container' => 'width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container' => 'width: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -398,7 +399,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     '%' => ['min' => 10, 'max' => 100],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container' => 'max-width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container' => 'max-width: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -423,8 +424,8 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container' => 'text-align: {{VALUE}};',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7' => 'display: inline-block; width: 100%; text-align: left;',
+                    '{{WRAPPER}} .aeo-cf7-container' => 'text-align: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7' => 'display: inline-block; width: 100%; text-align: left;',
                 ],
             ]
         );
@@ -434,7 +435,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             [
                 'name' => 'form_background',
                 'types' => ['classic', 'gradient'],
-                'selector' => '{{WRAPPER}} .amna-cf7-container',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container',
             ]
         );
 
@@ -442,7 +443,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name' => 'form_border',
-                'selector' => '{{WRAPPER}} .amna-cf7-container',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container',
             ]
         );
 
@@ -453,7 +454,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -465,7 +466,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -477,7 +478,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -486,7 +487,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'form_box_shadow',
-                'selector' => '{{WRAPPER}} .amna-cf7-container',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container',
             ]
         );
 
@@ -525,7 +526,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'global' => [
                     'default' => \Elementor\Core\Kits\Documents\Tabs\Global_Typography::TYPOGRAPHY_TEXT,
                 ],
-                'selector' => '{{WRAPPER}} .amna-cf7-container label, {{WRAPPER}} .amna-cf7-container .amna-cf7-floating-label-active',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container label, {{WRAPPER}} .aeo-cf7-container .aeo-cf7-floating-label-active',
                 'condition' => [
                     'show_labels' => 'yes',
                 ],
@@ -541,8 +542,8 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'default' => \Elementor\Core\Kits\Documents\Tabs\Global_Colors::COLOR_TEXT,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container label' => 'color: {{VALUE}};',
-                    '{{WRAPPER}} .amna-cf7-container .amna-cf7-floating-label-active' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container label' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container .aeo-cf7-floating-label-active' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
                     'show_labels' => 'yes',
@@ -560,10 +561,10 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'px' => ['min' => 0, 'max' => 100],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container label .amna-cf7-label-text' => 'margin-bottom: {{SIZE}}{{UNIT}} !important; display: block;',
-                    '{{WRAPPER}} .amna-cf7-container .amna-cf7-floating-label-active' => 'margin-bottom: {{SIZE}}{{UNIT}} !important; display: block;',
-                    '{{WRAPPER}} .amna-cf7-container label' => 'margin-bottom: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .amna-cf7-container label span.wpcf7-form-control-wrap' => 'margin-top: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container label .aeo-cf7-label-text' => 'margin-bottom: {{SIZE}}{{UNIT}} !important; display: block;',
+                    '{{WRAPPER}} .aeo-cf7-container .aeo-cf7-floating-label-active' => 'margin-bottom: {{SIZE}}{{UNIT}} !important; display: block;',
+                    '{{WRAPPER}} .aeo-cf7-container label' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container label span.wpcf7-form-control-wrap' => 'margin-top: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'show_labels' => 'yes',
@@ -581,7 +582,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'px' => ['min' => -5, 'max' => 20],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container label' => 'letter-spacing: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container label' => 'letter-spacing: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'show_labels' => 'yes',
@@ -596,9 +597,9 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#ff0000',
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container label span.required' => 'color: {{VALUE}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container label abbr' => 'color: {{VALUE}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container label span.wpcf7-floating-label-active::after' => 'content: "*"; color: {{VALUE}} !important; margin-left: 3px;',
+                    '{{WRAPPER}} .aeo-cf7-container label span.required' => 'color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container label abbr' => 'color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container label span.wpcf7-floating-label-active::after' => 'content: "*"; color: {{VALUE}} !important; margin-left: 3px;',
                 ],
                 'condition' => [
                     'show_labels' => 'yes',
@@ -629,7 +630,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'global' => [
                     'default' => \Elementor\Core\Kits\Documents\Tabs\Global_Typography::TYPOGRAPHY_TEXT,
                 ],
-                'selector' => '{{WRAPPER}} .amna-cf7-container input[type="text"], {{WRAPPER}} .amna-cf7-container input[type="email"], {{WRAPPER}} .amna-cf7-container input[type="tel"], {{WRAPPER}} .amna-cf7-container input[type="number"], {{WRAPPER}} .amna-cf7-container input[type="url"], {{WRAPPER}} .amna-cf7-container input[type="date"], {{WRAPPER}} .amna-cf7-container input[type="password"]',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container input[type="text"], {{WRAPPER}} .aeo-cf7-container input[type="email"], {{WRAPPER}} .aeo-cf7-container input[type="tel"], {{WRAPPER}} .aeo-cf7-container input[type="number"], {{WRAPPER}} .aeo-cf7-container input[type="url"], {{WRAPPER}} .aeo-cf7-container input[type="date"], {{WRAPPER}} .aeo-cf7-container input[type="password"]',
             ]
         );
 
@@ -647,7 +648,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'default' => \Elementor\Core\Kits\Documents\Tabs\Global_Colors::COLOR_TEXT,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container input[type="text"], {{WRAPPER}} .amna-cf7-container input[type="email"], {{WRAPPER}} .amna-cf7-container input[type="tel"], {{WRAPPER}} .amna-cf7-container input[type="number"], {{WRAPPER}} .amna-cf7-container input[type="url"], {{WRAPPER}} .amna-cf7-container input[type="date"], {{WRAPPER}} .amna-cf7-container input[type="password"]' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container input[type="text"], {{WRAPPER}} .aeo-cf7-container input[type="email"], {{WRAPPER}} .aeo-cf7-container input[type="tel"], {{WRAPPER}} .aeo-cf7-container input[type="number"], {{WRAPPER}} .aeo-cf7-container input[type="url"], {{WRAPPER}} .aeo-cf7-container input[type="date"], {{WRAPPER}} .aeo-cf7-container input[type="password"]' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -658,9 +659,9 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Placeholder Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container input::placeholder' => 'color: {{VALUE}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container input::-webkit-input-placeholder' => 'color: {{VALUE}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container input::-moz-placeholder' => 'color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container input::placeholder' => 'color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container input::-webkit-input-placeholder' => 'color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container input::-moz-placeholder' => 'color: {{VALUE}} !important;',
                 ],
             ]
         );
@@ -671,7 +672,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Background Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container input[type="text"], {{WRAPPER}} .amna-cf7-container input[type="email"], {{WRAPPER}} .amna-cf7-container input[type="tel"], {{WRAPPER}} .amna-cf7-container input[type="number"], {{WRAPPER}} .amna-cf7-container input[type="url"], {{WRAPPER}} .amna-cf7-container input[type="date"], {{WRAPPER}} .amna-cf7-container input[type="password"]' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container input[type="text"], {{WRAPPER}} .aeo-cf7-container input[type="email"], {{WRAPPER}} .aeo-cf7-container input[type="tel"], {{WRAPPER}} .aeo-cf7-container input[type="number"], {{WRAPPER}} .aeo-cf7-container input[type="url"], {{WRAPPER}} .aeo-cf7-container input[type="date"], {{WRAPPER}} .aeo-cf7-container input[type="password"]' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -680,7 +681,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name' => 'input_border',
-                'selector' => '{{WRAPPER}} .amna-cf7-container input[type="text"], {{WRAPPER}} .amna-cf7-container input[type="email"], {{WRAPPER}} .amna-cf7-container input[type="tel"], {{WRAPPER}} .amna-cf7-container input[type="number"], {{WRAPPER}} .amna-cf7-container input[type="url"], {{WRAPPER}} .amna-cf7-container input[type="date"], {{WRAPPER}} .amna-cf7-container input[type="password"]',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container input[type="text"], {{WRAPPER}} .aeo-cf7-container input[type="email"], {{WRAPPER}} .aeo-cf7-container input[type="tel"], {{WRAPPER}} .aeo-cf7-container input[type="number"], {{WRAPPER}} .aeo-cf7-container input[type="url"], {{WRAPPER}} .aeo-cf7-container input[type="date"], {{WRAPPER}} .aeo-cf7-container input[type="password"]',
             ]
         );
 
@@ -688,7 +689,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'input_box_shadow',
-                'selector' => '{{WRAPPER}} .amna-cf7-container input[type="text"], {{WRAPPER}} .amna-cf7-container input[type="email"], {{WRAPPER}} .amna-cf7-container input[type="tel"], {{WRAPPER}} .amna-cf7-container input[type="number"], {{WRAPPER}} .amna-cf7-container input[type="url"], {{WRAPPER}} .amna-cf7-container input[type="date"], {{WRAPPER}} .amna-cf7-container input[type="password"]',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container input[type="text"], {{WRAPPER}} .aeo-cf7-container input[type="email"], {{WRAPPER}} .aeo-cf7-container input[type="tel"], {{WRAPPER}} .aeo-cf7-container input[type="number"], {{WRAPPER}} .aeo-cf7-container input[type="url"], {{WRAPPER}} .aeo-cf7-container input[type="date"], {{WRAPPER}} .aeo-cf7-container input[type="password"]',
             ]
         );
 
@@ -703,7 +704,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Text Color (Hover)',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container input[type="text"]:hover, {{WRAPPER}} .amna-cf7-container input[type="email"]:hover, {{WRAPPER}} .amna-cf7-container input[type="tel"]:hover, {{WRAPPER}} .amna-cf7-container input[type="number"]:hover, {{WRAPPER}} .amna-cf7-container input[type="url"]:hover, {{WRAPPER}} .amna-cf7-container input[type="date"]:hover, {{WRAPPER}} .amna-cf7-container input[type="password"]:hover' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container input[type="text"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="email"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="tel"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="number"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="url"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="date"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="password"]:hover' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -714,7 +715,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Background Color (Hover)',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container input[type="text"]:hover, {{WRAPPER}} .amna-cf7-container input[type="email"]:hover, {{WRAPPER}} .amna-cf7-container input[type="tel"]:hover, {{WRAPPER}} .amna-cf7-container input[type="number"]:hover, {{WRAPPER}} .amna-cf7-container input[type="url"]:hover, {{WRAPPER}} .amna-cf7-container input[type="date"]:hover, {{WRAPPER}} .amna-cf7-container input[type="password"]:hover' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container input[type="text"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="email"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="tel"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="number"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="url"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="date"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="password"]:hover' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -725,7 +726,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Border Color (Hover)',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container input[type="text"]:hover, {{WRAPPER}} .amna-cf7-container input[type="email"]:hover, {{WRAPPER}} .amna-cf7-container input[type="tel"]:hover, {{WRAPPER}} .amna-cf7-container input[type="number"]:hover, {{WRAPPER}} .amna-cf7-container input[type="url"]:hover, {{WRAPPER}} .amna-cf7-container input[type="date"]:hover, {{WRAPPER}} .amna-cf7-container input[type="password"]:hover' => 'border-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container input[type="text"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="email"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="tel"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="number"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="url"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="date"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="password"]:hover' => 'border-color: {{VALUE}};',
                 ],
             ]
         );
@@ -734,7 +735,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'input_box_shadow_hover',
-                'selector' => '{{WRAPPER}} .amna-cf7-container input[type="text"]:hover, {{WRAPPER}} .amna-cf7-container input[type="email"]:hover, {{WRAPPER}} .amna-cf7-container input[type="tel"]:hover, {{WRAPPER}} .amna-cf7-container input[type="number"]:hover, {{WRAPPER}} .amna-cf7-container input[type="url"]:hover, {{WRAPPER}} .amna-cf7-container input[type="date"]:hover, {{WRAPPER}} .amna-cf7-container input[type="password"]:hover',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container input[type="text"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="email"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="tel"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="number"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="url"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="date"]:hover, {{WRAPPER}} .aeo-cf7-container input[type="password"]:hover',
             ]
         );
 
@@ -749,7 +750,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Text Color (Focus)',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container input[type="text"]:focus, {{WRAPPER}} .amna-cf7-container input[type="email"]:focus, {{WRAPPER}} .amna-cf7-container input[type="tel"]:focus, {{WRAPPER}} .amna-cf7-container input[type="number"]:focus, {{WRAPPER}} .amna-cf7-container input[type="url"]:focus, {{WRAPPER}} .amna-cf7-container input[type="date"]:focus, {{WRAPPER}} .amna-cf7-container input[type="password"]:focus' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container input[type="text"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="email"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="tel"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="number"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="url"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="date"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="password"]:focus' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -760,7 +761,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Background Color (Focus)',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container input[type="text"]:focus, {{WRAPPER}} .amna-cf7-container input[type="email"]:focus, {{WRAPPER}} .amna-cf7-container input[type="tel"]:focus, {{WRAPPER}} .amna-cf7-container input[type="number"]:focus, {{WRAPPER}} .amna-cf7-container input[type="url"]:focus, {{WRAPPER}} .amna-cf7-container input[type="date"]:focus, {{WRAPPER}} .amna-cf7-container input[type="password"]:focus' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container input[type="text"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="email"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="tel"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="number"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="url"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="date"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="password"]:focus' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -771,7 +772,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Border Color (Focus)',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container input[type="text"]:focus, {{WRAPPER}} .amna-cf7-container input[type="email"]:focus, {{WRAPPER}} .amna-cf7-container input[type="tel"]:focus, {{WRAPPER}} .amna-cf7-container input[type="number"]:focus, {{WRAPPER}} .amna-cf7-container input[type="url"]:focus, {{WRAPPER}} .amna-cf7-container input[type="date"]:focus, {{WRAPPER}} .amna-cf7-container input[type="password"]:focus' => 'border-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container input[type="text"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="email"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="tel"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="number"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="url"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="date"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="password"]:focus' => 'border-color: {{VALUE}};',
                 ],
             ]
         );
@@ -780,7 +781,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'input_box_shadow_focus',
-                'selector' => '{{WRAPPER}} .amna-cf7-container input[type="text"]:focus, {{WRAPPER}} .amna-cf7-container input[type="email"]:focus, {{WRAPPER}} .amna-cf7-container input[type="tel"]:focus, {{WRAPPER}} .amna-cf7-container input[type="number"]:focus, {{WRAPPER}} .amna-cf7-container input[type="url"]:focus, {{WRAPPER}} .amna-cf7-container input[type="date"]:focus, {{WRAPPER}} .amna-cf7-container input[type="password"]:focus',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container input[type="text"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="email"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="tel"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="number"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="url"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="date"]:focus, {{WRAPPER}} .aeo-cf7-container input[type="password"]:focus',
             ]
         );
 
@@ -795,7 +796,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container input[type="text"], {{WRAPPER}} .amna-cf7-container input[type="email"], {{WRAPPER}} .amna-cf7-container input[type="tel"], {{WRAPPER}} .amna-cf7-container input[type="number"], {{WRAPPER}} .amna-cf7-container input[type="url"], {{WRAPPER}} .amna-cf7-container input[type="date"], {{WRAPPER}} .amna-cf7-container input[type="password"]' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container input[type="text"], {{WRAPPER}} .aeo-cf7-container input[type="email"], {{WRAPPER}} .aeo-cf7-container input[type="tel"], {{WRAPPER}} .aeo-cf7-container input[type="number"], {{WRAPPER}} .aeo-cf7-container input[type="url"], {{WRAPPER}} .aeo-cf7-container input[type="date"], {{WRAPPER}} .aeo-cf7-container input[type="password"]' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -810,7 +811,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'px' => ['min' => 20, 'max' => 100],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container input[type="text"], {{WRAPPER}} .amna-cf7-container input[type="email"], {{WRAPPER}} .amna-cf7-container input[type="tel"], {{WRAPPER}} .amna-cf7-container input[type="number"], {{WRAPPER}} .amna-cf7-container input[type="url"], {{WRAPPER}} .amna-cf7-container input[type="date"], {{WRAPPER}} .amna-cf7-container input[type="password"]' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container input[type="text"], {{WRAPPER}} .aeo-cf7-container input[type="email"], {{WRAPPER}} .aeo-cf7-container input[type="tel"], {{WRAPPER}} .aeo-cf7-container input[type="number"], {{WRAPPER}} .aeo-cf7-container input[type="url"], {{WRAPPER}} .aeo-cf7-container input[type="date"], {{WRAPPER}} .aeo-cf7-container input[type="password"]' => 'height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -822,7 +823,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container input[type="text"], {{WRAPPER}} .amna-cf7-container input[type="email"], {{WRAPPER}} .amna-cf7-container input[type="tel"], {{WRAPPER}} .amna-cf7-container input[type="number"], {{WRAPPER}} .amna-cf7-container input[type="url"], {{WRAPPER}} .amna-cf7-container input[type="date"], {{WRAPPER}} .amna-cf7-container input[type="password"]' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container input[type="text"], {{WRAPPER}} .aeo-cf7-container input[type="email"], {{WRAPPER}} .aeo-cf7-container input[type="tel"], {{WRAPPER}} .aeo-cf7-container input[type="number"], {{WRAPPER}} .aeo-cf7-container input[type="url"], {{WRAPPER}} .aeo-cf7-container input[type="date"], {{WRAPPER}} .aeo-cf7-container input[type="password"]' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -837,7 +838,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'px' => ['min' => 0, 'max' => 100],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-form-control-wrap' => 'margin-bottom: {{SIZE}}{{UNIT}}; display: block;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-form-control-wrap' => 'margin-bottom: {{SIZE}}{{UNIT}}; display: block;',
                 ],
             ]
         );
@@ -862,7 +863,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'textarea_typography',
-                'selector' => '{{WRAPPER}} .amna-cf7-container textarea',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container textarea',
             ]
         );
 
@@ -877,7 +878,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Text Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container textarea' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container textarea' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -888,9 +889,9 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Placeholder Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container textarea::placeholder' => 'color: {{VALUE}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container textarea::-webkit-input-placeholder' => 'color: {{VALUE}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container textarea::-moz-placeholder' => 'color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container textarea::placeholder' => 'color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container textarea::-webkit-input-placeholder' => 'color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container textarea::-moz-placeholder' => 'color: {{VALUE}} !important;',
                 ],
             ]
         );
@@ -901,7 +902,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Background Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container textarea' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container textarea' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -910,7 +911,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name' => 'textarea_border',
-                'selector' => '{{WRAPPER}} .amna-cf7-container textarea',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container textarea',
             ]
         );
 
@@ -918,7 +919,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'textarea_box_shadow',
-                'selector' => '{{WRAPPER}} .amna-cf7-container textarea',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container textarea',
             ]
         );
 
@@ -933,7 +934,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Text Color (Hover)',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container textarea:hover' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container textarea:hover' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -944,7 +945,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Background Color (Hover)',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container textarea:hover' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container textarea:hover' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -955,7 +956,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Border Color (Hover)',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container textarea:hover' => 'border-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container textarea:hover' => 'border-color: {{VALUE}};',
                 ],
             ]
         );
@@ -971,7 +972,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Text Color (Focus)',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container textarea:focus' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container textarea:focus' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -982,7 +983,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Background Color (Focus)',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container textarea:focus' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container textarea:focus' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -993,7 +994,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Border Color (Focus)',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container textarea:focus' => 'border-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container textarea:focus' => 'border-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1012,7 +1013,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'px' => ['min' => 50, 'max' => 500],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container textarea' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container textarea' => 'height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -1024,7 +1025,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container textarea' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container textarea' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1036,7 +1037,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container textarea' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container textarea' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1061,7 +1062,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'select_typography',
-                'selector' => '{{WRAPPER}} .amna-cf7-container select',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container select',
             ]
         );
 
@@ -1071,7 +1072,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Text Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container select' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container select' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -1082,7 +1083,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Background Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container select' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container select' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1091,7 +1092,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name' => 'select_border',
-                'selector' => '{{WRAPPER}} .amna-cf7-container select',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container select',
             ]
         );
 
@@ -1102,7 +1103,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container select' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container select' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1117,7 +1118,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'px' => ['min' => 20, 'max' => 100],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container select' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container select' => 'height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -1129,7 +1130,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container select' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container select' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1165,7 +1166,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#333333',
                 'selectors' => [
-                    '{{WRAPPER}}.amna-cf7-custom-arrow select' => 'background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' width=\'24\' height=\'24\' fill=\'none\' stroke=\'{{VALUE}}\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpolyline points=\'6 9 12 15 18 9\'%3E%3C/polyline%3E%3C/svg%3E") !important;',
+                    '{{WRAPPER}}.aeo-cf7-custom-arrow select' => 'background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' width=\'24\' height=\'24\' fill=\'none\' stroke=\'{{VALUE}}\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpolyline points=\'6 9 12 15 18 9\'%3E%3C/polyline%3E%3C/svg%3E") !important;',
                 ],
                 'condition' => [
                     'enable_custom_arrow' => 'yes',
@@ -1183,7 +1184,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'px' => ['min' => 10, 'max' => 50],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}}.amna-cf7-custom-arrow select' => 'background-size: {{SIZE}}{{UNIT}} !important;',
+                    '{{WRAPPER}}.aeo-cf7-custom-arrow select' => 'background-size: {{SIZE}}{{UNIT}} !important;',
                 ],
                 'condition' => [
                     'enable_custom_arrow' => 'yes',
@@ -1229,7 +1230,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'px' => ['min' => 10, 'max' => 50],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}}.amna-cf7-custom-checkbox input[type="checkbox"]' => 'width: {{SIZE}}{{UNIT}} !important; height: {{SIZE}}{{UNIT}} !important;',
+                    '{{WRAPPER}}.aeo-cf7-custom-checkbox input[type="checkbox"]' => 'width: {{SIZE}}{{UNIT}} !important; height: {{SIZE}}{{UNIT}} !important;',
                 ],
                 'condition' => [
                     'custom_checkbox_enable' => 'yes',
@@ -1247,7 +1248,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'px' => ['min' => 0, 'max' => 10],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}}.amna-cf7-custom-checkbox input[type="checkbox"]' => 'border-width: {{SIZE}}{{UNIT}} !important; border-style: solid !important;',
+                    '{{WRAPPER}}.aeo-cf7-custom-checkbox input[type="checkbox"]' => 'border-width: {{SIZE}}{{UNIT}} !important; border-style: solid !important;',
                 ],
                 'condition' => [
                     'custom_checkbox_enable' => 'yes',
@@ -1261,7 +1262,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Border Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}}.amna-cf7-custom-checkbox input[type="checkbox"]' => 'border-color: {{VALUE}} !important;',
+                    '{{WRAPPER}}.aeo-cf7-custom-checkbox input[type="checkbox"]' => 'border-color: {{VALUE}} !important;',
                 ],
                 'condition' => [
                     'custom_checkbox_enable' => 'yes',
@@ -1275,7 +1276,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Background Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}}.amna-cf7-custom-checkbox input[type="checkbox"]' => 'background-color: {{VALUE}} !important;',
+                    '{{WRAPPER}}.aeo-cf7-custom-checkbox input[type="checkbox"]' => 'background-color: {{VALUE}} !important;',
                 ],
                 'condition' => [
                     'custom_checkbox_enable' => 'yes',
@@ -1289,7 +1290,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Checked Background',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}}.amna-cf7-custom-checkbox input[type="checkbox"]:checked' => 'background-color: {{VALUE}} !important;',
+                    '{{WRAPPER}}.aeo-cf7-custom-checkbox input[type="checkbox"]:checked' => 'background-color: {{VALUE}} !important;',
                 ],
                 'condition' => [
                     'custom_checkbox_enable' => 'yes',
@@ -1303,7 +1304,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Checked Color (Checkmark)',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}}.amna-cf7-custom-checkbox input[type="checkbox"]:checked' => 'color: {{VALUE}} !important;',
+                    '{{WRAPPER}}.aeo-cf7-custom-checkbox input[type="checkbox"]:checked' => 'color: {{VALUE}} !important;',
                 ],
                 'condition' => [
                     'custom_checkbox_enable' => 'yes',
@@ -1321,7 +1322,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'px' => ['min' => 0, 'max' => 50],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}}.amna-cf7-custom-checkbox input[type="checkbox"]' => 'border-radius: {{SIZE}}{{UNIT}} !important;',
+                    '{{WRAPPER}}.aeo-cf7-custom-checkbox input[type="checkbox"]' => 'border-radius: {{SIZE}}{{UNIT}} !important;',
                 ],
                 'condition' => [
                     'custom_checkbox_enable' => 'yes',
@@ -1382,7 +1383,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'px' => ['min' => 10, 'max' => 50],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}}.amna-cf7-custom-radio input[type="radio"]' => 'width: {{SIZE}}{{UNIT}} !important; height: {{SIZE}}{{UNIT}} !important;',
+                    '{{WRAPPER}}.aeo-cf7-custom-radio input[type="radio"]' => 'width: {{SIZE}}{{UNIT}} !important; height: {{SIZE}}{{UNIT}} !important;',
                 ],
                 'condition' => [
                     'custom_radio_enable' => 'yes',
@@ -1400,7 +1401,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'px' => ['min' => 0, 'max' => 10],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}}.amna-cf7-custom-radio input[type="radio"]' => 'border-width: {{SIZE}}{{UNIT}} !important; border-style: solid !important;',
+                    '{{WRAPPER}}.aeo-cf7-custom-radio input[type="radio"]' => 'border-width: {{SIZE}}{{UNIT}} !important; border-style: solid !important;',
                 ],
                 'condition' => [
                     'custom_radio_enable' => 'yes',
@@ -1414,7 +1415,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Border Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}}.amna-cf7-custom-radio input[type="radio"]' => 'border-color: {{VALUE}} !important;',
+                    '{{WRAPPER}}.aeo-cf7-custom-radio input[type="radio"]' => 'border-color: {{VALUE}} !important;',
                 ],
                 'condition' => [
                     'custom_radio_enable' => 'yes',
@@ -1428,7 +1429,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Selected Background',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}}.amna-cf7-custom-radio input[type="radio"]:checked' => 'background-color: {{VALUE}} !important;',
+                    '{{WRAPPER}}.aeo-cf7-custom-radio input[type="radio"]:checked' => 'background-color: {{VALUE}} !important;',
                 ],
                 'condition' => [
                     'custom_radio_enable' => 'yes',
@@ -1442,7 +1443,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Selected Color (Dot)',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}}.amna-cf7-custom-radio input[type="radio"]:checked' => 'color: {{VALUE}} !important;',
+                    '{{WRAPPER}}.aeo-cf7-custom-radio input[type="radio"]:checked' => 'color: {{VALUE}} !important;',
                 ],
                 'condition' => [
                     'custom_radio_enable' => 'yes',
@@ -1727,7 +1728,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     '%' => ['min' => 1, 'max' => 100],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-submit img' => 'width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-submit img' => 'width: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'submit_type' => 'image',
@@ -1760,7 +1761,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     '%' => ['min' => 10, 'max' => 100],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-submit' => 'width: {{SIZE}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-submit' => 'width: {{SIZE}}{{UNIT}} !important;',
                 ],
                 'condition' => [
                     'submit_width_type' => 'custom',
@@ -1803,7 +1804,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'global' => [
                     'default' => \Elementor\Core\Kits\Documents\Tabs\Global_Typography::TYPOGRAPHY_ACCENT,
                 ],
-                'selector' => '{{WRAPPER}} .amna-cf7-container .wpcf7-submit',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container .wpcf7-submit',
                 'condition' => [
                     'submit_type' => 'button',
                 ],
@@ -1821,7 +1822,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Text Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-submit' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-submit' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -1831,7 +1832,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             [
                 'name' => 'submit_bg',
                 'types' => ['classic', 'gradient'],
-                'selector' => '{{WRAPPER}} .amna-cf7-container .wpcf7-submit',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container .wpcf7-submit',
             ]
         );
 
@@ -1839,7 +1840,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name' => 'submit_border',
-                'selector' => '{{WRAPPER}} .amna-cf7-container .wpcf7-submit',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container .wpcf7-submit',
             ]
         );
 
@@ -1847,7 +1848,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'submit_shadow',
-                'selector' => '{{WRAPPER}} .amna-cf7-container .wpcf7-submit',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container .wpcf7-submit',
             ]
         );
 
@@ -1862,7 +1863,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Text Color (Hover)',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-submit:hover' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-submit:hover' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -1872,7 +1873,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             [
                 'name' => 'submit_bg_hover',
                 'types' => ['classic', 'gradient'],
-                'selector' => '{{WRAPPER}} .amna-cf7-container .wpcf7-submit:hover',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container .wpcf7-submit:hover',
             ]
         );
 
@@ -1882,7 +1883,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Border Color (Hover)',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-submit:hover' => 'border-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-submit:hover' => 'border-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1891,7 +1892,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'submit_shadow_hover',
-                'selector' => '{{WRAPPER}} .amna-cf7-container .wpcf7-submit:hover',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container .wpcf7-submit:hover',
             ]
         );
 
@@ -1905,7 +1906,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'px' => ['min' => -50, 'max' => 50],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-submit:hover' => 'transform: translateY({{SIZE}}{{UNIT}});',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-submit:hover' => 'transform: translateY({{SIZE}}{{UNIT}});',
                 ],
             ]
         );
@@ -1919,7 +1920,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'px' => ['min' => 0.5, 'max' => 2, 'step' => 0.05],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-submit:hover' => 'transform: translateY(var(--submit_hover_translate, 0)) scale({{SIZE}});',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-submit:hover' => 'transform: translateY(var(--submit_hover_translate, 0)) scale({{SIZE}});',
                 ],
             ]
         );
@@ -1935,7 +1936,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Text Color (Active)',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-submit:active' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-submit:active' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -1945,7 +1946,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             [
                 'name' => 'submit_bg_active',
                 'types' => ['classic', 'gradient'],
-                'selector' => '{{WRAPPER}} .amna-cf7-container .wpcf7-submit:active',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container .wpcf7-submit:active',
             ]
         );
 
@@ -1955,7 +1956,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Border Color (Active)',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-submit:active' => 'border-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-submit:active' => 'border-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1971,7 +1972,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-submit' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-submit' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
                 'separator' => 'before',
             ]
@@ -1984,7 +1985,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-submit' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-submit' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1999,7 +2000,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'px' => ['min' => 20, 'max' => 150],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-submit' => 'height: {{SIZE}}{{UNIT}}; line-height: {{SIZE}}{{UNIT}}; padding-top: 0 !important; padding-bottom: 0 !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-submit' => 'height: {{SIZE}}{{UNIT}}; line-height: {{SIZE}}{{UNIT}}; padding-top: 0 !important; padding-bottom: 0 !important;',
                 ],
             ]
         );
@@ -2007,7 +2008,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'submit_icon',
             [
-                'label' => esc_html__( 'Icon', 'amna-core' ),
+                'label' => esc_html__( 'Icon', 'aeo-core' ),
                 'type' => \Elementor\Controls_Manager::ICONS,
                 'separator' => 'before',
                 'condition' => [
@@ -2019,12 +2020,12 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'submit_icon_position',
             [
-                'label' => esc_html__( 'Icon Position', 'amna-core' ),
+                'label' => esc_html__( 'Icon Position', 'aeo-core' ),
                 'type' => \Elementor\Controls_Manager::SELECT,
                 'default' => 'left',
                 'options' => [
-                    'left' => esc_html__( 'Before', 'amna-core' ),
-                    'right' => esc_html__( 'After', 'amna-core' ),
+                    'left' => esc_html__( 'Before', 'aeo-core' ),
+                    'right' => esc_html__( 'After', 'aeo-core' ),
                 ],
                 'condition' => [
                     'submit_type' => 'button',
@@ -2036,7 +2037,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'submit_icon_spacing',
             [
-                'label' => esc_html__( 'Icon Spacing', 'amna-core' ),
+                'label' => esc_html__( 'Icon Spacing', 'aeo-core' ),
                 'type' => \Elementor\Controls_Manager::SLIDER,
                 'size_units' => [ 'px', 'em', 'rem' ],
                 'range' => [
@@ -2046,8 +2047,8 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-submit-icon-left' => 'margin-right: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .amna-submit-icon-right' => 'margin-left: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-submit-icon-left' => 'margin-right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-submit-icon-right' => 'margin-left: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'submit_type' => 'button',
@@ -2085,7 +2086,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'success_message_typography',
-                'selector' => '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.wpcf7-mail-sent-ok, {{WRAPPER}} .amna-cf7-container .wpcf7-response-output.sent',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.wpcf7-mail-sent-ok, {{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.sent',
             ]
         );
 
@@ -2095,8 +2096,8 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Text Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.wpcf7-mail-sent-ok' => 'color: {{VALUE}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.sent' => 'color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.wpcf7-mail-sent-ok' => 'color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.sent' => 'color: {{VALUE}} !important;',
                 ],
             ]
         );
@@ -2107,8 +2108,8 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Background Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.wpcf7-mail-sent-ok' => 'background-color: {{VALUE}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.sent' => 'background-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.wpcf7-mail-sent-ok' => 'background-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.sent' => 'background-color: {{VALUE}} !important;',
                 ],
             ]
         );
@@ -2119,8 +2120,8 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Border Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.wpcf7-mail-sent-ok' => 'border-color: {{VALUE}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.sent' => 'border-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.wpcf7-mail-sent-ok' => 'border-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.sent' => 'border-color: {{VALUE}} !important;',
                 ],
             ]
         );
@@ -2135,8 +2136,8 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'px' => ['min' => 0, 'max' => 10],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.wpcf7-mail-sent-ok' => 'border-width: {{SIZE}}{{UNIT}} !important; border-style: solid !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.sent' => 'border-width: {{SIZE}}{{UNIT}} !important; border-style: solid !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.wpcf7-mail-sent-ok' => 'border-width: {{SIZE}}{{UNIT}} !important; border-style: solid !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.sent' => 'border-width: {{SIZE}}{{UNIT}} !important; border-style: solid !important;',
                 ],
             ]
         );
@@ -2148,8 +2149,8 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.wpcf7-mail-sent-ok' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.sent' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.wpcf7-mail-sent-ok' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.sent' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
                 ],
             ]
         );
@@ -2161,8 +2162,8 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.wpcf7-mail-sent-ok' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.sent' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.wpcf7-mail-sent-ok' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.sent' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
                 ],
             ]
         );
@@ -2181,7 +2182,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'error_message_typography',
-                'selector' => '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.wpcf7-validation-errors, {{WRAPPER}} .amna-cf7-container .wpcf7-response-output.failed, {{WRAPPER}} .amna-cf7-container .wpcf7-response-output.invalid, {{WRAPPER}} .amna-cf7-container .wpcf7-response-output.spam',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.wpcf7-validation-errors, {{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.failed, {{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.invalid, {{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.spam',
             ]
         );
 
@@ -2191,10 +2192,10 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Text Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.wpcf7-validation-errors' => 'color: {{VALUE}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.failed' => 'color: {{VALUE}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.invalid' => 'color: {{VALUE}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.spam' => 'color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.wpcf7-validation-errors' => 'color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.failed' => 'color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.invalid' => 'color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.spam' => 'color: {{VALUE}} !important;',
                 ],
             ]
         );
@@ -2205,10 +2206,10 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Background Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.wpcf7-validation-errors' => 'background-color: {{VALUE}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.failed' => 'background-color: {{VALUE}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.invalid' => 'background-color: {{VALUE}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.spam' => 'background-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.wpcf7-validation-errors' => 'background-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.failed' => 'background-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.invalid' => 'background-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.spam' => 'background-color: {{VALUE}} !important;',
                 ],
             ]
         );
@@ -2219,10 +2220,10 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Border Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.wpcf7-validation-errors' => 'border-color: {{VALUE}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.failed' => 'border-color: {{VALUE}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.invalid' => 'border-color: {{VALUE}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.spam' => 'border-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.wpcf7-validation-errors' => 'border-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.failed' => 'border-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.invalid' => 'border-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.spam' => 'border-color: {{VALUE}} !important;',
                 ],
             ]
         );
@@ -2237,10 +2238,10 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'px' => ['min' => 0, 'max' => 10],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.wpcf7-validation-errors' => 'border-width: {{SIZE}}{{UNIT}} !important; border-style: solid !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.failed' => 'border-width: {{SIZE}}{{UNIT}} !important; border-style: solid !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.invalid' => 'border-width: {{SIZE}}{{UNIT}} !important; border-style: solid !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.spam' => 'border-width: {{SIZE}}{{UNIT}} !important; border-style: solid !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.wpcf7-validation-errors' => 'border-width: {{SIZE}}{{UNIT}} !important; border-style: solid !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.failed' => 'border-width: {{SIZE}}{{UNIT}} !important; border-style: solid !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.invalid' => 'border-width: {{SIZE}}{{UNIT}} !important; border-style: solid !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.spam' => 'border-width: {{SIZE}}{{UNIT}} !important; border-style: solid !important;',
                 ],
             ]
         );
@@ -2252,10 +2253,10 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.wpcf7-validation-errors' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.failed' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.invalid' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.spam' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.wpcf7-validation-errors' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.failed' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.invalid' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.spam' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
                 ],
             ]
         );
@@ -2267,10 +2268,10 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.wpcf7-validation-errors' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.failed' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.invalid' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-response-output.spam' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.wpcf7-validation-errors' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.failed' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.invalid' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-response-output.spam' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
                 ],
             ]
         );
@@ -2289,7 +2290,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'validation_message_typography',
-                'selector' => '{{WRAPPER}} .amna-cf7-container span.wpcf7-not-valid-tip',
+                'selector' => '{{WRAPPER}} .aeo-cf7-container span.wpcf7-not-valid-tip',
             ]
         );
 
@@ -2299,7 +2300,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Text Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container span.wpcf7-not-valid-tip' => 'color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container span.wpcf7-not-valid-tip' => 'color: {{VALUE}} !important;',
                 ],
             ]
         );
@@ -2310,7 +2311,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Background Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container span.wpcf7-not-valid-tip' => 'background-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container span.wpcf7-not-valid-tip' => 'background-color: {{VALUE}} !important;',
                 ],
             ]
         );
@@ -2345,8 +2346,8 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'unit' => 'px',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-form' => '--amna-cf7-col-gap: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .amna-cf7-container .row, {{WRAPPER}} .amna-cf7-container .form-row, {{WRAPPER}} .amna-cf7-container [style*="display: flex"], {{WRAPPER}} .amna-cf7-container [style*="display: grid"]' => 'column-gap: {{SIZE}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-form' => '--aeo-cf7-col-gap: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container .row, {{WRAPPER}} .aeo-cf7-container .form-row, {{WRAPPER}} .aeo-cf7-container [style*="display: flex"], {{WRAPPER}} .aeo-cf7-container [style*="display: grid"]' => 'column-gap: {{SIZE}}{{UNIT}} !important;',
                 ],
             ]
         );
@@ -2365,8 +2366,8 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'unit' => 'px',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-container .wpcf7-form' => '--amna-cf7-row-gap: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .amna-cf7-container .row, {{WRAPPER}} .amna-cf7-container .form-row, {{WRAPPER}} .amna-cf7-container [style*="display: flex"], {{WRAPPER}} .amna-cf7-container [style*="display: grid"]' => 'row-gap: {{SIZE}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .aeo-cf7-container .wpcf7-form' => '--aeo-cf7-row-gap: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-container .row, {{WRAPPER}} .aeo-cf7-container .form-row, {{WRAPPER}} .aeo-cf7-container [style*="display: flex"], {{WRAPPER}} .aeo-cf7-container [style*="display: grid"]' => 'row-gap: {{SIZE}}{{UNIT}} !important;',
                 ],
             ]
         );
@@ -2411,7 +2412,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     '4' => '4 Columns',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}}.amna-cf7-grid-layout .wpcf7-form' => 'grid-template-columns: repeat({{VALUE}}, 1fr) !important;',
+                    '{{WRAPPER}}.aeo-cf7-grid-layout .wpcf7-form' => 'grid-template-columns: repeat({{VALUE}}, 1fr) !important;',
                 ],
                 'condition' => [
                     'enable_grid_layout' => 'yes',
@@ -2493,7 +2494,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'form_animation!' => 'none',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-anim' => 'animation-duration: {{VALUE}}ms !important;',
+                    '{{WRAPPER}} .aeo-cf7-anim' => 'animation-duration: {{VALUE}}ms !important;',
                 ],
             ]
         );
@@ -2510,7 +2511,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'form_animation!' => 'none',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-anim' => 'animation-delay: {{VALUE}}ms !important;',
+                    '{{WRAPPER}} .aeo-cf7-anim' => 'animation-delay: {{VALUE}}ms !important;',
                 ],
             ]
         );
@@ -2525,7 +2526,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'px' => ['min' => 10, 'max' => 50],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-input-icon i, {{WRAPPER}} .amna-cf7-input-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-cf7-input-icon i, {{WRAPPER}} .aeo-cf7-input-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; font-size: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'enable_input_icons' => 'yes',
@@ -2539,7 +2540,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                 'label' => 'Icon Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-cf7-input-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-cf7-input-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
                 'condition' => [
                     'enable_input_icons' => 'yes',
@@ -2561,7 +2562,7 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
                     'unit' => 'px',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}}' => '--amna-icon-padding: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}}' => '--aeo-icon-padding: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'enable_input_icons' => 'yes',
@@ -2576,74 +2577,74 @@ class Amna_Core_Advanced_CF7_Widget extends \Elementor\Widget_Base {
         $settings = $this->get_settings_for_display();
 
         if (empty($settings['cf7_form_id'])) {
-            echo '<div class="elementor-alert elementor-alert-warning">' . esc_html__('Please select a Contact Form 7 form in the widget options.', 'amna-core') . '</div>';
+            echo '<div class="elementor-alert elementor-alert-warning">' . esc_html__('Please select a Contact Form 7 form in the widget options.', 'aeo-core') . '</div>';
             return;
         }
 
-        $container_classes = ['amna-cf7-container'];
+        $container_classes = ['aeo-cf7-container'];
 
         // Animation Class
         if (!empty($settings['form_animation']) && $settings['form_animation'] !== 'none') {
-            $container_classes[] = 'amna-cf7-anim';
-            $container_classes[] = 'amna-cf7-anim-' . esc_attr($settings['form_animation']);
+            $container_classes[] = 'aeo-cf7-anim';
+            $container_classes[] = 'aeo-cf7-anim-' . esc_attr($settings['form_animation']);
         }
 
         // Show/Hide labels class
         if (empty($settings['show_labels']) || $settings['show_labels'] !== 'yes') {
-            $container_classes[] = 'amna-cf7-hide-labels';
+            $container_classes[] = 'aeo-cf7-hide-labels';
         }
 
         // Custom Checkbox
         if (!empty($settings['custom_checkbox_enable']) && $settings['custom_checkbox_enable'] === 'yes') {
-            $container_classes[] = 'amna-cf7-custom-checkbox';
+            $container_classes[] = 'aeo-cf7-custom-checkbox';
         }
 
         // Custom Radio
         if (!empty($settings['custom_radio_enable']) && $settings['custom_radio_enable'] === 'yes') {
-            $container_classes[] = 'amna-cf7-custom-radio';
+            $container_classes[] = 'aeo-cf7-custom-radio';
         }
 
         // Custom Select Arrow
         if (!empty($settings['enable_custom_arrow']) && $settings['enable_custom_arrow'] === 'yes') {
-            $container_classes[] = 'amna-cf7-custom-arrow';
+            $container_classes[] = 'aeo-cf7-custom-arrow';
         }
 
         // Floating Labels
         if (!empty($settings['enable_floating_labels']) && $settings['enable_floating_labels'] === 'yes') {
-            $container_classes[] = 'amna-cf7-floating-labels';
+            $container_classes[] = 'aeo-cf7-floating-labels';
         }
 
         // Glassmorphism Mode
         if (!empty($settings['enable_glassmorphism']) && $settings['enable_glassmorphism'] === 'yes') {
-            $container_classes[] = 'amna-cf7-glassmorphism';
+            $container_classes[] = 'aeo-cf7-glassmorphism';
         }
 
         // Dark Mode
         if (!empty($settings['enable_dark_mode']) && $settings['enable_dark_mode'] === 'yes') {
-            $container_classes[] = 'amna-cf7-dark';
+            $container_classes[] = 'aeo-cf7-dark';
         }
 
         // Input Icons
         if (!empty($settings['enable_input_icons']) && $settings['enable_input_icons'] === 'yes') {
-            $container_classes[] = 'amna-cf7-has-icons';
-            $container_classes[] = 'amna-cf7-icon-position-' . esc_attr($settings['icon_position']);
+            $container_classes[] = 'aeo-cf7-has-icons';
+            $container_classes[] = 'aeo-cf7-icon-position-' . esc_attr($settings['icon_position']);
         }
 
         // Multi Column Layout Mobile Stack Breakpoint
         if (!empty($settings['mobile_stack_breakpoint'])) {
-            $container_classes[] = 'amna-cf7-stack-' . esc_attr($settings['mobile_stack_breakpoint']);
+            $container_classes[] = 'aeo-cf7-stack-' . esc_attr($settings['mobile_stack_breakpoint']);
         }
 
         // Submit Button Width Class
         if (!empty($settings['submit_width_type'])) {
-            $container_classes[] = 'amna-cf7-submit-width-' . esc_attr($settings['submit_width_type']);
+            $container_classes[] = 'aeo-cf7-submit-width-' . esc_attr($settings['submit_width_type']);
         }
 
         // Submit Button Type
         if (!empty($settings['submit_type'])) {
-            $container_classes[] = 'amna-cf7-submit-type-' . esc_attr($settings['submit_type']);
+            $container_classes[] = 'aeo-cf7-submit-type-' . esc_attr($settings['submit_type']);
             if ($settings['submit_type'] === 'image' && !empty($settings['submit_image']['url'])) {
-                $container_classes[] = 'amna-cf7-submit-image';
+                $container_classes[] = 'aeo-cf7-submit-image';
             }
         }
 

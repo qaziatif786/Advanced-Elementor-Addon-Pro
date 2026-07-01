@@ -1,23 +1,36 @@
 <?php
+namespace AdvancedElementorAddon\Pro;
 
 if (!defined('ABSPATH')) exit;
 
-class Amna_Core_Category {
+/**
+ * Class Category
+ * Handles registering and reordering the Elementor widget category.
+ * PHP 8.2+ compatible.
+ */
+class Category {
 
+    /**
+     * Category constructor.
+     */
     public function __construct() {
-
         add_action(
             'elementor/elements/categories_registered',
             [$this, 'register_category']
         );
     }
 
-    public function register_category($manager) {
-
+    /**
+     * Register and position the custom AEO widget category.
+     *
+     * @param \Elementor\Elements_Manager $manager
+     * @return void
+     */
+    public function register_category($manager): void {
         $manager->add_category(
-            'amna-core',
+            'aeo-core',
             [
-                'title' => 'Amna',
+                'title' => 'AEO',
                 'icon' => 'fa fa-plug',
             ]
         );
@@ -26,14 +39,14 @@ class Amna_Core_Category {
             $new_categories = [];
             
             // Identify target categories to move
-            $targets = ['amna-core'];
+            $targets = ['aeo-core'];
             
             $atomic_element_key = '';
             $atomic_form_key = '';
             $custom_widget_key = '';
             
             foreach ($this->categories as $key => $value) {
-                if ($key === 'amna-core') {
+                if ($key === 'aeo-core') {
                     continue;
                 }
                 if (isset($value['title'])) {
@@ -65,7 +78,7 @@ class Amna_Core_Category {
                 'custom-widget', 'custom-widgets', 'custom_widget', 'custom_widgets'
             ];
             foreach ($fallbacks as $fallback) {
-                if (isset($this->categories[$fallback]) && !in_array($fallback, $targets) && $fallback !== 'amna-core') {
+                if (isset($this->categories[$fallback]) && !in_array($fallback, $targets) && $fallback !== 'aeo-core') {
                     $targets[] = $fallback;
                 }
             }

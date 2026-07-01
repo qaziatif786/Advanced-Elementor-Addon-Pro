@@ -3,48 +3,48 @@
 | WIDGET CORNER BADGES
 |--------------------------------------------------------------------------
 */
-.elementor-element-amna_dynamic_post_grid,
-.elementor-element-amna-dynamic-post-grid,
-.elementor-element-amna_dynamic_post_carousel,
-.elementor-element-amna-dynamic-post-carousel,
-.elementor-widget-amna_dynamic_post_grid,
-.elementor-widget-amna-dynamic-post-grid,
-.elementor-widget-amna_dynamic_post_carousel,
-.elementor-widget-amna-dynamic-post-carousel,
-.amna_dynamic_post_grid,
-.amna-dynamic-post-grid,
-.amna_dynamic_post_carousel,
-.amna-dynamic-post-carousel,
-.elementor-element[data-element_type="amna_dynamic_post_grid"],
-.elementor-element[data-element_type="amna_dynamic_post_carousel"],
-.elementor-element[data-element_type="amna_advanced_dynamic_carousel"],
-.elementor-element[data-library-element-type="amna_dynamic_post_grid"],
-.elementor-element[data-library-element-type="amna_dynamic_post_carousel"],
-.elementor-element[data-library-element-type="amna_dynamic_posts"],
-.elementor-element[data-library-element-type="amna_advanced_dynamic_carousel"] {
+.elementor-element-aeo_dynamic_post_grid,
+.elementor-element-aeo-dynamic-post-grid,
+.elementor-element-aeo_dynamic_post_carousel,
+.elementor-element-aeo-dynamic-post-carousel,
+.elementor-widget-aeo_dynamic_post_grid,
+.elementor-widget-aeo-dynamic-post-grid,
+.elementor-widget-aeo_dynamic_post_carousel,
+.elementor-widget-aeo-dynamic-post-carousel,
+.aeo_dynamic_post_grid,
+.aeo-dynamic-post-grid,
+.aeo_dynamic_post_carousel,
+.aeo-dynamic-post-carousel,
+.elementor-element[data-element_type="aeo_dynamic_post_grid"],
+.elementor-element[data-element_type="aeo_dynamic_post_carousel"],
+.elementor-element[data-element_type="aeo_advanced_dynamic_carousel"],
+.elementor-element[data-library-element-type="aeo_dynamic_post_grid"],
+.elementor-element[data-library-element-type="aeo_dynamic_post_carousel"],
+.elementor-element[data-library-element-type="aeo_dynamic_posts"],
+.elementor-element[data-library-element-type="aeo_advanced_dynamic_carousel"] {
     position: relative;
 }
 
-.elementor-element-amna_dynamic_post_grid::after,
-.elementor-element-amna-dynamic-post-grid::after,
-.elementor-element-amna_dynamic_post_carousel::after,
-.elementor-element-amna-dynamic-post-carousel::after,
-.elementor-widget-amna_dynamic_post_grid::after,
-.elementor-widget-amna-dynamic-post-grid::after,
-.elementor-widget-amna_dynamic_post_carousel::after,
-.elementor-widget-amna-dynamic-post-carousel::after,
-.amna_dynamic_post_grid::after,
-.amna-dynamic-post-grid::after,
-.amna_dynamic_post_carousel::after,
-.amna-dynamic-post-carousel::after,
-.elementor-element[data-element_type="amna_dynamic_post_grid"]::after,
-.elementor-element[data-element_type="amna_dynamic_post_carousel"]::after,
-.elementor-element[data-element_type="amna_advanced_dynamic_carousel"]::after,
-.elementor-element[data-library-element-type="amna_dynamic_post_grid"]::after,
-.elementor-element[data-library-element-type="amna_dynamic_post_carousel"]::after,
-.elementor-element[data-library-element-type="amna_dynamic_posts"]::after,
-.elementor-element[data-library-element-type="amna_advanced_dynamic_carousel"]::after {
-    content: "Amna";
+.elementor-element-aeo_dynamic_post_grid::after,
+.elementor-element-aeo-dynamic-post-grid::after,
+.elementor-element-aeo_dynamic_post_carousel::after,
+.elementor-element-aeo-dynamic-post-carousel::after,
+.elementor-widget-aeo_dynamic_post_grid::after,
+.elementor-widget-aeo-dynamic-post-grid::after,
+.elementor-widget-aeo_dynamic_post_carousel::after,
+.elementor-widget-aeo-dynamic-post-carousel::after,
+.aeo_dynamic_post_grid::after,
+.aeo-dynamic-post-grid::after,
+.aeo_dynamic_post_carousel::after,
+.aeo-dynamic-post-carousel::after,
+.elementor-element[data-element_type="aeo_dynamic_post_grid"]::after,
+.elementor-element[data-element_type="aeo_dynamic_post_carousel"]::after,
+.elementor-element[data-element_type="aeo_advanced_dynamic_carousel"]::after,
+.elementor-element[data-library-element-type="aeo_dynamic_post_grid"]::after,
+.elementor-element[data-library-element-type="aeo_dynamic_post_carousel"]::after,
+.elementor-element[data-library-element-type="aeo_dynamic_posts"]::after,
+.elementor-element[data-library-element-type="aeo_advanced_dynamic_carousel"]::after {
+    content: "AEO";
     position: absolute;
     top: 5px;
     right: 5px;
@@ -66,31 +66,31 @@
 | REPEATER TITLES CAPITALIZATION & ROW HIGHLIGHTING
 |--------------------------------------------------------------------------
 */
-[class^="amna-repeater-title-"] {
+[class^="aeo-repeater-title-"] {
     font-size: 0 !important;
 }
-[class^="amna-repeater-title-"]::before {
+[class^="aeo-repeater-title-"]::before {
     font-size: 12px !important;
 }
-.amna-repeater-title-title::before { content: "Title"; }
-.amna-repeater-title-excerpt::before { content: "Excerpt"; }
-.amna-repeater-title-content::before { content: "Content"; }
-.amna-repeater-title-image::before { content: "Featured Image"; }
-.amna-repeater-title-date::before { content: "Date"; }
-.amna-repeater-title-reading_time::before { content: "Reading Time"; }
-.amna-repeater-title-category::before { content: "Category"; }
-.amna-repeater-title-custom_field::before { content: "Custom Field"; }
-.amna-repeater-title-rating::before { content: "Rating"; }
-.amna-repeater-title-button::before { content: "Button"; }
-.amna-repeater-title-custom_text::before { content: "Custom Text"; }
-.amna-repeater-title-container_start::before {
+.aeo-repeater-title-title::before { content: "Title"; }
+.aeo-repeater-title-excerpt::before { content: "Excerpt"; }
+.aeo-repeater-title-content::before { content: "Content"; }
+.aeo-repeater-title-image::before { content: "Featured Image"; }
+.aeo-repeater-title-date::before { content: "Date"; }
+.aeo-repeater-title-reading_time::before { content: "Reading Time"; }
+.aeo-repeater-title-category::before { content: "Category"; }
+.aeo-repeater-title-custom_field::before { content: "Custom Field"; }
+.aeo-repeater-title-rating::before { content: "Rating"; }
+.aeo-repeater-title-button::before { content: "Button"; }
+.aeo-repeater-title-custom_text::before { content: "Custom Text"; }
+.aeo-repeater-title-container_start::before {
     letter-spacing: 0.5px;
     content: "Container Start";
     background: #d4008e;
     padding: 5px;
     color: #fff;
 }
-.amna-repeater-title-container_end::before {
+.aeo-repeater-title-container_end::before {
     content: "Container End";
     letter-spacing: 0.5px;
    background: #d4008e;
@@ -103,11 +103,11 @@
 | HOVER BIND — Info Box (Editor Panel)
 |--------------------------------------------------------------------------
 */
-.amna-hover-bind-info {
+.aeo-hover-bind-info {
     padding: 4px 0 8px;
 }
 
-.amna-hover-id-box {
+.aeo-hover-id-box {
     background: linear-gradient(135deg, #eef3ff 0%, #f0f4ff 100%);
     border: 1px solid #c7d2fe;
     border-left: 4px solid #4f46e5;
@@ -116,7 +116,7 @@
     margin-bottom: 10px;
 }
 
-.amna-hover-id-label {
+.aeo-hover-id-label {
     display: block;
     font-size: 10px;
     font-weight: 700;
@@ -126,7 +126,7 @@
     margin-bottom: 5px;
 }
 
-.amna-container-element-id {
+.aeo-container-element-id {
     display: block;
     background: #fff;
     border: 1px solid #c7d2fe;
@@ -140,7 +140,7 @@
     cursor: text;
 }
 
-.amna-hover-id-desc {
+.aeo-hover-id-desc {
     margin: 0;
     font-size: 11px;
     color: #6b7280;
@@ -149,6 +149,6 @@
     padding-top: 8px;
 }
 
-.amna-hover-id-desc strong {
+.aeo-hover-id-desc strong {
     color: #374151;
 }

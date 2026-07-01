@@ -1,13 +1,14 @@
 <?php
+namespace AdvancedElementorAddon\Pro;
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
+class Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 
     public function get_name() {
-        return 'amna_dynamic_post_carousel';
+        return 'aeo_dynamic_post_carousel';
     }
 
     public function get_title() {
@@ -19,15 +20,15 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
     }
 
     public function get_categories() {
-        return ['amna-core'];
+        return ['aeo-core'];
     }
 
     public function get_style_depends() {
-        return ['amna-core-dynamic-posts'];
+        return ['aeo-core-dynamic-posts'];
     }
 
     public function get_script_depends() {
-        return ['amna-core-widget'];
+        return ['aeo-core-widget'];
     }
 
     protected function register_controls() {
@@ -501,7 +502,7 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
                     'number_position_preset' => 'custom',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-numbers' => 'top: {{SIZE}}{{UNIT}}; bottom: auto;',
+                    '{{WRAPPER}} .aeo-carousel-numbers' => 'top: {{SIZE}}{{UNIT}}; bottom: auto;',
                 ],
             ]
         );
@@ -523,7 +524,7 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
                     'number_position_preset' => 'custom',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-carousel-numbers' => 'left: {{SIZE}}{{UNIT}}; right: auto;',
+                    '{{WRAPPER}} .aeo-carousel-numbers' => 'left: {{SIZE}}{{UNIT}}; right: auto;',
                 ],
             ]
         );
@@ -1146,7 +1147,7 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
                 'label' => 'Content Items',
                 'type' => \Elementor\Controls_Manager::REPEATER,
                 'fields' => $repeater->get_controls(),
-                'title_field' => '<span class="amna-repeater-title-{{{ item_type }}}">{{{ item_type }}}</span>',
+                'title_field' => '<span class="aeo-repeater-title-{{{ item_type }}}">{{{ item_type }}}</span>',
             ]
         );
 
@@ -1158,33 +1159,33 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
         |--------------------------------------------------------------------------
         */
 
-        Amna_Core_Style_Controls::register_card_controls($this);
+        Style_Controls::register_card_controls($this);
 
-        Amna_Core_Style_Controls::register_image_controls($this);
+        Style_Controls::register_image_controls($this);
 
-        Amna_Core_Style_Controls::register_title_controls($this);
+        Style_Controls::register_title_controls($this);
 
-        Amna_Core_Style_Controls::register_excerpt_controls($this);
+        Style_Controls::register_excerpt_controls($this);
 
-        Amna_Core_Style_Controls::register_content_controls($this);
+        Style_Controls::register_content_controls($this);
 		
-		Amna_Core_Style_Controls::register_date_controls($this);
+		Style_Controls::register_date_controls($this);
 
-		Amna_Core_Style_Controls::register_reading_time_controls($this);
+		Style_Controls::register_reading_time_controls($this);
 		
-		Amna_Core_Style_Controls::register_category_controls($this);
+		Style_Controls::register_category_controls($this);
 
-        Amna_Core_Style_Controls::register_meta_controls($this);
+        Style_Controls::register_meta_controls($this);
 
-        Amna_Core_Style_Controls::register_button_controls($this);
+        Style_Controls::register_button_controls($this);
 		
-		Amna_Core_Style_Controls::register_arrow_controls($this);
+		Style_Controls::register_arrow_controls($this);
 
-		Amna_Core_Style_Controls::register_rating_controls($this);
+		Style_Controls::register_rating_controls($this);
 
-		Amna_Core_Style_Controls::register_custom_text_controls($this);
+		Style_Controls::register_custom_text_controls($this);
 
-		Amna_Core_Style_Controls::register_slide_number_style_controls($this);
+		Style_Controls::register_slide_number_style_controls($this);
     }
 
     /*
@@ -1200,8 +1201,8 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 
 
 
-		$paged = isset($_GET['amna_page'])
-		? absint($_GET['amna_page'])
+		$paged = isset($_GET['aeo_page'])
+		? absint($_GET['aeo_page'])
 		: 1;
 
 		$query_args = [
@@ -1317,7 +1318,7 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 		if ($settings['layout_type'] === 'carousel') {
 
 			echo '<div 
-            class="swiper amna-core-swiper 
+            class="swiper aeo-core-swiper 
 			arrow-position-' . esc_attr($settings['arrow_position']) . '
 			arrow-' . esc_attr($settings['arrow_inside_outside']) . '"
 
@@ -1340,7 +1341,7 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 
 		} else {
 
-			echo '<div class="amna-core-grid columns-' . esc_attr($settings['columns']) . '">';
+			echo '<div class="aeo-core-grid columns-' . esc_attr($settings['columns']) . '">';
 		}
 
 		while ($query->have_posts()) {
@@ -1365,7 +1366,7 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 			*/
 
 			$card_style = '';
-			$card_classes = ['amna-core-card'];
+			$card_classes = ['aeo-core-card'];
 
 			$use_featured_bg = !empty($settings['card_use_featured_image_bg']) && ('yes' === $settings['card_use_featured_image_bg'] || true === $settings['card_use_featured_image_bg'] || '1' === $settings['card_use_featured_image_bg']);
 
@@ -1383,11 +1384,11 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 
 			$is_linked = !empty($settings['link_whole_card']) && 'yes' === $settings['link_whole_card'];
 			if ($is_linked) {
-				echo '<div class="amna-core-card-link-wrapper" data-link="' . esc_url(get_permalink()) . '">';
+				echo '<div class="aeo-core-card-link-wrapper" data-link="' . esc_url(get_permalink()) . '">';
 			}
 
 			echo '<div class="' . esc_attr(implode(' ', $card_classes)) . '"' . $card_style . '>';
-			echo '<div class="amna-core-card-overlay"></div>';
+			echo '<div class="aeo-core-card-overlay"></div>';
 
 			$content_open = false;
 			$open_containers_count = 0;
@@ -1430,7 +1431,7 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 					!$content_open
 				) {
 
-					echo '<div class="amna-core-content">';
+					echo '<div class="aeo-core-content">';
 
 					$content_open = true;
 				}
@@ -1542,7 +1543,7 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 							$container_style .= $item_style;
 						}
 
-						echo '<div class="amna-core-container ' . esc_attr($custom_class) . '" style="' . esc_attr($container_style) . '">';
+						echo '<div class="aeo-core-container ' . esc_attr($custom_class) . '" style="' . esc_attr($container_style) . '">';
 						$open_containers_count++;
 					break;
 
@@ -1561,11 +1562,11 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 
 					case 'title':
 
-						echo '<div class="amna-core-title-wrap"' . $style_attr . '>';
+						echo '<div class="aeo-core-title-wrap"' . $style_attr . '>';
 
 						echo $link_start;
 
-						echo '<h3 class="amna-core-title ' . esc_attr($custom_class) . '">';
+						echo '<h3 class="aeo-core-title ' . esc_attr($custom_class) . '">';
 
 						the_title();
 
@@ -1585,17 +1586,17 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 
 					case 'image':
 
-						echo '<div class="amna-core-image-wrap"' . $style_attr . '>';
+						echo '<div class="aeo-core-image-wrap"' . $style_attr . '>';
 
 						echo $link_start;
 
-						echo '<div class="amna-core-image ' . esc_attr($custom_class) . '">';
+						echo '<div class="aeo-core-image ' . esc_attr($custom_class) . '">';
 
 						if (has_post_thumbnail()) {
 							the_post_thumbnail($settings['image_size']);
 						} else {
 							$placeholder_url = \Elementor\Utils::get_placeholder_image_src();
-							echo '<img src="' . esc_url($placeholder_url) . '" alt="' . esc_attr(get_the_title()) . '" class="amna-core-image-placeholder" />';
+							echo '<img src="' . esc_url($placeholder_url) . '" alt="' . esc_attr(get_the_title()) . '" class="aeo-core-image-placeholder" />';
 						}
 
 						echo '</div>';
@@ -1620,18 +1621,18 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 							''
 						);
 
-						echo '<div class="amna-core-excerpt-wrap"' . $style_attr . '>';
+						echo '<div class="aeo-core-excerpt-wrap"' . $style_attr . '>';
 
-						echo '<div class="amna-core-excerpt ' . esc_attr($custom_class) . '">';
+						echo '<div class="aeo-core-excerpt ' . esc_attr($custom_class) . '">';
 
 						echo esc_html($excerpt);
 
 						if (!empty($item['excerpt_more_text'])) {
 							$more_text = esc_html($item['excerpt_more_text']);
 							if (!empty($item['excerpt_more_link']) && 'yes' === $item['excerpt_more_link']) {
-								echo ' <a href="' . esc_url(get_permalink()) . '" class="amna-core-excerpt-more">' . $more_text . '</a>';
+								echo ' <a href="' . esc_url(get_permalink()) . '" class="aeo-core-excerpt-more">' . $more_text . '</a>';
 							} else {
-								echo ' <span class="amna-core-excerpt-more">' . $more_text . '</span>';
+								echo ' <span class="aeo-core-excerpt-more">' . $more_text . '</span>';
 							}
 						}
 
@@ -1643,9 +1644,9 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 
 					case 'content':
 
-						echo '<div class="amna-core-post-content-wrap"' . $style_attr . '>';
+						echo '<div class="aeo-core-post-content-wrap"' . $style_attr . '>';
 
-						echo '<div class="amna-core-post-content ' . esc_attr($custom_class) . '">';
+						echo '<div class="aeo-core-post-content ' . esc_attr($custom_class) . '">';
 
 						the_content();
 
@@ -1663,12 +1664,12 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 
 					case 'date':
 
-						echo '<div class="amna-core-date-wrap"' . $style_attr . '>';
+						echo '<div class="aeo-core-date-wrap"' . $style_attr . '>';
 
-						echo '<div class="amna-core-date ' . esc_attr($custom_class) . '">';
+						echo '<div class="aeo-core-date ' . esc_attr($custom_class) . '">';
 
 						if (!empty($item['date_icon']['value']) && (empty($item['date_icon_position']) || $item['date_icon_position'] === 'left')) {
-							\Elementor\Icons_Manager::render_icon($item['date_icon'], [ 'aria-hidden' => 'true', 'class' => 'amna-date-icon-left' ]);
+							\Elementor\Icons_Manager::render_icon($item['date_icon'], [ 'aria-hidden' => 'true', 'class' => 'aeo-date-icon-left' ]);
 							echo ' ';
 						}
 
@@ -1676,7 +1677,7 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 
 						if (!empty($item['date_icon']['value']) && !empty($item['date_icon_position']) && $item['date_icon_position'] === 'right') {
 							echo ' ';
-							\Elementor\Icons_Manager::render_icon($item['date_icon'], [ 'aria-hidden' => 'true', 'class' => 'amna-date-icon-right' ]);
+							\Elementor\Icons_Manager::render_icon($item['date_icon'], [ 'aria-hidden' => 'true', 'class' => 'aeo-date-icon-right' ]);
 						}
 
 						echo '</div>';
@@ -1693,12 +1694,12 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 
 					case 'reading_time':
 
-						echo '<div class="amna-core-reading-time-wrap"' . $style_attr . '>';
+						echo '<div class="aeo-core-reading-time-wrap"' . $style_attr . '>';
 
-						echo '<div class="amna-core-reading-time ' . esc_attr($custom_class) . '">';
+						echo '<div class="aeo-core-reading-time ' . esc_attr($custom_class) . '">';
 
 						if (!empty($item['reading_time_icon']['value']) && (empty($item['reading_time_icon_position']) || $item['reading_time_icon_position'] === 'left')) {
-							\Elementor\Icons_Manager::render_icon($item['reading_time_icon'], [ 'aria-hidden' => 'true', 'class' => 'amna-reading-time-icon-left' ]);
+							\Elementor\Icons_Manager::render_icon($item['reading_time_icon'], [ 'aria-hidden' => 'true', 'class' => 'aeo-reading-time-icon-left' ]);
 							echo ' ';
 						}
 
@@ -1714,7 +1715,7 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 
 						if (!empty($item['reading_time_icon']['value']) && !empty($item['reading_time_icon_position']) && $item['reading_time_icon_position'] === 'right') {
 							echo ' ';
-							\Elementor\Icons_Manager::render_icon($item['reading_time_icon'], [ 'aria-hidden' => 'true', 'class' => 'amna-reading-time-icon-right' ]);
+							\Elementor\Icons_Manager::render_icon($item['reading_time_icon'], [ 'aria-hidden' => 'true', 'class' => 'aeo-reading-time-icon-right' ]);
 						}
 
 						echo '</div>';
@@ -1739,13 +1740,13 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 
 						if ($terms && !is_wp_error($terms)) {
 
-							echo '<div class="amna-core-category-wrap"' . $style_attr . '>';
+							echo '<div class="aeo-core-category-wrap"' . $style_attr . '>';
 
-							echo '<div class="amna-core-category ' . esc_attr($custom_class) . '">';
+							echo '<div class="aeo-core-category ' . esc_attr($custom_class) . '">';
 
 							foreach ($terms as $index => $term) {
 
-								echo '<span class="amna-core-category-item">';
+								echo '<span class="aeo-core-category-item">';
 
 								if (!empty($item['enable_link'])) {
 
@@ -1763,7 +1764,7 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 
 								if ($index !== array_key_last($terms)) {
 
-									echo '<span class="amna-core-category-separator">, </span>';
+									echo '<span class="aeo-core-category-separator">, </span>';
 								}
 							}
 
@@ -1790,9 +1791,9 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 
 						if ($value) {
 
-							echo '<div class="amna-core-meta-item-wrap"' . $style_attr . '>';
+							echo '<div class="aeo-core-meta-item-wrap"' . $style_attr . '>';
 
-							echo '<div class="amna-core-meta-item ' . esc_attr($custom_class) . '">';
+							echo '<div class="aeo-core-meta-item ' . esc_attr($custom_class) . '">';
 
 							echo esc_html($value);
 
@@ -1819,19 +1820,19 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 
 						if ($rating) {
 
-							echo '<div class="amna-core-rating-wrap"' . $style_attr . '>';
+							echo '<div class="aeo-core-rating-wrap"' . $style_attr . '>';
 
-							echo '<div class="amna-core-rating ' . esc_attr($custom_class) . '">';
+							echo '<div class="aeo-core-rating ' . esc_attr($custom_class) . '">';
 
 							for ($i = 1; $i <= 5; $i++) {
 
 								if ($i <= $rating) {
 
-									echo '<span class="amna-core-star filled">★</span>';
+									echo '<span class="aeo-core-star filled">★</span>';
 
 								} else {
 
-									echo '<span class="amna-core-star empty">★</span>';
+									echo '<span class="aeo-core-star empty">★</span>';
 								}
 							}
 
@@ -1850,9 +1851,9 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 
 					case 'button':
 
-						echo '<div class="amna-core-button-wrap"' . $style_attr . '>';
+						echo '<div class="aeo-core-button-wrap"' . $style_attr . '>';
 
-						echo '<a href="' . get_permalink() . '" class="amna-core-button ' . esc_attr($custom_class) . '">';
+						echo '<a href="' . get_permalink() . '" class="aeo-core-button ' . esc_attr($custom_class) . '">';
 
 						/*
 						|--------------------------------------------------------------------------
@@ -1871,7 +1872,7 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 							);
 						}
 
-						echo '<span class="amna-core-button-text">';
+						echo '<span class="aeo-core-button-text">';
 
 						echo esc_html($item['button_text']);
 
@@ -1908,9 +1909,9 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 
 					case 'custom_text':
 
-						echo '<div class="amna-core-custom-text-wrap"' . $style_attr . '>';
+						echo '<div class="aeo-core-custom-text-wrap"' . $style_attr . '>';
 
-						echo '<div class="amna-core-custom-text ' . esc_attr($custom_class) . '">';
+						echo '<div class="aeo-core-custom-text ' . esc_attr($custom_class) . '">';
 
 						echo wp_kses_post($item['custom_text']);
 
@@ -1964,13 +1965,13 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 					$number_format = !empty($settings['number_format']) ? $settings['number_format'] : 'fraction';
 					$position_preset = !empty($settings['number_position_preset']) ? $settings['number_position_preset'] : 'top-right';
 					
-					echo '<div class="amna-carousel-numbers position-' . esc_attr($position_preset) . '" data-format="' . esc_attr($number_format) . '">';
-					echo '<span class="amna-carousel-number-current">1</span>';
+					echo '<div class="aeo-carousel-numbers position-' . esc_attr($position_preset) . '" data-format="' . esc_attr($number_format) . '">';
+					echo '<span class="aeo-carousel-number-current">1</span>';
 					if ($number_format !== 'current') {
-						echo '<span class="amna-carousel-number-separator">';
+						echo '<span class="aeo-carousel-number-separator">';
 						echo ($number_format === 'dash') ? '-' : '/';
 						echo '</span>';
-						echo '<span class="amna-carousel-number-total">' . str_pad($query->post_count, ($number_format === 'padded' ? 2 : 1), '0', STR_PAD_LEFT) . '</span>';
+						echo '<span class="aeo-carousel-number-total">' . str_pad($query->post_count, ($number_format === 'padded' ? 2 : 1), '0', STR_PAD_LEFT) . '</span>';
 					}
 					echo '</div>';
 				}
@@ -1995,12 +1996,12 @@ class Amna_Core_Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 			!empty($settings['enable_pagination'])
 		) {
 
-			echo '<div class="amna-core-pagination">';
+			echo '<div class="aeo-core-pagination">';
 
 			echo paginate_links([
 
 				'base' => add_query_arg(
-					'amna_page',
+					'aeo_page',
 					'%#%'
 				),
 

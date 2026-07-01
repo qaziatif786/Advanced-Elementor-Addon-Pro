@@ -1,10 +1,11 @@
 <?php
+namespace AdvancedElementorAddon\Pro;
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-class Amna_Core_Style_Controls {
+class Style_Controls {
 
     /*
     |--------------------------------------------------------------------------
@@ -32,7 +33,7 @@ class Amna_Core_Style_Controls {
 					'vertical' => 'Vertical (Stacked)',
 					'horizontal' => 'Horizontal (Side-by-Side)',
 				],
-				'prefix_class' => 'amna-card-dir-',
+				'prefix_class' => 'aeo-card-dir-',
 			]
 		);
 
@@ -55,7 +56,7 @@ class Amna_Core_Style_Controls {
 					'card_layout_direction' => 'horizontal',
 				],
 				'selectors' => [
-					'{{WRAPPER}}.amna-card-dir-horizontal .amna-core-image-wrap' => 'flex: 0 0 {{SIZE}}% !important; width: {{SIZE}}% !important;',
+					'{{WRAPPER}}.aeo-card-dir-horizontal .aeo-core-image-wrap' => 'flex: 0 0 {{SIZE}}% !important; width: {{SIZE}}% !important;',
 				],
 			]
 		);
@@ -81,7 +82,7 @@ class Amna_Core_Style_Controls {
 				],
 
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-grid' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .aeo-core-grid' => 'gap: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .swiper-wrapper' => 'gap: {{SIZE}}{{UNIT}};',
 				],
 			]
@@ -117,7 +118,7 @@ class Amna_Core_Style_Controls {
                 ],
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-card' =>
+                    '{{WRAPPER}} .aeo-core-card' =>
                         'text-align: {{VALUE}};',
                 ],
             ]
@@ -143,7 +144,7 @@ class Amna_Core_Style_Controls {
                 ],
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-card > *' =>
+                    '{{WRAPPER}} .aeo-core-card > *' =>
                         'margin-bottom: {{SIZE}}{{UNIT}};',
                 ],
             ]
@@ -162,7 +163,7 @@ class Amna_Core_Style_Controls {
                 'type' => \Elementor\Controls_Manager::COLOR,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-card' =>
+                    '{{WRAPPER}} .aeo-core-card' =>
                         'background-color: {{VALUE}};',
                 ],
             ]
@@ -181,7 +182,7 @@ class Amna_Core_Style_Controls {
                 'type' => \Elementor\Controls_Manager::COLOR,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-card:hover' =>
+                    '{{WRAPPER}} .aeo-core-card:hover' =>
                         'background-color: {{VALUE}};',
                 ],
             ]
@@ -220,7 +221,7 @@ class Amna_Core_Style_Controls {
                     'card_use_featured_image_bg' => '',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-card' => 'background-image: url("{{URL}}");',
+                    '{{WRAPPER}} .aeo-core-card' => 'background-image: url("{{URL}}");',
                 ],
             ]
         );
@@ -243,7 +244,7 @@ class Amna_Core_Style_Controls {
                     'center bottom' => 'Center Bottom',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-card' => 'background-position: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-card' => 'background-position: {{VALUE}};',
                 ],
             ]
         );
@@ -261,7 +262,7 @@ class Amna_Core_Style_Controls {
                     'repeat-y' => 'Repeat-y',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-card' => 'background-repeat: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-card' => 'background-repeat: {{VALUE}};',
                 ],
             ]
         );
@@ -278,7 +279,7 @@ class Amna_Core_Style_Controls {
                     'contain' => 'Contain',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-card' => 'background-size: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-card' => 'background-size: {{VALUE}};',
                 ],
             ]
         );
@@ -304,7 +305,7 @@ class Amna_Core_Style_Controls {
                 'label' => 'Overlay Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-card-overlay' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-card-overlay' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -315,7 +316,7 @@ class Amna_Core_Style_Controls {
                 'label' => 'Hover Overlay Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-card:hover .amna-core-card-overlay' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-card:hover .aeo-core-card-overlay' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -333,7 +334,7 @@ class Amna_Core_Style_Controls {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-card-overlay' => 'opacity: {{SIZE}};',
+                    '{{WRAPPER}} .aeo-core-card-overlay' => 'opacity: {{SIZE}};',
                 ],
             ]
         );
@@ -351,7 +352,7 @@ class Amna_Core_Style_Controls {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-card:hover .amna-core-card-overlay' => 'opacity: {{SIZE}};',
+                    '{{WRAPPER}} .aeo-core-card:hover .aeo-core-card-overlay' => 'opacity: {{SIZE}};',
                 ],
             ]
         );
@@ -366,7 +367,7 @@ class Amna_Core_Style_Controls {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name' => 'card_border',
-                'selector' => '{{WRAPPER}} .amna-core-card',
+                'selector' => '{{WRAPPER}} .aeo-core-card',
             ]
         );
 
@@ -383,7 +384,7 @@ class Amna_Core_Style_Controls {
                 'type' => \Elementor\Controls_Manager::COLOR,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-card:hover' =>
+                    '{{WRAPPER}} .aeo-core-card:hover' =>
                         'border-color: {{VALUE}};',
                 ],
             ]
@@ -402,7 +403,7 @@ class Amna_Core_Style_Controls {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-content' =>
+                    '{{WRAPPER}} .aeo-core-content' =>
                         'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
@@ -421,7 +422,7 @@ class Amna_Core_Style_Controls {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-card' =>
+                    '{{WRAPPER}} .aeo-core-card' =>
                         'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
@@ -437,7 +438,7 @@ class Amna_Core_Style_Controls {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'card_shadow',
-                'selector' => '{{WRAPPER}} .amna-core-card',
+                'selector' => '{{WRAPPER}} .aeo-core-card',
             ]
         );
 
@@ -460,7 +461,7 @@ class Amna_Core_Style_Controls {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'card_hover_shadow',
-                'selector' => '{{WRAPPER}} .amna-core-card:hover',
+                'selector' => '{{WRAPPER}} .aeo-core-card:hover',
             ]
         );
 
@@ -488,7 +489,7 @@ class Amna_Core_Style_Controls {
                 ],
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-card:hover' =>
+                    '{{WRAPPER}} .aeo-core-card:hover' =>
                         'transform: translateY({{SIZE}}px);',
                 ],
             ]
@@ -514,7 +515,7 @@ class Amna_Core_Style_Controls {
                 ],
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-card' =>
+                    '{{WRAPPER}} .aeo-core-card' =>
                         'transition-duration: {{SIZE}}ms;',
                 ],
             ]
@@ -559,8 +560,8 @@ class Amna_Core_Style_Controls {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-image' => 'text-align: {{VALUE}};',
-                    '{{WRAPPER}} .amna-core-image img' => 'display: inline-block;',
+                    '{{WRAPPER}} .aeo-core-image' => 'text-align: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-image img' => 'display: inline-block;',
                 ],
             ]
         );
@@ -574,7 +575,7 @@ class Amna_Core_Style_Controls {
                 'size_units' => ['px', '%'],
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-image img' =>
+                    '{{WRAPPER}} .aeo-core-image img' =>
                         'width: {{SIZE}}{{UNIT}};',
                 ],
             ]
@@ -589,7 +590,7 @@ class Amna_Core_Style_Controls {
                 'size_units' => ['px'],
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-image img' =>
+                    '{{WRAPPER}} .aeo-core-image img' =>
                         'height: {{SIZE}}{{UNIT}};',
                 ],
             ]
@@ -609,7 +610,7 @@ class Amna_Core_Style_Controls {
                 ],
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-image img' =>
+                    '{{WRAPPER}} .aeo-core-image img' =>
                         'object-fit: {{VALUE}};',
                 ],
             ]
@@ -622,7 +623,7 @@ class Amna_Core_Style_Controls {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-image' =>
+                    '{{WRAPPER}} .aeo-core-image' =>
                         'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
@@ -635,7 +636,7 @@ class Amna_Core_Style_Controls {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-image img' =>
+                    '{{WRAPPER}} .aeo-core-image img' =>
                         'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
@@ -645,7 +646,7 @@ class Amna_Core_Style_Controls {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'image_shadow',
-                'selector' => '{{WRAPPER}} .amna-core-image img',
+                'selector' => '{{WRAPPER}} .aeo-core-image img',
             ]
         );
 
@@ -670,7 +671,7 @@ class Amna_Core_Style_Controls {
                 ],
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-card:hover .amna-core-image img' =>
+                    '{{WRAPPER}} .aeo-core-card:hover .aeo-core-image img' =>
                         'transform: scale({{SIZE}});',
                 ],
             ]
@@ -696,7 +697,7 @@ class Amna_Core_Style_Controls {
                 ],
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-image img' =>
+                    '{{WRAPPER}} .aeo-core-image img' =>
                         'transition-duration: {{SIZE}}ms;',
                 ],
             ]
@@ -723,7 +724,7 @@ class Amna_Core_Style_Controls {
 				],
 
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-image' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .aeo-core-image' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -777,7 +778,7 @@ class Amna_Core_Style_Controls {
                 'type' => \Elementor\Controls_Manager::COLOR,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-title' =>
+                    '{{WRAPPER}} .aeo-core-title' =>
                         'color: {{VALUE}};',
                 ],
             ]
@@ -790,7 +791,7 @@ class Amna_Core_Style_Controls {
                 'type' => \Elementor\Controls_Manager::COLOR,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-title:hover' =>
+                    '{{WRAPPER}} .aeo-core-title:hover' =>
                         'color: {{VALUE}};',
                 ],
             ]
@@ -800,7 +801,7 @@ class Amna_Core_Style_Controls {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'title_typography',
-                'selector' => '{{WRAPPER}} .amna-core-title',
+                'selector' => '{{WRAPPER}} .aeo-core-title',
             ]
         );
 		
@@ -825,7 +826,7 @@ class Amna_Core_Style_Controls {
 				],
 
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-title' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .aeo-core-title' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -856,7 +857,7 @@ class Amna_Core_Style_Controls {
                 'type' => \Elementor\Controls_Manager::COLOR,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-excerpt' =>
+                    '{{WRAPPER}} .aeo-core-excerpt' =>
                         'color: {{VALUE}};',
                 ],
             ]
@@ -869,7 +870,7 @@ class Amna_Core_Style_Controls {
                 'type' => \Elementor\Controls_Manager::COLOR,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-excerpt:hover' =>
+                    '{{WRAPPER}} .aeo-core-excerpt:hover' =>
                         'color: {{VALUE}};',
                 ],
             ]
@@ -879,7 +880,7 @@ class Amna_Core_Style_Controls {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'excerpt_typography',
-                'selector' => '{{WRAPPER}} .amna-core-excerpt',
+                'selector' => '{{WRAPPER}} .aeo-core-excerpt',
             ]
         );
 		
@@ -906,7 +907,7 @@ class Amna_Core_Style_Controls {
 
 				'selectors' => [
 
-					'{{WRAPPER}} .amna-core-excerpt' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .aeo-core-excerpt' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -938,7 +939,7 @@ class Amna_Core_Style_Controls {
                 'type' => \Elementor\Controls_Manager::COLOR,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-post-content' =>
+                    '{{WRAPPER}} .aeo-core-post-content' =>
                         'color: {{VALUE}};',
                 ],
             ]
@@ -951,7 +952,7 @@ class Amna_Core_Style_Controls {
                 'type' => \Elementor\Controls_Manager::COLOR,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-post-content:hover' =>
+                    '{{WRAPPER}} .aeo-core-post-content:hover' =>
                         'color: {{VALUE}};',
                 ],
             ]
@@ -961,7 +962,7 @@ class Amna_Core_Style_Controls {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'content_typography',
-                'selector' => '{{WRAPPER}} .amna-core-post-content',
+                'selector' => '{{WRAPPER}} .aeo-core-post-content',
             ]
         );
 		
@@ -978,7 +979,7 @@ class Amna_Core_Style_Controls {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-post-content' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .aeo-core-post-content' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -1009,7 +1010,7 @@ class Amna_Core_Style_Controls {
                 'type' => \Elementor\Controls_Manager::COLOR,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-meta-item' =>
+                    '{{WRAPPER}} .aeo-core-meta-item' =>
                         'color: {{VALUE}};',
                 ],
             ]
@@ -1022,7 +1023,7 @@ class Amna_Core_Style_Controls {
                 'type' => \Elementor\Controls_Manager::COLOR,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-meta-item:hover' =>
+                    '{{WRAPPER}} .aeo-core-meta-item:hover' =>
                         'color: {{VALUE}};',
                 ],
             ]
@@ -1032,7 +1033,7 @@ class Amna_Core_Style_Controls {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'meta_typography',
-                'selector' => '{{WRAPPER}} .amna-core-meta-item',
+                'selector' => '{{WRAPPER}} .aeo-core-meta-item',
             ]
         );
 		
@@ -1058,7 +1059,7 @@ class Amna_Core_Style_Controls {
 				],
 
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-meta-item' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .aeo-core-meta-item' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -1087,7 +1088,7 @@ class Amna_Core_Style_Controls {
 			\Elementor\Group_Control_Typography::get_type(),
 			[
 				'name' => 'date_typography',
-				'selector' => '{{WRAPPER}} .amna-core-date',
+				'selector' => '{{WRAPPER}} .aeo-core-date',
 			]
 		);
 
@@ -1098,7 +1099,7 @@ class Amna_Core_Style_Controls {
 				'type' => \Elementor\Controls_Manager::COLOR,
 
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-date' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .aeo-core-date' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -1110,7 +1111,7 @@ class Amna_Core_Style_Controls {
 				'type' => \Elementor\Controls_Manager::COLOR,
 
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-date:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .aeo-core-date:hover' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -1131,7 +1132,7 @@ class Amna_Core_Style_Controls {
 				],
 
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-date' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .aeo-core-date' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -1153,7 +1154,7 @@ class Amna_Core_Style_Controls {
 			\Elementor\Group_Control_Typography::get_type(),
 			[
 				'name' => 'reading_time_typography',
-				'selector' => '{{WRAPPER}} .amna-core-reading-time',
+				'selector' => '{{WRAPPER}} .aeo-core-reading-time',
 			]
 		);
 
@@ -1164,7 +1165,7 @@ class Amna_Core_Style_Controls {
 				'type' => \Elementor\Controls_Manager::COLOR,
 
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-reading-time' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .aeo-core-reading-time' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -1176,7 +1177,7 @@ class Amna_Core_Style_Controls {
 				'type' => \Elementor\Controls_Manager::COLOR,
 
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-reading-time:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .aeo-core-reading-time:hover' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -1197,7 +1198,7 @@ class Amna_Core_Style_Controls {
 				],
 
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-reading-time' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .aeo-core-reading-time' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -1237,7 +1238,7 @@ public static function register_category_controls($widget) {
 					'inline' => 'Inline (Text)',
 					'badge' => 'Badge (Pill)',
 				],
-				'prefix_class' => 'amna-category-style-',
+				'prefix_class' => 'aeo-category-style-',
 			]
 		);
 
@@ -1254,8 +1255,8 @@ public static function register_category_controls($widget) {
 				'type' => \Elementor\Controls_Manager::COLOR,
 
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-category-item' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .amna-core-category-item a' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .aeo-core-category-item' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .aeo-core-category-item a' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -1273,8 +1274,8 @@ public static function register_category_controls($widget) {
 				'type' => \Elementor\Controls_Manager::COLOR,
 
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-category-item:hover' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .amna-core-category-item:hover a' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .aeo-core-category-item:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .aeo-core-category-item:hover a' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -1292,7 +1293,7 @@ public static function register_category_controls($widget) {
 				'type' => \Elementor\Controls_Manager::COLOR,
 
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-category-item' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .aeo-core-category-item' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -1310,7 +1311,7 @@ public static function register_category_controls($widget) {
 				'type' => \Elementor\Controls_Manager::COLOR,
 
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-category-item:hover' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .aeo-core-category-item:hover' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -1325,7 +1326,7 @@ public static function register_category_controls($widget) {
 			\Elementor\Group_Control_Typography::get_type(),
 			[
 				'name' => 'category_typography',
-				'selector' => '{{WRAPPER}} .amna-core-category-item',
+				'selector' => '{{WRAPPER}} .aeo-core-category-item',
 			]
 		);
 
@@ -1339,7 +1340,7 @@ public static function register_category_controls($widget) {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name' => 'category_border',
-				'selector' => '{{WRAPPER}} .amna-core-category-item',
+				'selector' => '{{WRAPPER}} .aeo-core-category-item',
 			]
 		);
 
@@ -1356,7 +1357,7 @@ public static function register_category_controls($widget) {
 				'type' => \Elementor\Controls_Manager::COLOR,
 
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-category-item:hover' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}} .aeo-core-category-item:hover' => 'border-color: {{VALUE}};',
 				],
 			]
 		);
@@ -1374,7 +1375,7 @@ public static function register_category_controls($widget) {
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-category-item' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .aeo-core-category-item' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -1392,7 +1393,7 @@ public static function register_category_controls($widget) {
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-category-item' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .aeo-core-category-item' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -1419,7 +1420,7 @@ public static function register_category_controls($widget) {
 				],
 
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-category' =>
+					'{{WRAPPER}} .aeo-core-category' =>
 						'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
@@ -1451,7 +1452,7 @@ public static function register_category_controls($widget) {
                 'type' => \Elementor\Controls_Manager::COLOR,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-custom-text' =>
+                    '{{WRAPPER}} .aeo-core-custom-text' =>
                         'color: {{VALUE}};',
                 ],
             ]
@@ -1464,7 +1465,7 @@ public static function register_category_controls($widget) {
                 'type' => \Elementor\Controls_Manager::COLOR,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-custom-text:hover' =>
+                    '{{WRAPPER}} .aeo-core-custom-text:hover' =>
                         'color: {{VALUE}};',
                 ],
             ]
@@ -1474,7 +1475,7 @@ public static function register_category_controls($widget) {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'custom_text_typography',
-                'selector' => '{{WRAPPER}} .amna-core-custom-text',
+                'selector' => '{{WRAPPER}} .aeo-core-custom-text',
             ]
         );
 
@@ -1504,7 +1505,7 @@ public static function register_category_controls($widget) {
                 'type' => \Elementor\Controls_Manager::COLOR,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-button' =>
+                    '{{WRAPPER}} .aeo-core-button' =>
                         'color: {{VALUE}};',
                 ],
             ]
@@ -1517,7 +1518,7 @@ public static function register_category_controls($widget) {
                 'type' => \Elementor\Controls_Manager::COLOR,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-button:hover' =>
+                    '{{WRAPPER}} .aeo-core-button:hover' =>
                         'color: {{VALUE}};',
                 ],
             ]
@@ -1536,7 +1537,7 @@ public static function register_category_controls($widget) {
                 'type' => \Elementor\Controls_Manager::COLOR,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-button svg, {{WRAPPER}} .amna-core-button svg' =>
+                    '{{WRAPPER}} .aeo-core-button svg, {{WRAPPER}} .aeo-core-button svg' =>
                         'color: {{VALUE}};
 						fill: {{VALUE}};',
                 ],
@@ -1556,7 +1557,7 @@ public static function register_category_controls($widget) {
                 'type' => \Elementor\Controls_Manager::COLOR,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-button:hover svg, {{WRAPPER}} .amna-core-button:hover svg' =>
+                    '{{WRAPPER}} .aeo-core-button:hover svg, {{WRAPPER}} .aeo-core-button:hover svg' =>
                         'color: {{VALUE}};
 						fill: {{VALUE}};',
                 ],
@@ -1570,7 +1571,7 @@ public static function register_category_controls($widget) {
                 'type' => \Elementor\Controls_Manager::COLOR,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-button' =>
+                    '{{WRAPPER}} .aeo-core-button' =>
                         'background-color: {{VALUE}};',
                 ],
             ]
@@ -1583,7 +1584,7 @@ public static function register_category_controls($widget) {
                 'type' => \Elementor\Controls_Manager::COLOR,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-button:hover' =>
+                    '{{WRAPPER}} .aeo-core-button:hover' =>
                         'background-color: {{VALUE}};',
                 ],
             ]
@@ -1596,7 +1597,7 @@ public static function register_category_controls($widget) {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-button' =>
+                    '{{WRAPPER}} .aeo-core-button' =>
                         'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
@@ -1609,7 +1610,7 @@ public static function register_category_controls($widget) {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
 
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-button' =>
+                    '{{WRAPPER}} .aeo-core-button' =>
                         'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
@@ -1619,7 +1620,7 @@ public static function register_category_controls($widget) {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'button_typography',
-                'selector' => '{{WRAPPER}} .amna-core-button',
+                'selector' => '{{WRAPPER}} .aeo-core-button',
             ]
         );
 
@@ -1627,7 +1628,7 @@ public static function register_category_controls($widget) {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name' => 'button_border',
-                'selector' => '{{WRAPPER}} .amna-core-button',
+                'selector' => '{{WRAPPER}} .aeo-core-button',
             ]
         );
 
@@ -1635,7 +1636,7 @@ public static function register_category_controls($widget) {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'button_shadow',
-                'selector' => '{{WRAPPER}} .amna-core-button',
+                'selector' => '{{WRAPPER}} .aeo-core-button',
             ]
         );
 
@@ -1658,7 +1659,7 @@ public static function register_category_controls($widget) {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'button_hover_shadow',
-                'selector' => '{{WRAPPER}} .amna-core-button:hover',
+                'selector' => '{{WRAPPER}} .aeo-core-button:hover',
             ]
         );
 
@@ -1708,8 +1709,8 @@ public static function register_category_controls($widget) {
 
 				'selectors' => [
 
-					'{{WRAPPER}} .amna-core-swiper' => '
-						--amna-arrow-size: {{SIZE}}{{UNIT}};
+					'{{WRAPPER}} .aeo-core-swiper' => '
+						--aeo-arrow-size: {{SIZE}}{{UNIT}};
 					',
 
 					'{{WRAPPER}} .swiper-button-prev:after,
@@ -1773,8 +1774,8 @@ public static function register_category_controls($widget) {
 				'size_units' => ['px', '%'],
 
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-swiper' => '
-						--amna-arrow-radius:
+					'{{WRAPPER}} .aeo-core-swiper' => '
+						--aeo-arrow-radius:
 						{{TOP}}{{UNIT}}
 						{{RIGHT}}{{UNIT}}
 						{{BOTTOM}}{{UNIT}}
@@ -1815,8 +1816,8 @@ public static function register_category_controls($widget) {
 
 				'selectors' => [
 
-					'{{WRAPPER}} .amna-core-swiper' => '
-						--amna-arrow-horizontal: {{SIZE}}{{UNIT}};
+					'{{WRAPPER}} .aeo-core-swiper' => '
+						--aeo-arrow-horizontal: {{SIZE}}{{UNIT}};
 					',
 				],
 			]
@@ -1845,8 +1846,8 @@ public static function register_category_controls($widget) {
 
 				'selectors' => [
 
-					'{{WRAPPER}} .amna-core-swiper' => '
-						--amna-arrow-vertical: {{SIZE}}{{UNIT}};
+					'{{WRAPPER}} .aeo-core-swiper' => '
+						--aeo-arrow-vertical: {{SIZE}}{{UNIT}};
 					',
 				],
 			]
@@ -2316,7 +2317,7 @@ public static function register_category_controls($widget) {
 			\Elementor\Group_Control_Typography::get_type(),
 			[
 				'name' => 'load_more_typography',
-				'selector' => '{{WRAPPER}} .amna-core-load-more-btn',
+				'selector' => '{{WRAPPER}} .aeo-core-load-more-btn',
 			]
 		);
 
@@ -2335,7 +2336,7 @@ public static function register_category_controls($widget) {
 				'label' => 'Text Color',
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-load-more-btn' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .aeo-core-load-more-btn' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -2346,7 +2347,7 @@ public static function register_category_controls($widget) {
 				'label' => 'Background Color',
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-load-more-btn' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .aeo-core-load-more-btn' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -2366,7 +2367,7 @@ public static function register_category_controls($widget) {
 				'label' => 'Text Color',
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-load-more-btn:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .aeo-core-load-more-btn:hover' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -2377,7 +2378,7 @@ public static function register_category_controls($widget) {
 				'label' => 'Background Color',
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-load-more-btn:hover' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .aeo-core-load-more-btn:hover' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -2388,7 +2389,7 @@ public static function register_category_controls($widget) {
 				'label' => 'Border Color',
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-load-more-btn:hover' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}} .aeo-core-load-more-btn:hover' => 'border-color: {{VALUE}};',
 				],
 			]
 		);
@@ -2401,7 +2402,7 @@ public static function register_category_controls($widget) {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name' => 'load_more_border',
-				'selector' => '{{WRAPPER}} .amna-core-load-more-btn',
+				'selector' => '{{WRAPPER}} .aeo-core-load-more-btn',
 				'separator' => 'before',
 			]
 		);
@@ -2413,7 +2414,7 @@ public static function register_category_controls($widget) {
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => ['px', '%'],
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-load-more-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .aeo-core-load-more-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -2425,7 +2426,7 @@ public static function register_category_controls($widget) {
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => ['px', 'em', '%'],
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-load-more-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .aeo-core-load-more-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -2437,7 +2438,7 @@ public static function register_category_controls($widget) {
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => ['px', 'em', '%'],
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-load-more-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .aeo-core-load-more-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -2446,7 +2447,7 @@ public static function register_category_controls($widget) {
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			[
 				'name' => 'load_more_shadow',
-				'selector' => '{{WRAPPER}} .amna-core-load-more-btn',
+				'selector' => '{{WRAPPER}} .aeo-core-load-more-btn',
 			]
 		);
 
@@ -2483,7 +2484,7 @@ public static function register_category_controls($widget) {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-rating-wrap' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .aeo-core-rating-wrap' => 'text-align: {{VALUE}};',
 				],
 			]
 		);
@@ -2495,7 +2496,7 @@ public static function register_category_controls($widget) {
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'default' => '#ffcc00',
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-rating .star-filled, {{WRAPPER}} .amna-core-rating .filled' => 'color: {{VALUE}} !important;',
+					'{{WRAPPER}} .aeo-core-rating .star-filled, {{WRAPPER}} .aeo-core-rating .filled' => 'color: {{VALUE}} !important;',
 				],
 			]
 		);
@@ -2507,7 +2508,7 @@ public static function register_category_controls($widget) {
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'default' => '#cccccc',
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-rating .star-empty, {{WRAPPER}} .amna-core-rating .empty' => 'color: {{VALUE}} !important;',
+					'{{WRAPPER}} .aeo-core-rating .star-empty, {{WRAPPER}} .aeo-core-rating .empty' => 'color: {{VALUE}} !important;',
 				],
 			]
 		);
@@ -2524,7 +2525,7 @@ public static function register_category_controls($widget) {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-rating' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .aeo-core-rating' => 'font-size: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -2541,7 +2542,7 @@ public static function register_category_controls($widget) {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-rating' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .aeo-core-rating' => 'gap: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -2553,7 +2554,7 @@ public static function register_category_controls($widget) {
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => ['px', 'em', '%'],
 				'selectors' => [
-					'{{WRAPPER}} .amna-core-rating-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .aeo-core-rating-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -2578,7 +2579,7 @@ public static function register_category_controls($widget) {
 			\Elementor\Group_Control_Typography::get_type(),
 			[
 				'name' => 'numbers_typography',
-				'selector' => '{{WRAPPER}} .amna-carousel-numbers',
+				'selector' => '{{WRAPPER}} .aeo-carousel-numbers',
 			]
 		);
 
@@ -2588,7 +2589,7 @@ public static function register_category_controls($widget) {
 				'label' => 'Text Color',
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .amna-carousel-numbers' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .aeo-carousel-numbers' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -2599,7 +2600,7 @@ public static function register_category_controls($widget) {
 				'label' => 'Background Color',
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .amna-carousel-numbers' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .aeo-carousel-numbers' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -2611,7 +2612,7 @@ public static function register_category_controls($widget) {
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => ['px', 'em', '%'],
 				'selectors' => [
-					'{{WRAPPER}} .amna-carousel-numbers' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .aeo-carousel-numbers' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -2620,7 +2621,7 @@ public static function register_category_controls($widget) {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name' => 'numbers_border',
-				'selector' => '{{WRAPPER}} .amna-carousel-numbers',
+				'selector' => '{{WRAPPER}} .aeo-carousel-numbers',
 			]
 		);
 
@@ -2631,7 +2632,7 @@ public static function register_category_controls($widget) {
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => ['px', '%'],
 				'selectors' => [
-					'{{WRAPPER}} .amna-carousel-numbers' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .aeo-carousel-numbers' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -2648,7 +2649,7 @@ public static function register_category_controls($widget) {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .amna-carousel-numbers' => 'width: {{SIZE}}px; text-align: center; justify-content: center;',
+					'{{WRAPPER}} .aeo-carousel-numbers' => 'width: {{SIZE}}px; text-align: center; justify-content: center;',
 				],
 			]
 		);
@@ -2665,7 +2666,7 @@ public static function register_category_controls($widget) {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .amna-carousel-numbers' => 'height: {{SIZE}}px; line-height: {{SIZE}}px; display: inline-flex; align-items: center;',
+					'{{WRAPPER}} .aeo-carousel-numbers' => 'height: {{SIZE}}px; line-height: {{SIZE}}px; display: inline-flex; align-items: center;',
 				],
 			]
 		);
@@ -2674,7 +2675,7 @@ public static function register_category_controls($widget) {
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			[
 				'name' => 'numbers_box_shadow',
-				'selector' => '{{WRAPPER}} .amna-carousel-numbers',
+				'selector' => '{{WRAPPER}} .aeo-carousel-numbers',
 			]
 		);
 

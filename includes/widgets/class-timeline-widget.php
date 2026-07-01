@@ -1,13 +1,14 @@
 <?php
+namespace AdvancedElementorAddon\Pro;
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
+class Timeline_Widget extends \Elementor\Widget_Base {
 
     public function get_name() {
-        return 'amna_timeline';
+        return 'aeo_timeline';
     }
 
     public function get_title() {
@@ -19,15 +20,15 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
     }
 
     public function get_categories() {
-        return ['amna-core'];
+        return ['aeo-core'];
     }
 
     public function get_style_depends() {
-        return ['amna-core-timeline'];
+        return ['aeo-core-timeline'];
     }
 
     public function get_script_depends() {
-        return ['amna-core-timeline'];
+        return ['aeo-core-timeline'];
     }
 
     protected function register_controls() {
@@ -76,7 +77,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                     'size' => 80,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-item' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-item' => 'margin-bottom: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -206,7 +207,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#FF0000',
                 'selectors' => [
-                    '{{WRAPPER}} {{CURRENT_ITEM}} .amna-core-timeline-badge' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} {{CURRENT_ITEM}} .aeo-core-timeline-badge' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
                     'badge_color_type' => 'custom',
@@ -221,7 +222,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#FF0000',
                 'selectors' => [
-                    '{{WRAPPER}} {{CURRENT_ITEM}} .amna-core-timeline-badge' => 'border-color: {{VALUE}};',
+                    '{{WRAPPER}} {{CURRENT_ITEM}} .aeo-core-timeline-badge' => 'border-color: {{VALUE}};',
                 ],
                 'condition' => [
                     'badge_color_type' => 'custom',
@@ -329,7 +330,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'label' => 'Box Background Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} {{CURRENT_ITEM}} .amna-core-timeline-card' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} {{CURRENT_ITEM}} .aeo-core-timeline-card' => 'background-color: {{VALUE}};',
                 ],
                 'condition' => [
                     'override_box_styles' => 'yes',
@@ -344,7 +345,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} {{CURRENT_ITEM}} .amna-core-timeline-card' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} {{CURRENT_ITEM}} .aeo-core-timeline-card' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
                 'condition' => [
                     'override_box_styles' => 'yes',
@@ -359,7 +360,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} {{CURRENT_ITEM}} .amna-core-timeline-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} {{CURRENT_ITEM}} .aeo-core-timeline-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
                 'condition' => [
                     'override_box_styles' => 'yes',
@@ -373,7 +374,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'label' => 'Title Color Override',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} {{CURRENT_ITEM}} .amna-core-timeline-title, {{WRAPPER}} {{CURRENT_ITEM}} .amna-core-timeline-title a, {{WRAPPER}} {{CURRENT_ITEM}} .amna-core-timeline-title *' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} {{CURRENT_ITEM}} .aeo-core-timeline-title, {{WRAPPER}} {{CURRENT_ITEM}} .aeo-core-timeline-title a, {{WRAPPER}} {{CURRENT_ITEM}} .aeo-core-timeline-title *' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
                     'override_box_styles' => 'yes',
@@ -387,7 +388,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'label' => 'Description Color Override',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} {{CURRENT_ITEM}} .amna-core-timeline-desc, {{WRAPPER}} {{CURRENT_ITEM}} .amna-core-timeline-desc *, {{WRAPPER}} {{CURRENT_ITEM}} .amna-core-timeline-desc p' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} {{CURRENT_ITEM}} .aeo-core-timeline-desc, {{WRAPPER}} {{CURRENT_ITEM}} .aeo-core-timeline-desc *, {{WRAPPER}} {{CURRENT_ITEM}} .aeo-core-timeline-desc p' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
                     'override_box_styles' => 'yes',
@@ -488,7 +489,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '',
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-container' => 'background: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-container' => 'background: {{VALUE}};',
                 ],
                 'condition' => [
                     'container_bg_type' => 'solid',
@@ -503,7 +504,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '',
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-container' => '--grad-start: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-container' => '--grad-start: {{VALUE}};',
                 ],
                 'condition' => [
                     'container_bg_type' => 'gradient',
@@ -518,7 +519,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '',
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-container' => '--grad-end: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-container' => '--grad-end: {{VALUE}};',
                 ],
                 'condition' => [
                     'container_bg_type' => 'gradient',
@@ -533,7 +534,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-container' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-container' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -585,9 +586,9 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                     'size' => 2,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-line-wrapper' => 'width: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .amna-core-timeline-line-bg' => 'border-left-width: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .amna-core-timeline-line-progress' => 'border-left-width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-line-wrapper' => 'width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-line-bg' => 'border-left-width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-line-progress' => 'border-left-width: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -599,7 +600,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#e0e0e0',
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-line-bg' => 'border-left-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-line-bg' => 'border-left-color: {{VALUE}};',
                 ],
             ]
         );
@@ -611,7 +612,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#0073aa',
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-line-progress' => 'border-left-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-line-progress' => 'border-left-color: {{VALUE}};',
                 ],
             ]
         );
@@ -623,7 +624,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => 'rgba(0,115,170,0.3)',
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-line-progress' => 'filter: drop-shadow(0 0 8px {{VALUE}});',
+                    '{{WRAPPER}} .aeo-core-timeline-line-progress' => 'filter: drop-shadow(0 0 8px {{VALUE}});',
                 ],
             ]
         );
@@ -634,7 +635,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'label' => 'Node Background Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-node-inner' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-node-inner' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -645,7 +646,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'label' => 'Node Border Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-node-inner' => 'border-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-node-inner' => 'border-color: {{VALUE}};',
                 ],
             ]
         );
@@ -656,7 +657,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'label' => 'Node Text Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-node-inner' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-node-inner' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -667,7 +668,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'label' => 'Node Active Background Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-item.is-active .amna-core-timeline-node-inner' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-item.is-active .aeo-core-timeline-node-inner' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -678,7 +679,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'label' => 'Node Active Border Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-item.is-active .amna-core-timeline-node-inner' => 'border-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-item.is-active .aeo-core-timeline-node-inner' => 'border-color: {{VALUE}};',
                 ],
             ]
         );
@@ -689,7 +690,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'label' => 'Node Active Text Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-item.is-active .amna-core-timeline-node-inner' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-item.is-active .aeo-core-timeline-node-inner' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -712,8 +713,8 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                     'size' => 50,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-node' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .amna-core-timeline-node-inner' => 'line-height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-node' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-node-inner' => 'line-height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -725,7 +726,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-node-inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-node-inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -745,7 +746,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                     'isLinked' => true,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-node-inner' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-node-inner' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -755,7 +756,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
             [
                 'name' => 'node_border',
                 'label' => 'Node Border',
-                'selector' => '{{WRAPPER}} .amna-core-timeline-node-inner',
+                'selector' => '{{WRAPPER}} .aeo-core-timeline-node-inner',
             ]
         );
 
@@ -764,7 +765,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
             [
                 'name' => 'node_box_shadow',
                 'label' => 'Node Box Shadow',
-                'selector' => '{{WRAPPER}} .amna-core-timeline-node-inner',
+                'selector' => '{{WRAPPER}} .aeo-core-timeline-node-inner',
             ]
         );
 
@@ -773,7 +774,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
             [
                 'name' => 'node_active_box_shadow',
                 'label' => 'Node Active Box Shadow',
-                'selector' => '{{WRAPPER}} .amna-core-timeline-item.is-active .amna-core-timeline-node-inner',
+                'selector' => '{{WRAPPER}} .aeo-core-timeline-item.is-active .aeo-core-timeline-node-inner',
             ]
         );
         
@@ -820,7 +821,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#ffffff',
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-card' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-card' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -843,7 +844,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-card' => 'max-width: {{SIZE}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .aeo-core-timeline-card' => 'max-width: {{SIZE}}{{UNIT}} !important;',
                 ],
             ]
         );
@@ -863,7 +864,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                     'isLinked' => true,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-card' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-card' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -873,7 +874,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
             [
                 'name' => 'card_border',
                 'label' => 'Card Border',
-                'selector' => '{{WRAPPER}} .amna-core-timeline-card',
+                'selector' => '{{WRAPPER}} .aeo-core-timeline-card',
             ]
         );
 
@@ -892,7 +893,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                     'isLinked' => true,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -902,7 +903,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
             [
                 'name' => 'card_box_shadow',
                 'label' => 'Card Box Shadow',
-                'selector' => '{{WRAPPER}} .amna-core-timeline-card',
+                'selector' => '{{WRAPPER}} .aeo-core-timeline-card',
             ]
         );
 
@@ -929,7 +930,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#222222',
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-title, {{WRAPPER}} .amna-core-timeline-title a, {{WRAPPER}} .amna-core-timeline-title *' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-title, {{WRAPPER}} .aeo-core-timeline-title a, {{WRAPPER}} .aeo-core-timeline-title *' => 'color: {{VALUE}};',
                 ],
                 'separator' => 'before',
             ]
@@ -940,7 +941,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
             [
                 'name' => 'title_typography',
                 'label' => 'Title Typography',
-                'selector' => '{{WRAPPER}} .amna-core-timeline-title',
+                'selector' => '{{WRAPPER}} .aeo-core-timeline-title',
             ]
         );
 
@@ -951,7 +952,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#555555',
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-desc, {{WRAPPER}} .amna-core-timeline-desc *, {{WRAPPER}} .amna-core-timeline-desc p' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-desc, {{WRAPPER}} .aeo-core-timeline-desc *, {{WRAPPER}} .aeo-core-timeline-desc p' => 'color: {{VALUE}};',
                 ],
                 'separator' => 'before',
             ]
@@ -962,7 +963,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
             [
                 'name' => 'desc_typography',
                 'label' => 'Description Typography',
-                'selector' => '{{WRAPPER}} .amna-core-timeline-desc',
+                'selector' => '{{WRAPPER}} .aeo-core-timeline-desc',
             ]
         );
 
@@ -987,7 +988,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'label' => 'Text Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-badge' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-badge' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -998,7 +999,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'label' => 'Border Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-badge' => 'border-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-badge' => 'border-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1009,7 +1010,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'label' => 'Background Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-badge' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-badge' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1019,7 +1020,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
             [
                 'name' => 'badge_typography',
                 'label' => 'Typography',
-                'selector' => '{{WRAPPER}} .amna-core-timeline-badge',
+                'selector' => '{{WRAPPER}} .aeo-core-timeline-badge',
             ]
         );
 
@@ -1030,7 +1031,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-badge' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-badge' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1042,7 +1043,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-badge' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-badge' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1061,7 +1062,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-badge' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-badge' => 'margin-bottom: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -1089,7 +1090,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
             [
                 'name' => 'button_typography',
                 'label' => 'Button Typography',
-                'selector' => '{{WRAPPER}} .amna-core-timeline-readmore',
+                'selector' => '{{WRAPPER}} .aeo-core-timeline-readmore',
             ]
         );
 
@@ -1109,7 +1110,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#ffffff',
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-readmore' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-readmore' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -1121,7 +1122,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#0073aa',
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-readmore' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-readmore' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1141,7 +1142,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                     'isLinked' => false,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-readmore' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-readmore' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1161,7 +1162,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                     'isLinked' => true,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-readmore' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-readmore' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1171,7 +1172,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
             [
                 'name' => 'button_border',
                 'label' => 'Border',
-                'selector' => '{{WRAPPER}} .amna-core-timeline-readmore',
+                'selector' => '{{WRAPPER}} .aeo-core-timeline-readmore',
             ]
         );
 
@@ -1191,7 +1192,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#ffffff',
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-readmore:hover' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-readmore:hover' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -1203,7 +1204,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#005177',
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-readmore:hover' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-readmore:hover' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1214,7 +1215,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'label' => 'Border Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-readmore:hover' => 'border-color: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-core-timeline-readmore:hover' => 'border-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1250,7 +1251,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                     '%'  => ['min' => 10, 'max' => 100],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-layout-left .amna-core-timeline-img-card' => 'width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-layout-left .aeo-core-timeline-img-card' => 'width: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -1265,7 +1266,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                     'px' => ['min' => 50, 'max' => 600],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-layout-left .amna-core-timeline-img-card' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-layout-left .aeo-core-timeline-img-card' => 'height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -1277,7 +1278,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-layout-left .amna-core-timeline-img-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-layout-left .aeo-core-timeline-img-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1287,7 +1288,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
             [
                 'name' => 'left_image_border',
                 'label' => 'Border',
-                'selector' => '{{WRAPPER}} .amna-core-timeline-layout-left .amna-core-timeline-img-card',
+                'selector' => '{{WRAPPER}} .aeo-core-timeline-layout-left .aeo-core-timeline-img-card',
             ]
         );
 
@@ -1296,7 +1297,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
             [
                 'name' => 'left_image_box_shadow',
                 'label' => 'Box Shadow',
-                'selector' => '{{WRAPPER}} .amna-core-timeline-layout-left .amna-core-timeline-img-card',
+                'selector' => '{{WRAPPER}} .aeo-core-timeline-layout-left .aeo-core-timeline-img-card',
             ]
         );
 
@@ -1322,7 +1323,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                     '%'  => ['min' => 10, 'max' => 100],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-layout-right .amna-core-timeline-img-card' => 'width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-layout-right .aeo-core-timeline-img-card' => 'width: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -1337,7 +1338,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                     'px' => ['min' => 50, 'max' => 600],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-layout-right .amna-core-timeline-img-card' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-layout-right .aeo-core-timeline-img-card' => 'height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -1349,7 +1350,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .amna-core-timeline-layout-right .amna-core-timeline-img-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-core-timeline-layout-right .aeo-core-timeline-img-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1359,7 +1360,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
             [
                 'name' => 'right_image_border',
                 'label' => 'Border',
-                'selector' => '{{WRAPPER}} .amna-core-timeline-layout-right .amna-core-timeline-img-card',
+                'selector' => '{{WRAPPER}} .aeo-core-timeline-layout-right .aeo-core-timeline-img-card',
             ]
         );
 
@@ -1368,7 +1369,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
             [
                 'name' => 'right_image_box_shadow',
                 'label' => 'Box Shadow',
-                'selector' => '{{WRAPPER}} .amna-core-timeline-layout-right .amna-core-timeline-img-card',
+                'selector' => '{{WRAPPER}} .aeo-core-timeline-layout-right .aeo-core-timeline-img-card',
             ]
         );
 
@@ -1403,7 +1404,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                     'description' => $item['description'],
                     'image' => !empty($item['image']['url']) ? $item['image']['url'] : '',
                     'badge_text' => $item['badge_text'],
-                    'badge_class' => $item['badge_color_type'] === 'preset' ? 'amna-core-timeline-badge-' . esc_attr($item['badge_color']) : 'amna-core-timeline-badge-custom',
+                    'badge_class' => $item['badge_color_type'] === 'preset' ? 'aeo-core-timeline-badge-' . esc_attr($item['badge_color']) : 'aeo-core-timeline-badge-custom',
                     'node_number' => $item['node_number'],
                     'animation' => !empty($item['item_animation']) ? $item['item_animation'] : $settings['global_item_animation'],
                     'link' => $link_url,
@@ -1420,20 +1421,20 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
             return;
         }
 
-        $container_classes = 'amna-core-timeline-container';
-        $container_classes .= ' amna-core-timeline-align-' . esc_attr($align);
-        $container_classes .= ' amna-core-timeline-style-split';
+        $container_classes = 'aeo-core-timeline-container';
+        $container_classes .= ' aeo-core-timeline-align-' . esc_attr($align);
+        $container_classes .= ' aeo-core-timeline-style-split';
         
         if ($settings['container_bg_type'] === 'gradient') {
-            $container_classes .= ' amna-core-timeline-container-gradient';
+            $container_classes .= ' aeo-core-timeline-container-gradient';
         }
         ?>
         <div class="<?php echo esc_attr($container_classes); ?>" data-node-anim="<?php echo esc_attr($node_anim); ?>" data-card-hover="<?php echo esc_attr($card_hover); ?>">
-            <div class="amna-core-timeline-wrapper">
+            <div class="aeo-core-timeline-wrapper">
                 
-                <div class="amna-core-timeline-line-wrapper">
-                    <div class="amna-core-timeline-line-bg" style="border-left-style: <?php echo esc_attr($line_style); ?>;"></div>
-                    <div class="amna-core-timeline-line-progress" style="border-left-style: <?php echo esc_attr($line_style); ?>;"></div>
+                <div class="aeo-core-timeline-line-wrapper">
+                    <div class="aeo-core-timeline-line-bg" style="border-left-style: <?php echo esc_attr($line_style); ?>;"></div>
+                    <div class="aeo-core-timeline-line-progress" style="border-left-style: <?php echo esc_attr($line_style); ?>;"></div>
                 </div>
 
                 <?php foreach ($items as $index => $item) : 
@@ -1446,8 +1447,8 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                         $layout_align = $item['item_alignment'];
                     }
                     
-                    $item_classes = 'amna-core-timeline-item';
-                    $item_classes .= ' amna-core-timeline-layout-' . esc_attr($layout_align);
+                    $item_classes = 'aeo-core-timeline-item';
+                    $item_classes .= ' aeo-core-timeline-layout-' . esc_attr($layout_align);
                     
                     if (!empty($item['animation']) && $item['animation'] !== 'none') {
                         $item_classes .= ' anim-' . esc_attr($item['animation']);
@@ -1459,28 +1460,28 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                     $btn_url = $has_link ? $item['link'] : '#';
                 ?>
                     <div class="<?php echo esc_attr($item_classes); ?>">
-                        <div class="amna-core-timeline-node">
-                            <div class="amna-core-timeline-node-inner"><?php echo esc_html($item['node_number']); ?></div>
+                        <div class="aeo-core-timeline-node">
+                            <div class="aeo-core-timeline-node-inner"><?php echo esc_html($item['node_number']); ?></div>
                         </div>
 
                         <!-- SPLIT LAYOUT -->
                         <?php if (!empty($item['image'])) : ?>
-                            <div class="amna-core-timeline-img-col">
-                                <div class="amna-core-timeline-img-card">
-                                    <img src="<?php echo esc_url($item['image']); ?>" alt="<?php echo esc_attr($item['title']); ?>" class="amna-core-timeline-img">
+                            <div class="aeo-core-timeline-img-col">
+                                <div class="aeo-core-timeline-img-card">
+                                    <img src="<?php echo esc_url($item['image']); ?>" alt="<?php echo esc_attr($item['title']); ?>" class="aeo-core-timeline-img">
                                 </div>
                             </div>
                         <?php endif; ?>
 
-                        <div class="amna-core-timeline-text-col">
-                            <div class="amna-core-timeline-card">
+                        <div class="aeo-core-timeline-text-col">
+                            <div class="aeo-core-timeline-card">
                                 <?php if (!empty($item['badge_text'])) : ?>
-                                    <div class="amna-core-timeline-badge <?php echo esc_attr($item['badge_class']); ?>">
+                                    <div class="aeo-core-timeline-badge <?php echo esc_attr($item['badge_class']); ?>">
                                         <?php echo esc_html($item['badge_text']); ?>
                                     </div>
                                 <?php endif; ?>
 
-                                <<?php echo $title_tag; ?> class="amna-core-timeline-title">
+                                <<?php echo $title_tag; ?> class="aeo-core-timeline-title">
                                     <?php if ($has_link && $show_read_more !== 'yes') : ?>
                                         <a href="<?php echo esc_url($item['link']); ?>" target="<?php echo esc_attr($item['target']); ?>" rel="<?php echo esc_attr($item['rel']); ?>">
                                             <?php echo esc_html($item['title']); ?>
@@ -1490,13 +1491,13 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                                     <?php endif; ?>
                                 </<?php echo $title_tag; ?>>
 
-                                <<?php echo $desc_tag; ?> class="amna-core-timeline-desc">
+                                <<?php echo $desc_tag; ?> class="aeo-core-timeline-desc">
                                     <?php echo wp_kses_post($item['description']); ?>
                                 </<?php echo $desc_tag; ?>>
 
                                 <?php if ($show_read_more === 'yes') : ?>
-                                    <div class="amna-core-timeline-readmore-wrapper">
-                                        <a href="<?php echo esc_url($btn_url); ?>" class="amna-core-timeline-readmore" target="<?php echo esc_attr($item['target']); ?>" rel="<?php echo esc_attr($item['rel']); ?>">
+                                    <div class="aeo-core-timeline-readmore-wrapper">
+                                        <a href="<?php echo esc_url($btn_url); ?>" class="aeo-core-timeline-readmore" target="<?php echo esc_attr($item['target']); ?>" rel="<?php echo esc_attr($item['rel']); ?>">
                                             <?php echo esc_html($read_more_text); ?>
                                         </a>
                                     </div>
@@ -1537,7 +1538,7 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                     description: item.description,
                     image: item.image && item.image.url ? item.image.url : '',
                     badge_text: item.badge_text,
-                    badge_class: item.badge_color_type === 'preset' ? 'amna-core-timeline-badge-' + item.badge_color : 'amna-core-timeline-badge-custom',
+                    badge_class: item.badge_color_type === 'preset' ? 'aeo-core-timeline-badge-' + item.badge_color : 'aeo-core-timeline-badge-custom',
                     node_number: item.node_number,
                     animation: item.item_animation ? item.item_animation : settings.global_item_animation,
                     link: linkUrl,
@@ -1550,19 +1551,19 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
             });
         }
         
-        var containerClasses = 'amna-core-timeline-container';
-        containerClasses += ' amna-core-timeline-align-' + align;
-        containerClasses += ' amna-core-timeline-style-split';
+        var containerClasses = 'aeo-core-timeline-container';
+        containerClasses += ' aeo-core-timeline-align-' + align;
+        containerClasses += ' aeo-core-timeline-style-split';
         if (settings.container_bg_type === 'gradient') {
-            containerClasses += ' amna-core-timeline-container-gradient';
+            containerClasses += ' aeo-core-timeline-container-gradient';
         }
         #>
         <div class="{{ containerClasses }}" data-node-anim="{{ nodeAnim }}" data-card-hover="{{ cardHover }}">
-            <div class="amna-core-timeline-wrapper">
+            <div class="aeo-core-timeline-wrapper">
                 
-                <div class="amna-core-timeline-line-wrapper">
-                    <div class="amna-core-timeline-line-bg" style="border-left-style: {{ lineStyle }};"></div>
-                    <div class="amna-core-timeline-line-progress" style="border-left-style: {{ lineStyle }};"></div>
+                <div class="aeo-core-timeline-line-wrapper">
+                    <div class="aeo-core-timeline-line-bg" style="border-left-style: {{ lineStyle }};"></div>
+                    <div class="aeo-core-timeline-line-progress" style="border-left-style: {{ lineStyle }};"></div>
                 </div>
 
                 <# _.each(items, function(item, index) { 
@@ -1574,8 +1575,8 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                         layoutAlign = item.item_alignment;
                     }
                     
-                    var itemClasses = 'amna-core-timeline-item';
-                    itemClasses += ' amna-core-timeline-layout-' + layoutAlign;
+                    var itemClasses = 'aeo-core-timeline-item';
+                    itemClasses += ' aeo-core-timeline-layout-' + layoutAlign;
                     itemClasses += ' is-visible is-active';
                     
                     if (item.animation && item.animation !== 'none') {
@@ -1588,28 +1589,28 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                     var btnUrl = hasLink ? item.link : '#';
                 #>
                     <div class="{{ itemClasses }}">
-                        <div class="amna-core-timeline-node">
-                            <div class="amna-core-timeline-node-inner">{{ item.node_number }}</div>
+                        <div class="aeo-core-timeline-node">
+                            <div class="aeo-core-timeline-node-inner">{{ item.node_number }}</div>
                         </div>
 
                         <!-- SPLIT LAYOUT -->
                         <# if (item.image) { #>
-                            <div class="amna-core-timeline-img-col">
-                                <div class="amna-core-timeline-img-card">
-                                    <img src="{{ item.image }}" alt="{{ item.title }}" class="amna-core-timeline-img">
+                            <div class="aeo-core-timeline-img-col">
+                                <div class="aeo-core-timeline-img-card">
+                                    <img src="{{ item.image }}" alt="{{ item.title }}" class="aeo-core-timeline-img">
                                 </div>
                             </div>
                         <# } #>
 
-                        <div class="amna-core-timeline-text-col">
-                            <div class="amna-core-timeline-card">
+                        <div class="aeo-core-timeline-text-col">
+                            <div class="aeo-core-timeline-card">
                                 <# if (item.badge_text) { #>
-                                    <div class="amna-core-timeline-badge {{ item.badge_class }}">
+                                    <div class="aeo-core-timeline-badge {{ item.badge_class }}">
                                         {{ item.badge_text }}
                                     </div>
                                 <# } #>
 
-                                <{{ titleTag }} class="amna-core-timeline-title">
+                                <{{ titleTag }} class="aeo-core-timeline-title">
                                     <# if (hasLink && showReadMore !== 'yes') { #>
                                         <a href="{{ item.link }}" target="{{ item.target }}" rel="{{ item.rel }}">
                                             {{ item.title }}
@@ -1619,13 +1620,13 @@ class Amna_Core_Timeline_Widget extends \Elementor\Widget_Base {
                                     <# } #>
                                 </{{ titleTag }}>
 
-                                <{{ descTag }} class="amna-core-timeline-desc">
+                                <{{ descTag }} class="aeo-core-timeline-desc">
                                     {{{ item.description }}}
                                 </{{ descTag }}>
 
                                 <# if (showReadMore === 'yes') { #>
-                                    <div class="amna-core-timeline-readmore-wrapper">
-                                        <a href="{{ btnUrl }}" class="amna-core-timeline-readmore" target="{{ item.target }}" rel="{{ item.rel }}">
+                                    <div class="aeo-core-timeline-readmore-wrapper">
+                                        <a href="{{ btnUrl }}" class="aeo-core-timeline-readmore" target="{{ item.target }}" rel="{{ item.rel }}">
                                             {{ readMoreText }}
                                         </a>
                                     </div>
