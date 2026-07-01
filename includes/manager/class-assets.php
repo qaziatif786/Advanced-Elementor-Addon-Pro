@@ -278,26 +278,33 @@ class Assets {
     public function print_frontend_styles(): void {
         ?>
         <style id="aeo-core-position-responsive">
-            /* Custom Responsive Position CSS overrides */
-            .elementor-position-static { position: static !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; }
-            .elementor-position-relative { position: relative !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; }
-            .elementor-position-sticky { position: sticky !important; }
-            
+            /* AEO Custom Position CSS — static / relative / sticky (absolute & fixed are handled by Elementor natively) */
+            .elementor-static  { position: static  !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; }
+            .elementor-relative { position: relative !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; }
+            .elementor-sticky  { position: sticky  !important; }
+
+            /* Ensure any container that contains an absolutely-positioned widget is a positioning context */
+            .e-con:has(> .elementor-widget-wrap > .elementor-absolute),
+            .e-con:has(> .elementor-absolute) {
+                position: relative;
+            }
+
             @media (max-width: 1024px) {
-                .elementor-tablet-position-static { position: static !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; }
-                .elementor-tablet-position-relative { position: relative !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; }
-                .elementor-tablet-position-absolute { position: absolute !important; }
-                .elementor-tablet-position-fixed { position: fixed !important; }
-                .elementor-tablet-position-sticky { position: sticky !important; }
+                .elementor-tablet-static   { position: static   !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; }
+                .elementor-tablet-relative { position: relative !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; }
+                .elementor-tablet-absolute { position: absolute !important; }
+                .elementor-tablet-fixed    { position: fixed    !important; }
+                .elementor-tablet-sticky   { position: sticky   !important; }
             }
             @media (max-width: 767px) {
-                .elementor-mobile-position-static { position: static !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; }
-                .elementor-mobile-position-relative { position: relative !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; }
-                .elementor-mobile-position-absolute { position: absolute !important; }
-                .elementor-mobile-position-fixed { position: fixed !important; }
-                .elementor-mobile-position-sticky { position: sticky !important; }
+                .elementor-mobile-static   { position: static   !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; }
+                .elementor-mobile-relative { position: relative !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; }
+                .elementor-mobile-absolute { position: absolute !important; }
+                .elementor-mobile-fixed    { position: fixed    !important; }
+                .elementor-mobile-sticky   { position: sticky   !important; }
             }
         </style>
+
         <?php
     }
 }

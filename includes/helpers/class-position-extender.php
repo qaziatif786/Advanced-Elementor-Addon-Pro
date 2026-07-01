@@ -26,16 +26,6 @@ class Position_Extender {
             10,
             3
         );
-
-        /*
-        |--------------------------------------------------------------------------
-        | RESOLVE RESPONSIVE PREFIX CLASSES (%s LITERAL BUG FIX)
-        |--------------------------------------------------------------------------
-        */
-        add_action(
-            'elementor/frontend/before_render',
-            [ $this, 'resolve_responsive_prefix_classes' ]
-        );
     }
 
     /**
@@ -82,12 +72,16 @@ class Position_Extender {
             'sticky' => esc_html__( 'Sticky', 'advanced-elementor-addon' ),
         ];
 
-        // Prepare the new responsive control arguments
+        // Prepare the new responsive control arguments.
+        // Use 'elementor%s-' so that:
+        //   absolute -> elementor-absolute  (Elementor's native CSS applies position:absolute)
+        //   fixed    -> elementor-fixed     (Elementor's native CSS applies position:fixed)
+        //   static, relative, sticky -> our custom CSS handles those
         $desktop_args = array_merge(
             $existing,
             [
-                'options' => $new_options,
-                'prefix_class' => 'elementor%s-position-',
+                'options'      => $new_options,
+                'prefix_class' => 'elementor%s-',
             ]
         );
 
@@ -188,80 +182,5 @@ class Position_Extender {
         }
     }
 
-    /**
-     * Map a position value to its correct Elementor CSS class name.
-     * Elementor core uses 'elementor-absolute' and 'elementor-fixed' for those values.
-     * Static, relative and sticky are our custom additions and use the elementor-position-X pattern.
-     *
-     * @param string $value  The position value (e.g. 'absolute', 'fixed', 'relative', 'static', 'sticky').
-     * @param string $prefix Responsive breakpoint prefix, empty for desktop, '-tablet', '-mobile'.
-     * @return string The full CSS class name.
-     */
-    private function get_position_class( string $value, string $prefix = '' ): string {
-        // Elementor's native classes for absolute and fixed (no -position- infix)
-        $native_map = [
-            'absolute' => 'elementor' . $prefix . '-absolute',
-            'fixed'    => 'elementor' . $prefix . '-fixed',
-        ];
-        if ( isset( $native_map[ $value ] ) ) {
-            return $native_map[ $value ];
-        }
-        // Custom positions: static, relative, sticky
-        return 'elementor' . $prefix . '-position-' . $value;
-    }
-
-    /**
-     * Resolve responsive prefix class names (resolving the %s literal placeholder).
-     *
-     * @param \Elementor\Element_Base $element The element instance.
-     * @return void
-     */
-    public function resolve_responsive_prefix_classes( $element ): void {
-        $settings = $element->get_settings_for_display();
-
-        // Containers use 'position', widgets/others use '_position'
-        $position_control_id = ( $element->get_type() === 'container' ) ? 'position' : '_position';
-
-        $desktop_val = ! empty( $settings[ $position_control_id ] ) ? $settings[ $position_control_id ] : '';
-        $tablet_val  = ! empty( $settings[ $position_control_id . '_tablet' ] ) ? $settings[ $position_control_id . '_tablet' ] : '';
-        $mobile_val  = ! empty( $settings[ $position_control_id . '_mobile' ] ) ? $settings[ $position_control_id . '_mobile' ] : '';
-
-        if ( ! $desktop_val && ! $tablet_val && ! $mobile_val ) {
-            return;
-        }
-
-        // Remove any raw %s placeholder class that Elementor may have injected
-        $wrapper_attributes = $element->get_render_attributes( '_wrapper' );
-        if ( ! empty( $wrapper_attributes['class'] ) ) {
-            $classes = $wrapper_attributes['class'];
-            if ( is_string( $classes ) ) {
-                $classes = explode( ' ', $classes );
-            }
-            // Also strip any stale elementor-*absolute / elementor-*fixed / elementor-*-position-* classes
-            // that Elementor may have already generated via its own prefix_class mechanism
-            $classes = array_filter( $classes, function ( $c ) {
-                return strpos( $c, '%s' ) === false
-                    && ! preg_match( '/^elementor(-tablet|-mobile)?-(absolute|fixed|position-)/', $c );
-            } );
-            $element->set_render_attribute( '_wrapper', 'class', array_values( $classes ) );
-        }
-
-        // Blank out the control prefix_class so Elementor won't re-add its own class
-        try {
-            $element->update_control( $position_control_id, [ 'prefix_class' => '' ] );
-        } catch ( \Exception $e ) {
-            // Ignore
-        }
-
-        // Inject the correctly-named classes
-        if ( $desktop_val ) {
-            $element->add_render_attribute( '_wrapper', 'class', $this->get_position_class( $desktop_val ) );
-        }
-        if ( $tablet_val ) {
-            $element->add_render_attribute( '_wrapper', 'class', $this->get_position_class( $tablet_val, '-tablet' ) );
-        }
-        if ( $mobile_val ) {
-            $element->add_render_attribute( '_wrapper', 'class', $this->get_position_class( $mobile_val, '-mobile' ) );
-        }
-    }
 }
+
