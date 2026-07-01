@@ -1111,7 +1111,7 @@ class Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
 			$query_args['s'] = $settings['search_term'];
 		}
 
-		$query = new WP_Query($query_args);
+		$query = new \WP_Query($query_args);
 
 
 		if (!$query->have_posts()) {
