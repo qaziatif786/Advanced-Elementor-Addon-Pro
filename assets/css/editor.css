@@ -1,9 +1,13 @@
 /*
 |--------------------------------------------------------------------------
-| AEO SECTION BADGE — Hover Bind panel section title
+| AEO SECTION BADGE — Hover Bind panel section title + Position control
 |--------------------------------------------------------------------------
 */
-.elementor-control.elementor-control-section_aeo_hover_bind .elementor-panel-heading-title::after {
+
+/* Shared badge style */
+.elementor-control.elementor-control-section_aeo_hover_bind .elementor-panel-heading-title::after,
+.elementor-control.elementor-control-_position .elementor-control-title::after,
+.elementor-control.elementor-control-position .elementor-control-title::after {
     content: "AEO";
     display: inline-block;
     font-size: 8px;
