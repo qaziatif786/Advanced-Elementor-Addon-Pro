@@ -8,7 +8,7 @@
 .elementor-control.elementor-control-section_aeo_hover_bind .elementor-panel-heading-title::after,
 .elementor-control.elementor-control-_position .elementor-control-title::after,
 .elementor-control.elementor-control-position .elementor-control-title::after,
-.elementor-control.elementor-control-section_custom_css .elementor-panel-heading-title::after,
+.elementor-control.elementor-control-aeo_custom_css_section .elementor-panel-heading-title::after,
 .elementor-control.elementor-control-aeo_icon_list_item_style_section .elementor-panel-heading-title::after {
     content: "AEO";
     display: inline-block;
