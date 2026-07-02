@@ -2706,9 +2706,6 @@ class Advanced_CF7_Widget extends \Elementor\Widget_Base {
         // Restore default autop behavior
         remove_filter('wpcf7_autop_or_not', '__return_false');
 
-        // Strip any remaining p tags from the output HTML
-        $form_html = preg_replace('/<\/?p[^>]*>/i', '', $form_html);
-
         // Transform input submit button to button element in PHP
         $form_html = $this->transform_submit_button($form_html);
 
