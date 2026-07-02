@@ -247,11 +247,17 @@
         }
     });
 
-    // Elementor JS Handler Hook
-    $(window).on('elementor/frontend/init', function() {
+    // Elementor JS Handler Hook with race-condition prevention
+    var run = function() {
         elementorFrontend.hooks.addAction('frontend/element_ready/aeo_advanced_cf7.default', function($scope) {
             AEOCF7Widget.init($scope);
         });
-    });
+    };
+
+    if (window.elementorFrontend) {
+        run();
+    } else {
+        $(window).on('elementor/frontend/init', run);
+    }
 
 })(jQuery);
