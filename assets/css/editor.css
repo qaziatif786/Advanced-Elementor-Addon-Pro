@@ -1,5 +1,28 @@
 /*
 |--------------------------------------------------------------------------
+| AEO SECTION BADGE — Hover Bind panel section title
+|--------------------------------------------------------------------------
+*/
+.elementor-control.elementor-control-section_aeo_hover_bind .elementor-panel-heading-title::after {
+    content: "AEO";
+    display: inline-block;
+    font-size: 8px;
+    font-weight: 700;
+    background-color: #d4008e;
+    color: #fff;
+    padding: 2px 5px;
+    border-radius: 3px;
+    line-height: 1;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-left: 7px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+}
+
+/*
+|--------------------------------------------------------------------------
 | WIDGET CORNER BADGES
 |--------------------------------------------------------------------------
 */
