@@ -30,7 +30,7 @@ class Category {
         $manager->add_category(
             'aeo-core',
             [
-                'title' => 'AEO',
+                'title' => 'Advanced Elementor Addon (AEO)',
                 'icon' => 'fa fa-plug',
             ]
         );
