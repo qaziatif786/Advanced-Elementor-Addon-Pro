@@ -9,6 +9,11 @@
             var $form = $scope.find('.wpcf7-form');
             if (!$form.length) return;
 
+            // Re-initialize Contact Form 7 on this form to bind AJAX handlers if not already done
+            if (window.wpcf7 && typeof wpcf7.init === 'function' && $form[0] && !$form[0].wpcf7) {
+                wpcf7.init($form[0]);
+            }
+
             // 1. Transform input[type="submit"] to button[type="submit"] and wrap
             $form.find('.wpcf7-submit').each(function() {
                 var $input = $(this);

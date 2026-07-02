@@ -256,7 +256,7 @@ class Assets {
         wp_register_script(
             'aeo-core-cf7-widget',
             AEO_CORE_URL . 'assets/js/cf7-widget.js',
-            ['jquery'],
+            ['jquery', 'elementor-frontend'],
             time(),
             true
         );
