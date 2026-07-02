@@ -1,14 +1,5 @@
 /*
 |--------------------------------------------------------------------------
-| NESTED TABS ACTIVE BG OVERRIDE (Fix default green fallback)
-|--------------------------------------------------------------------------
-*/
-.elementor-widget-nested-tabs.elementor-widget-n-tabs > .e-n-tabs > .e-n-tabs-heading > .e-n-tab-title[aria-selected="true"] {
-    background-color: transparent;
-}
-
-/*
-|--------------------------------------------------------------------------
 | CONTENT WRAPPER
 |--------------------------------------------------------------------------
 */
