@@ -2276,14 +2276,14 @@ class Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
         $swiper_attrs['data-rewind'] = esc_attr($settings['rewind']);
         
         // Responsive Columns
-        $swiper_attrs['data-spv'] = esc_attr($settings['slides_per_view']);
-        $swiper_attrs['data-spv-tablet'] = esc_attr($settings['slides_per_view_tablet'] ? $settings['slides_per_view_tablet'] : $settings['slides_per_view']);
-        $swiper_attrs['data-spv-mobile'] = esc_attr($settings['slides_per_view_mobile'] ? $settings['slides_per_view_mobile'] : $settings['slides_per_view']);
+        $swiper_attrs['data-spv'] = esc_attr(!empty($settings['slides_per_view']) ? $settings['slides_per_view'] : '3');
+        $swiper_attrs['data-spv-tablet'] = esc_attr(!empty($settings['slides_per_view_tablet']) ? $settings['slides_per_view_tablet'] : (!empty($settings['slides_per_view']) ? $settings['slides_per_view'] : '2'));
+        $swiper_attrs['data-spv-mobile'] = esc_attr(!empty($settings['slides_per_view_mobile']) ? $settings['slides_per_view_mobile'] : (!empty($settings['slides_per_view']) ? $settings['slides_per_view'] : '1'));
         
         // Responsive Slides to Scroll
-        $swiper_attrs['data-slides-to-scroll'] = esc_attr($settings['slides_to_scroll'] ? $settings['slides_to_scroll'] : '1');
-        $swiper_attrs['data-slides-to-scroll-tablet'] = esc_attr($settings['slides_to_scroll_tablet'] ? $settings['slides_to_scroll_tablet'] : ($settings['slides_to_scroll'] ? $settings['slides_to_scroll'] : '1'));
-        $swiper_attrs['data-slides-to-scroll-mobile'] = esc_attr($settings['slides_to_scroll_mobile'] ? $settings['slides_to_scroll_mobile'] : ($settings['slides_to_scroll'] ? $settings['slides_to_scroll'] : '1'));
+        $swiper_attrs['data-slides-to-scroll'] = esc_attr(!empty($settings['slides_to_scroll']) ? $settings['slides_to_scroll'] : '1');
+        $swiper_attrs['data-slides-to-scroll-tablet'] = esc_attr(!empty($settings['slides_to_scroll_tablet']) ? $settings['slides_to_scroll_tablet'] : (!empty($settings['slides_to_scroll']) ? $settings['slides_to_scroll'] : '1'));
+        $swiper_attrs['data-slides-to-scroll-mobile'] = esc_attr(!empty($settings['slides_to_scroll_mobile']) ? $settings['slides_to_scroll_mobile'] : (!empty($settings['slides_to_scroll']) ? $settings['slides_to_scroll'] : '1'));
         
         // Slide Gap
         $gap_desktop = isset( $settings['slide_gap']['size'] ) && $settings['slide_gap']['size'] !== '' ? $settings['slide_gap']['size'] : 20;
