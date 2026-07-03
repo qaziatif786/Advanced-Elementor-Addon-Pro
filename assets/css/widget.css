@@ -885,7 +885,7 @@
 
 /* Label bar floats ABOVE the carousel using negative top — gives visible spacing */
 .elementor-editor-active .aeo-advanced-carousel-wrapper::before {
-    content: "\2630  Advanced Carousel  —  click here to edit settings" !important;
+    content: "\2630  Slider Builder  —  click here to edit settings" !important;
     position: absolute !important;
     top: -48px !important;
     left: -2px !important;
