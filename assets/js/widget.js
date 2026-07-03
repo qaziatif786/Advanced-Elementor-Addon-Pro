@@ -2,6 +2,26 @@
 
     'use strict';
 
+    function safeInitSwiper(element, config, callback) {
+        if ('undefined' === typeof Swiper) {
+            if (typeof elementorFrontend !== 'undefined' && elementorFrontend.utils && elementorFrontend.utils.swiper) {
+                const asyncSwiper = elementorFrontend.utils.swiper;
+                new asyncSwiper(element, config).then((swiperInstance) => {
+                    if (typeof callback === 'function') {
+                        callback(swiperInstance);
+                    }
+                });
+            } else {
+                console.error('Swiper library is not loaded.');
+            }
+        } else {
+            const swiperInstance = new Swiper(element, config);
+            if (typeof callback === 'function') {
+                callback(swiperInstance);
+            }
+        }
+    }
+
     function initAEOSwiper($scope) {
 
         let swiperContainers = $scope.find('.aeo-core-swiper');
@@ -81,7 +101,8 @@
             |--------------------------------------------------------------------------
             */
 
-            const swiperInstance = new Swiper(this, {
+            const swiperElement = this;
+            const swiperConfig = {
 
                 slidesPerView: columns,
 
@@ -153,21 +174,23 @@
                         }
                     }
                 }
+            };
+
+            safeInitSwiper(swiperElement, swiperConfig, (swiperInstance) => {
+                /*
+                |--------------------------------------------------------------------------
+                | FORCE UPDATE
+                |--------------------------------------------------------------------------
+                */
+
+                setTimeout(() => {
+                    swiperInstance.update();
+                }, 100);
+
+                setTimeout(() => {
+                    swiperInstance.update();
+                }, 500);
             });
-
-            /*
-            |--------------------------------------------------------------------------
-            | FORCE UPDATE
-            |--------------------------------------------------------------------------
-            */
-
-            setTimeout(() => {
-                swiperInstance.update();
-            }, 100);
-
-            setTimeout(() => {
-                swiperInstance.update();
-            }, 500);
         });
     }
 
@@ -521,23 +544,23 @@
         }
 
         // Initialize Swiper
-        const swiperInstance = new Swiper(swiperElement, swiperConfig);
+        safeInitSwiper(swiperElement, swiperConfig, (swiperInstance) => {
+            // Apply transition timing function to wrapper
+            $wrapper.css('transition-timing-function', easingValue);
 
-        // Apply transition timing function to wrapper
-        $wrapper.css('transition-timing-function', easingValue);
+            // Continuous Marquee needs wrapper animation style overrides
+            if (type === 'marquee') {
+                $wrapper.css('transition-timing-function', 'linear');
+            }
 
-        // Continuous Marquee needs wrapper animation style overrides
-        if (type === 'marquee') {
-            $wrapper.css('transition-timing-function', 'linear');
-        }
-
-        // Force update layouts
-        setTimeout(() => {
-            swiperInstance.update();
-        }, 100);
-        setTimeout(() => {
-            swiperInstance.update();
-        }, 500);
+            // Force update layouts
+            setTimeout(() => {
+                swiperInstance.update();
+            }, 100);
+            setTimeout(() => {
+                swiperInstance.update();
+            }, 500);
+        });
     }
 
     function initAEOAdvancedSwiper($scope) {
@@ -1163,75 +1186,7 @@
 		elementorFrontend.hooks.addAction(
 			'frontend/element_ready/aeo_dynamic_post_carousel.default',
 			function ($scope) {
-
-				const swiperElement = $scope.find('.aeo-core-swiper')[0];
-
-				if (!swiperElement) {
-					return;
-				}
-
-				/*
-				|--------------------------------------------------------------------------
-				| DESTROY OLD SWIPER
-				|--------------------------------------------------------------------------
-				*/
-
-				if (swiperElement.swiper) {
-					swiperElement.swiper.destroy(true, true);
-				}
-
-				/*
-				|--------------------------------------------------------------------------
-				| INIT SWIPER
-				|--------------------------------------------------------------------------
-				*/
-
-				new Swiper(swiperElement, {
-
-					slidesPerView:
-						parseInt(swiperElement.dataset.columns) || 1,
-
-					spaceBetween: 30,
-
-					loop:
-						swiperElement.dataset.loop === 'yes',
-
-					speed:
-						parseInt(swiperElement.dataset.speed) || 600,
-
-					direction:
-						swiperElement.dataset.direction || 'horizontal',
-
-					autoplay:
-						swiperElement.dataset.autoplay === 'yes'
-							? {
-								  delay:
-									  parseInt(
-										  swiperElement.dataset.autoplaySpeed
-									  ) || 3000,
-								  disableOnInteraction: false,
-							  }
-							: false,
-
-					navigation: {
-						nextEl: $scope.find('.swiper-button-next')[0],
-						prevEl: $scope.find('.swiper-button-prev')[0],
-					},
-
-					pagination: {
-						el: $scope.find('.swiper-pagination')[0],
-						clickable: true,
-					},
-
-					breakpoints: {
-
-						768: {
-
-							slidesPerView:
-								parseInt(swiperElement.dataset.columns) || 1,
-						},
-					},
-				});
+				initAEOSwiper($scope);
 			}
 		);
 
