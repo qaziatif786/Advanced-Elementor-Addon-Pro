@@ -1024,6 +1024,10 @@ class Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
 			'paged' => $paged,
 		];
 
+		if (empty($settings['enable_pagination']) || $settings['enable_pagination'] !== 'yes') {
+			$query_args['no_found_rows'] = true; // Performance optimization: Skip total count calculations when pagination is disabled
+		}
+
 		if (!empty($settings['query_offset'])) {
 			$offset = intval($settings['query_offset']);
 			if ($paged > 1) {

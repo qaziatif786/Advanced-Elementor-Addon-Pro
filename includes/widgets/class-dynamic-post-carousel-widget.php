@@ -1213,6 +1213,7 @@ class Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 			'post_type' => $settings['post_type'],
 			'posts_per_page' => $settings['posts_per_page'],
 			'paged' => $paged,
+			'no_found_rows' => true, // Performance optimization: Skip total count calculations
 		];
 
 		if (!empty($settings['query_offset'])) {
