@@ -39,7 +39,6 @@ class Migration {
                     '"widgetType":"amna_dynamic_heading"'           => '"widgetType":"aeo_dynamic_heading"',
                     '"widgetType":"amna_dynamic_post_carousel"'      => '"widgetType":"aeo_dynamic_post_carousel"',
                     '"widgetType":"amna_dynamic_post_grid"'          => '"widgetType":"aeo_dynamic_post_grid"',
-                    '"widgetType":"amna_dynamic_posts"'              => '"widgetType":"aeo_dynamic_posts"',
                     '"widgetType":"amna_timeline"'                   => '"widgetType":"aeo_timeline"',
                     '"amna_custom_css":'                            => '"aeo_custom_css":',
                     '"amna_hover_bind_enabled":'                    => '"aeo_hover_bind_enabled":',
