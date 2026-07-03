@@ -555,6 +555,7 @@
                             
                             const widgetType = container.settings.get('widgetType');
                             const isAtomic = widgetType === 'aeo_advanced_dynamic_carousel' || 
+                                             widgetType === 'aeo_slider_builder' || 
                                              (elementor.widgetsCache && elementor.widgetsCache[widgetType] && 
                                               elementor.widgetsCache[widgetType].support_nesting && 
                                               elementor.widgetsCache[widgetType].support_atomic_repeaters);
@@ -642,7 +643,7 @@
             }
 
             const widgetType = parentContainer.model.get('widgetType');
-            if (widgetType !== 'aeo_advanced_dynamic_carousel') {
+            if (widgetType !== 'aeo_advanced_dynamic_carousel' && widgetType !== 'aeo_slider_builder') {
                 return false;
             }
 
@@ -1146,6 +1147,35 @@
             }
 
             elementor.elementsManager.registerElementType(new AEOCarouselNestedElement());
+
+            class AEOSliderBuilderNestedElement extends elementor.modules.elements.types.NestedElementBase {
+                getType() {
+                    return 'aeo_slider_builder';
+                }
+
+                getView() {
+                    return AEOCarouselNestedView;
+                }
+
+                getEmptyView() {
+                    const NestedElementBase = elementor.modules.elements.types.NestedElementBase;
+                    if (NestedElementBase && NestedElementBase.prototype && typeof NestedElementBase.prototype.getEmptyView === 'function') {
+                        return NestedElementBase.prototype.getEmptyView.call(this);
+                    }
+                    const containerType = elementor.elementsManager.getElementTypeClass('container');
+                    return containerType ? containerType.prototype.getEmptyView() : null;
+                }
+            }
+
+            const typeNameBuilder = 'aeo_slider_builder';
+
+            if (elementor.elementsManager && elementor.elementsManager.elements) {
+                if (elementor.elementsManager.elements.hasOwnProperty(typeNameBuilder)) {
+                    delete elementor.elementsManager.elements[typeNameBuilder];
+                }
+            }
+
+            elementor.elementsManager.registerElementType(new AEOSliderBuilderNestedElement());
 
             if ($e.hooks && !window.AEOCarouselHooksRegistered) {
                 $e.hooks.registerUIBefore(new AEOCarouselPopulateBeforeHook());

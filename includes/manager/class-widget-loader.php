@@ -62,6 +62,7 @@ class Widget_Loader {
         require_once AEO_CORE_PATH . 'includes/widgets/class-dynamic-post-grid-widget.php';
         require_once AEO_CORE_PATH . 'includes/widgets/class-dynamic-post-carousel-widget.php';
         require_once AEO_CORE_PATH . 'includes/widgets/class-advanced-dynamic-carousel-widget.php';
+        require_once AEO_CORE_PATH . 'includes/widgets/class-slider-builder-widget.php';
         require_once AEO_CORE_PATH . 'includes/widgets/class-advanced-cf7-widget.php';
         require_once AEO_CORE_PATH . 'includes/widgets/class-dynamic-heading-widget.php';
         require_once AEO_CORE_PATH . 'includes/widgets/class-timeline-widget.php';
@@ -76,6 +77,10 @@ class Widget_Loader {
 
         $widgets_manager->register(
             new Advanced_Dynamic_Carousel_Widget()
+        );
+
+        $widgets_manager->register(
+            new Slider_Builder_Widget()
         );
 
         $widgets_manager->register(

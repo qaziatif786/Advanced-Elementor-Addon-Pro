@@ -1205,6 +1205,20 @@
 				}
 			}
 		);
+
+		elementorFrontend.hooks.addAction(
+			'frontend/element_ready/aeo_slider_builder.default',
+			function ($scope) {
+				if (elementorFrontend.isEditMode()) {
+					initEditorAdvancedCarousel($scope);
+					return;
+				}
+				const swiperElement = $scope.find('.aeo-advanced-swiper')[0];
+				if (swiperElement) {
+					initSingleAdvancedSwiper(swiperElement, $scope);
+				}
+			}
+		);
 	});
 
 })(jQuery);

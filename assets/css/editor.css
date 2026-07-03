@@ -47,10 +47,12 @@
 .elementor-element[data-element_type="aeo_dynamic_post_grid"],
 .elementor-element[data-element_type="aeo_dynamic_post_carousel"],
 .elementor-element[data-element_type="aeo_advanced_dynamic_carousel"],
+.elementor-element[data-element_type="aeo_slider_builder"],
 .elementor-element[data-library-element-type="aeo_dynamic_post_grid"],
 .elementor-element[data-library-element-type="aeo_dynamic_post_carousel"],
 .elementor-element[data-library-element-type="aeo_dynamic_posts"],
-.elementor-element[data-library-element-type="aeo_advanced_dynamic_carousel"] {
+.elementor-element[data-library-element-type="aeo_advanced_dynamic_carousel"],
+.elementor-element[data-library-element-type="aeo_slider_builder"] {
     position: relative;
 }
 
@@ -69,10 +71,12 @@
 .elementor-element[data-element_type="aeo_dynamic_post_grid"]::after,
 .elementor-element[data-element_type="aeo_dynamic_post_carousel"]::after,
 .elementor-element[data-element_type="aeo_advanced_dynamic_carousel"]::after,
+.elementor-element[data-element_type="aeo_slider_builder"]::after,
 .elementor-element[data-library-element-type="aeo_dynamic_post_grid"]::after,
 .elementor-element[data-library-element-type="aeo_dynamic_post_carousel"]::after,
 .elementor-element[data-library-element-type="aeo_dynamic_posts"]::after,
-.elementor-element[data-library-element-type="aeo_advanced_dynamic_carousel"]::after {
+.elementor-element[data-library-element-type="aeo_advanced_dynamic_carousel"]::after,
+.elementor-element[data-library-element-type="aeo_slider_builder"]::after {
     content: "AEO";
     position: absolute;
     top: 5px;

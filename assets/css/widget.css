@@ -884,8 +884,31 @@
 }
 
 /* Label bar floats ABOVE the carousel using negative top — gives visible spacing */
-.elementor-editor-active .aeo-advanced-carousel-wrapper::before {
-    content: "\2630  Slider Builder  —  click here to edit settings" !important;
+.elementor-editor-active .elementor-widget-aeo_advanced_dynamic_carousel .aeo-advanced-carousel-wrapper::before {
+    content: "\2630  Carousel Builder  \2014  click here to edit settings" !important;
+    position: absolute !important;
+    top: -48px !important;
+    left: -2px !important;
+    right: -2px !important;
+    height: 42px !important;
+    background: linear-gradient(135deg, rgba(212,0,142,0.12) 0%, rgba(100,0,212,0.10) 100%) !important;
+    border: 1px dashed rgba(212, 0, 142, 0.55) !important;
+    border-bottom: 2px solid rgba(212, 0, 142, 0.3) !important;
+    color: #c0006e !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.3px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 6px 6px 0 0 !important;
+    cursor: pointer !important;
+    z-index: 200 !important;
+    pointer-events: auto !important;
+}
+
+.elementor-editor-active .elementor-widget-aeo_slider_builder .aeo-advanced-carousel-wrapper::before {
+    content: "\2630  Slider Builder  \2014  click here to edit settings" !important;
     position: absolute !important;
     top: -48px !important;
     left: -2px !important;
