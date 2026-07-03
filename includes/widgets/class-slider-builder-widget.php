@@ -51,8 +51,8 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'unit' => 'px',
                     ],
                     'flex_direction' => 'column',
-                    'justify_content' => 'center',
-                    'align_items' => 'flex-start',
+                    'flex_justify_content' => 'center',
+                    'flex_align_items' => 'flex-start',
                     'align_content' => 'center',
                     'background_background' => 'classic',
                     'background_image' => [
@@ -112,8 +112,8 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                             'editor' => 'Step into a world where high tech meets low life. Experience the neon rain reflections, autonomous drones, and digital dreams of a city that never sleeps.',
                             'align' => 'left',
                             'text_color' => '#e1e1e1',
-                            '_width' => 'custom',
-                            '_custom_width' => [
+                            '_element_width' => 'custom',
+                            '_element_custom_width' => [
                                 'size' => 600,
                                 'unit' => 'px',
                             ],
@@ -161,8 +161,8 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'unit' => 'px',
                     ],
                     'flex_direction' => 'column',
-                    'justify_content' => 'center',
-                    'align_items' => 'flex-start',
+                    'flex_justify_content' => 'center',
+                    'flex_align_items' => 'flex-start',
                     'align_content' => 'center',
                     'background_background' => 'classic',
                     'background_image' => [
@@ -222,8 +222,8 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                             'editor' => 'Journey to the outer edges of the galaxy where giant stars are born in clouds of dust and colored gas. Witness creation on a celestial scale.',
                             'align' => 'left',
                             'text_color' => '#e1e1e1',
-                            '_width' => 'custom',
-                            '_custom_width' => [
+                            '_element_width' => 'custom',
+                            '_element_custom_width' => [
                                 'size' => 600,
                                 'unit' => 'px',
                             ],
@@ -271,8 +271,8 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'unit' => 'px',
                     ],
                     'flex_direction' => 'column',
-                    'justify_content' => 'center',
-                    'align_items' => 'flex-start',
+                    'flex_justify_content' => 'center',
+                    'flex_align_items' => 'flex-start',
                     'align_content' => 'center',
                     'background_background' => 'classic',
                     'background_image' => [
@@ -332,8 +332,8 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                             'editor' => 'A self-sustaining bio-dome oasis engineered on the sun-scorched dunes of Solaris-IV. Witness the triumph of synthetic botany.',
                             'align' => 'left',
                             'text_color' => '#e1e1e1',
-                            '_width' => 'custom',
-                            '_custom_width' => [
+                            '_element_width' => 'custom',
+                            '_element_custom_width' => [
                                 'size' => 600,
                                 'unit' => 'px',
                             ],
