@@ -45,13 +45,36 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                 'elType' => 'container',
                 'settings' => [
                     '_title' => esc_html__( 'Slide #1', 'aeo-core' ),
+                    'content_width' => 'full',
+                    'min_height' => [
+                        'size' => 600,
+                        'unit' => 'px',
+                    ],
+                    'flex_direction' => 'column',
+                    'justify_content' => 'center',
+                    'align_items' => 'center',
+                    'align_content' => 'center',
                     'background_background' => 'classic',
-                    'background_color' => '#ffffff',
+                    'background_image' => [
+                        'url' => AEO_CORE_URL . 'assets/images/neotokyo.png',
+                        'id' => '',
+                    ],
+                    'background_position' => 'center center',
+                    'background_repeat' => 'no-repeat',
+                    'background_size' => 'cover',
                     'border_radius' => [
-                        'top' => '12',
-                        'right' => '12',
-                        'bottom' => '12',
-                        'left' => '12',
+                        'top' => '0',
+                        'right' => '0',
+                        'bottom' => '0',
+                        'left' => '0',
+                        'unit' => 'px',
+                        'isLinked' => true,
+                    ],
+                    'padding' => [
+                        'top' => '0',
+                        'right' => '0',
+                        'bottom' => '0',
+                        'left' => '0',
                         'unit' => 'px',
                         'isLinked' => true,
                     ],
@@ -62,12 +85,17 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'elType' => 'widget',
                         'widgetType' => 'heading',
                         'settings' => [
-                            'title' => 'Stunning Slide 1',
-                            'header_size' => 'h3',
-                            'title_color' => '#111111',
+                            'title' => 'NEO-TOKYO<br>HORIZON',
+                            'header_size' => 'h2',
+                            'title_color' => '#ffffff',
+                            'align' => 'center',
                             'typography_typography' => 'custom',
                             'typography_font_family' => 'Outfit',
-                            'typography_font_weight' => '700',
+                            'typography_font_weight' => '800',
+                            'typography_font_size' => [
+                                'size' => 48,
+                                'unit' => 'px',
+                            ],
                             'margin' => [
                                 'bottom' => '15',
                                 'unit' => 'px',
@@ -79,10 +107,17 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'elType' => 'widget',
                         'widgetType' => 'text-editor',
                         'settings' => [
-                            'editor' => 'This is a beautiful dynamic carousel slide. You can drag and drop any Elementor widgets here to build custom slides.',
-                            'text_color' => '#666666',
+                            'editor' => 'Step into a world where high tech meets low life. Experience the neon rain reflections, autonomous drones, and digital dreams of a city that never sleeps.',
+                            'align' => 'center',
+                            'text_color' => '#e1e1e1',
+                            'typography_typography' => 'custom',
+                            'typography_font_family' => 'Outfit',
+                            'typography_font_size' => [
+                                'size' => 16,
+                                'unit' => 'px',
+                            ],
                             'margin' => [
-                                'bottom' => '20',
+                                'bottom' => '25',
                                 'unit' => 'px',
                             ],
                         ],
@@ -92,7 +127,8 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'elType' => 'widget',
                         'widgetType' => 'button',
                         'settings' => [
-                            'text' => 'Read More',
+                            'text' => 'Enter Dome',
+                            'align' => 'center',
                             'button_text_color' => '#ffffff',
                             'background_color' => '#d4008e',
                             'border_radius' => [
@@ -112,13 +148,36 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                 'elType' => 'container',
                 'settings' => [
                     '_title' => esc_html__( 'Slide #2', 'aeo-core' ),
+                    'content_width' => 'full',
+                    'min_height' => [
+                        'size' => 600,
+                        'unit' => 'px',
+                    ],
+                    'flex_direction' => 'column',
+                    'justify_content' => 'center',
+                    'align_items' => 'center',
+                    'align_content' => 'center',
                     'background_background' => 'classic',
-                    'background_color' => '#ffffff',
+                    'background_image' => [
+                        'url' => AEO_CORE_URL . 'assets/images/cosmic.png',
+                        'id' => '',
+                    ],
+                    'background_position' => 'center center',
+                    'background_repeat' => 'no-repeat',
+                    'background_size' => 'cover',
                     'border_radius' => [
-                        'top' => '12',
-                        'right' => '12',
-                        'bottom' => '12',
-                        'left' => '12',
+                        'top' => '0',
+                        'right' => '0',
+                        'bottom' => '0',
+                        'left' => '0',
+                        'unit' => 'px',
+                        'isLinked' => true,
+                    ],
+                    'padding' => [
+                        'top' => '0',
+                        'right' => '0',
+                        'bottom' => '0',
+                        'left' => '0',
                         'unit' => 'px',
                         'isLinked' => true,
                     ],
@@ -129,12 +188,17 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'elType' => 'widget',
                         'widgetType' => 'heading',
                         'settings' => [
-                            'title' => 'Stunning Slide 2',
-                            'header_size' => 'h3',
-                            'title_color' => '#111111',
+                            'title' => 'COSMIC<br>CRADLE',
+                            'header_size' => 'h2',
+                            'title_color' => '#ffffff',
+                            'align' => 'center',
                             'typography_typography' => 'custom',
                             'typography_font_family' => 'Outfit',
-                            'typography_font_weight' => '700',
+                            'typography_font_weight' => '800',
+                            'typography_font_size' => [
+                                'size' => 48,
+                                'unit' => 'px',
+                            ],
                             'margin' => [
                                 'bottom' => '15',
                                 'unit' => 'px',
@@ -146,10 +210,17 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'elType' => 'widget',
                         'widgetType' => 'text-editor',
                         'settings' => [
-                            'editor' => 'Customize colors, typography, offsets, alignment, and pagination styles live on the edit screen.',
-                            'text_color' => '#666666',
+                            'editor' => 'Journey to the outer edges of the galaxy where giant stars are born in clouds of dust and colored gas. Witness creation on a celestial scale.',
+                            'align' => 'center',
+                            'text_color' => '#e1e1e1',
+                            'typography_typography' => 'custom',
+                            'typography_font_family' => 'Outfit',
+                            'typography_font_size' => [
+                                'size' => 16,
+                                'unit' => 'px',
+                            ],
                             'margin' => [
-                                'bottom' => '20',
+                                'bottom' => '25',
                                 'unit' => 'px',
                             ],
                         ],
@@ -159,7 +230,8 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'elType' => 'widget',
                         'widgetType' => 'button',
                         'settings' => [
-                            'text' => 'Get Started',
+                            'text' => 'Voyage',
+                            'align' => 'center',
                             'button_text_color' => '#ffffff',
                             'background_color' => '#d4008e',
                             'border_radius' => [
@@ -179,13 +251,36 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                 'elType' => 'container',
                 'settings' => [
                     '_title' => esc_html__( 'Slide #3', 'aeo-core' ),
+                    'content_width' => 'full',
+                    'min_height' => [
+                        'size' => 600,
+                        'unit' => 'px',
+                    ],
+                    'flex_direction' => 'column',
+                    'justify_content' => 'center',
+                    'align_items' => 'center',
+                    'align_content' => 'center',
                     'background_background' => 'classic',
-                    'background_color' => '#ffffff',
+                    'background_image' => [
+                        'url' => AEO_CORE_URL . 'assets/images/solaris.png',
+                        'id' => '',
+                    ],
+                    'background_position' => 'center center',
+                    'background_repeat' => 'no-repeat',
+                    'background_size' => 'cover',
                     'border_radius' => [
-                        'top' => '12',
-                        'right' => '12',
-                        'bottom' => '12',
-                        'left' => '12',
+                        'top' => '0',
+                        'right' => '0',
+                        'bottom' => '0',
+                        'left' => '0',
+                        'unit' => 'px',
+                        'isLinked' => true,
+                    ],
+                    'padding' => [
+                        'top' => '0',
+                        'right' => '0',
+                        'bottom' => '0',
+                        'left' => '0',
                         'unit' => 'px',
                         'isLinked' => true,
                     ],
@@ -196,12 +291,17 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'elType' => 'widget',
                         'widgetType' => 'heading',
                         'settings' => [
-                            'title' => 'Stunning Slide 3',
-                            'header_size' => 'h3',
-                            'title_color' => '#111111',
+                            'title' => 'SOLARIS<br>SANCTUARY',
+                            'header_size' => 'h2',
+                            'title_color' => '#ffffff',
+                            'align' => 'center',
                             'typography_typography' => 'custom',
                             'typography_font_family' => 'Outfit',
-                            'typography_font_weight' => '700',
+                            'typography_font_weight' => '800',
+                            'typography_font_size' => [
+                                'size' => 48,
+                                'unit' => 'px',
+                            ],
                             'margin' => [
                                 'bottom' => '15',
                                 'unit' => 'px',
@@ -213,77 +313,17 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'elType' => 'widget',
                         'widgetType' => 'text-editor',
                         'settings' => [
-                            'editor' => 'Supports standard layout, coverflow effects, fade modes, centered slides, and fully responsive views.',
-                            'text_color' => '#666666',
-                            'margin' => [
-                                'bottom' => '20',
-                                'unit' => 'px',
-                            ],
-                        ],
-                    ],
-                    [
-                        'id' => $this->generate_elementor_id(),
-                        'elType' => 'widget',
-                        'widgetType' => 'button',
-                        'settings' => [
-                            'text' => 'View Features',
-                            'button_text_color' => '#ffffff',
-                            'background_color' => '#d4008e',
-                            'border_radius' => [
-                                'top' => '8',
-                                'right' => '8',
-                                'bottom' => '8',
-                                'left' => '8',
-                                'unit' => 'px',
-                                'isLinked' => true,
-                            ],
-                        ],
-                    ],
-                ],
-            ],
-            [
-                'id' => $this->generate_elementor_id(),
-                'elType' => 'container',
-                'settings' => [
-                    '_title' => esc_html__( 'Slide #4', 'aeo-core' ),
-                    'background_background' => 'classic',
-                    'background_color' => '#ffffff',
-                    'border_radius' => [
-                        'top' => '12',
-                        'right' => '12',
-                        'bottom' => '12',
-                        'left' => '12',
-                        'unit' => 'px',
-                        'isLinked' => true,
-                    ],
-                ],
-                'elements' => [
-                    [
-                        'id' => $this->generate_elementor_id(),
-                        'elType' => 'widget',
-                        'widgetType' => 'heading',
-                        'settings' => [
-                            'title' => 'Stunning Slide 4',
-                            'header_size' => 'h3',
-                            'title_color' => '#111111',
+                            'editor' => 'A self-sustaining bio-dome oasis engineered on the sun-scorched dunes of Solaris-IV. Witness the triumph of synthetic botany.',
+                            'align' => 'center',
+                            'text_color' => '#e1e1e1',
                             'typography_typography' => 'custom',
                             'typography_font_family' => 'Outfit',
-                            'typography_font_weight' => '700',
-                            'margin' => [
-                                'bottom' => '15',
+                            'typography_font_size' => [
+                                'size' => 16,
                                 'unit' => 'px',
                             ],
-                        ],
-                    ],
-                    [
-                        'id' => $this->generate_elementor_id(),
-                        'elType' => 'widget',
-                        'widgetType' => 'text-editor',
-                        'settings' => [
-                            'editor' => 'Perfect for showcase websites, doctor portfolios, testimonials, and clean modern product displays.',
-                            'text_color' => '#666666',
                             'margin' => [
-                                'bottom' => '20',
+                                'bottom' => '25',
                                 'unit' => 'px',
                             ],
                         ],
@@ -293,7 +333,8 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'elType' => 'widget',
                         'widgetType' => 'button',
                         'settings' => [
-                            'text' => 'Learn More',
+                            'text' => 'Enter Dome',
+                            'align' => 'center',
                             'button_text_color' => '#ffffff',
                             'background_color' => '#d4008e',
                             'border_radius' => [
@@ -424,7 +465,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
             [
                 'label' => 'Slides Per View',
                 'type' => \Elementor\Controls_Manager::SELECT,
-                'default' => '3',
+                'default' => '1',
                 'tablet_default' => '2',
                 'mobile_default' => '1',
                 'render_type' => 'template',
@@ -480,7 +521,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                 ],
                 'default' => [
                     'unit' => 'px',
-                    'size' => 20,
+                    'size' => 0,
                 ],
                 'render_type' => 'template',
                 'condition' => [
@@ -2280,7 +2321,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
         $swiper_attrs['data-rewind'] = esc_attr($settings['rewind']);
         
         // Responsive Columns
-        $swiper_attrs['data-spv'] = esc_attr(!empty($settings['slides_per_view']) ? $settings['slides_per_view'] : '3');
+        $swiper_attrs['data-spv'] = esc_attr(!empty($settings['slides_per_view']) ? $settings['slides_per_view'] : '1');
         $swiper_attrs['data-spv-tablet'] = esc_attr(!empty($settings['slides_per_view_tablet']) ? $settings['slides_per_view_tablet'] : (!empty($settings['slides_per_view']) ? $settings['slides_per_view'] : '2'));
         $swiper_attrs['data-spv-mobile'] = esc_attr(!empty($settings['slides_per_view_mobile']) ? $settings['slides_per_view_mobile'] : (!empty($settings['slides_per_view']) ? $settings['slides_per_view'] : '1'));
         
@@ -2427,7 +2468,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
         ?>
         <div class="aeo-advanced-carousel-wrapper arrow-align-{{ settings.arrow_alignment }} arrow-pos-{{ settings.arrow_position_preset || 'middle-left' }} pag-pos-{{ settings.pagination_position_preset || 'bottom-center' }} num-pos-{{ settings.number_position_preset || 'top-right' }} {{ settings.equal_height === 'yes' ? 'aeo-carousel-equal-height' : '' }}">
             <div class="swiper aeo-advanced-swiper"
-                data-spv="{{ settings.slides_per_view || '3' }}"
+                data-spv="{{ settings.slides_per_view || '1' }}"
                 data-spv-tablet="{{ settings.slides_per_view_tablet || settings.slides_per_view || '2' }}"
                 data-spv-mobile="{{ settings.slides_per_view_mobile || settings.slides_per_view || '1' }}"
                 data-slides-to-scroll="{{ settings.slides_to_scroll || '1' }}"
