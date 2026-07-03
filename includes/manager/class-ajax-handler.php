@@ -24,6 +24,10 @@ class Ajax {
      * @return void
      */
     public function load_more_handler(): void {
+        if (!check_ajax_referer('aeo-core-load-more-nonce', 'nonce', false)) {
+            wp_send_json_error('Security check failed');
+        }
+
         if (empty($_POST['widget_type']) || empty($_POST['settings'])) {
             wp_send_json_error('Invalid parameters');
         }

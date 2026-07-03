@@ -236,6 +236,7 @@
         const maxPages = parseInt($btn.data('max-pages')) || 1;
         let currentPage = parseInt($btn.data('current-page')) || 1;
         const settings = $btn.data('settings');
+        const nonce = $btn.data('nonce');
 
         const nextPage = currentPage + 1;
         const originalText = $btn.text();
@@ -253,7 +254,8 @@
                 action: 'aeo_core_load_more',
                 page: nextPage,
                 widget_type: widgetType,
-                settings: settings
+                settings: settings,
+                nonce: nonce
             },
             success: function (response) {
                 $btn.removeClass('loading');

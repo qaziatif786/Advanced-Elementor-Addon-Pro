@@ -1163,6 +1163,7 @@ class Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
 				echo 'data-widget-type="' . esc_attr($this->get_name()) . '" ';
 				echo 'data-max-pages="' . esc_attr($query->max_num_pages) . '" ';
 				echo 'data-current-page="' . esc_attr($paged) . '" ';
+				echo 'data-nonce="' . esc_attr(wp_create_nonce('aeo-core-load-more-nonce')) . '" ';
 				echo 'data-settings="' . esc_attr(wp_json_encode($settings)) . '">';
 				echo esc_html($load_more_text);
 				echo '</button>';
