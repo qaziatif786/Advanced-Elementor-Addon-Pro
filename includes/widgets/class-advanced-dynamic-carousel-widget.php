@@ -15,7 +15,7 @@ class Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
     }
 
     public function get_title() {
-        return 'Slide Builder (Drag & Drop)';
+        return 'Slider Builder (Drag & Drop)';
     }
 
     public function get_description() {
