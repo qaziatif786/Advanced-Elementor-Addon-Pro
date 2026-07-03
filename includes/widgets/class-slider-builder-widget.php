@@ -52,7 +52,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                     ],
                     'flex_direction' => 'column',
                     'justify_content' => 'center',
-                    'align_items' => 'center',
+                    'align_items' => 'flex-start',
                     'align_content' => 'center',
                     'background_background' => 'classic',
                     'background_image' => [
@@ -62,6 +62,8 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                     'background_position' => 'center center',
                     'background_repeat' => 'no-repeat',
                     'background_size' => 'cover',
+                    'background_overlay_background' => 'classic',
+                    'background_overlay_color' => '#000000BD',
                     'border_radius' => [
                         'top' => '0',
                         'right' => '0',
@@ -74,9 +76,9 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'top' => '0',
                         'right' => '0',
                         'bottom' => '0',
-                        'left' => '0',
+                        'left' => '100',
                         'unit' => 'px',
-                        'isLinked' => true,
+                        'isLinked' => false,
                     ],
                 ],
                 'elements' => [
@@ -88,7 +90,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                             'title' => 'NEO-TOKYO<br>HORIZON',
                             'header_size' => 'h2',
                             'title_color' => '#ffffff',
-                            'align' => 'center',
+                            'align' => 'left',
                             'typography_typography' => 'custom',
                             'typography_font_family' => 'Outfit',
                             'typography_font_weight' => '800',
@@ -108,8 +110,13 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'widgetType' => 'text-editor',
                         'settings' => [
                             'editor' => 'Step into a world where high tech meets low life. Experience the neon rain reflections, autonomous drones, and digital dreams of a city that never sleeps.',
-                            'align' => 'center',
+                            'align' => 'left',
                             'text_color' => '#e1e1e1',
+                            '_width' => 'custom',
+                            '_custom_width' => [
+                                'size' => 600,
+                                'unit' => 'px',
+                            ],
                             'typography_typography' => 'custom',
                             'typography_font_family' => 'Outfit',
                             'typography_font_size' => [
@@ -128,7 +135,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'widgetType' => 'button',
                         'settings' => [
                             'text' => 'Enter Dome',
-                            'align' => 'center',
+                            'align' => 'left',
                             'button_text_color' => '#ffffff',
                             'background_color' => '#d4008e',
                             'border_radius' => [
@@ -155,7 +162,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                     ],
                     'flex_direction' => 'column',
                     'justify_content' => 'center',
-                    'align_items' => 'center',
+                    'align_items' => 'flex-start',
                     'align_content' => 'center',
                     'background_background' => 'classic',
                     'background_image' => [
@@ -165,6 +172,8 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                     'background_position' => 'center center',
                     'background_repeat' => 'no-repeat',
                     'background_size' => 'cover',
+                    'background_overlay_background' => 'classic',
+                    'background_overlay_color' => '#000000BD',
                     'border_radius' => [
                         'top' => '0',
                         'right' => '0',
@@ -177,9 +186,9 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'top' => '0',
                         'right' => '0',
                         'bottom' => '0',
-                        'left' => '0',
+                        'left' => '100',
                         'unit' => 'px',
-                        'isLinked' => true,
+                        'isLinked' => false,
                     ],
                 ],
                 'elements' => [
@@ -191,7 +200,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                             'title' => 'COSMIC<br>CRADLE',
                             'header_size' => 'h2',
                             'title_color' => '#ffffff',
-                            'align' => 'center',
+                            'align' => 'left',
                             'typography_typography' => 'custom',
                             'typography_font_family' => 'Outfit',
                             'typography_font_weight' => '800',
@@ -211,8 +220,13 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'widgetType' => 'text-editor',
                         'settings' => [
                             'editor' => 'Journey to the outer edges of the galaxy where giant stars are born in clouds of dust and colored gas. Witness creation on a celestial scale.',
-                            'align' => 'center',
+                            'align' => 'left',
                             'text_color' => '#e1e1e1',
+                            '_width' => 'custom',
+                            '_custom_width' => [
+                                'size' => 600,
+                                'unit' => 'px',
+                            ],
                             'typography_typography' => 'custom',
                             'typography_font_family' => 'Outfit',
                             'typography_font_size' => [
@@ -231,7 +245,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'widgetType' => 'button',
                         'settings' => [
                             'text' => 'Voyage',
-                            'align' => 'center',
+                            'align' => 'left',
                             'button_text_color' => '#ffffff',
                             'background_color' => '#d4008e',
                             'border_radius' => [
@@ -258,7 +272,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                     ],
                     'flex_direction' => 'column',
                     'justify_content' => 'center',
-                    'align_items' => 'center',
+                    'align_items' => 'flex-start',
                     'align_content' => 'center',
                     'background_background' => 'classic',
                     'background_image' => [
@@ -268,6 +282,8 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                     'background_position' => 'center center',
                     'background_repeat' => 'no-repeat',
                     'background_size' => 'cover',
+                    'background_overlay_background' => 'classic',
+                    'background_overlay_color' => '#000000BD',
                     'border_radius' => [
                         'top' => '0',
                         'right' => '0',
@@ -280,9 +296,9 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'top' => '0',
                         'right' => '0',
                         'bottom' => '0',
-                        'left' => '0',
+                        'left' => '100',
                         'unit' => 'px',
-                        'isLinked' => true,
+                        'isLinked' => false,
                     ],
                 ],
                 'elements' => [
@@ -294,7 +310,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                             'title' => 'SOLARIS<br>SANCTUARY',
                             'header_size' => 'h2',
                             'title_color' => '#ffffff',
-                            'align' => 'center',
+                            'align' => 'left',
                             'typography_typography' => 'custom',
                             'typography_font_family' => 'Outfit',
                             'typography_font_weight' => '800',
@@ -314,8 +330,13 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'widgetType' => 'text-editor',
                         'settings' => [
                             'editor' => 'A self-sustaining bio-dome oasis engineered on the sun-scorched dunes of Solaris-IV. Witness the triumph of synthetic botany.',
-                            'align' => 'center',
+                            'align' => 'left',
                             'text_color' => '#e1e1e1',
+                            '_width' => 'custom',
+                            '_custom_width' => [
+                                'size' => 600,
+                                'unit' => 'px',
+                            ],
                             'typography_typography' => 'custom',
                             'typography_font_family' => 'Outfit',
                             'typography_font_size' => [
@@ -334,7 +355,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'widgetType' => 'button',
                         'settings' => [
                             'text' => 'Enter Dome',
-                            'align' => 'center',
+                            'align' => 'left',
                             'button_text_color' => '#ffffff',
                             'background_color' => '#d4008e',
                             'border_radius' => [
