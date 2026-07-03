@@ -12,11 +12,15 @@ class Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
     }
 
     public function get_title() {
-        return 'Dynamic Post Carousel';
+        return 'Post Slider & Carousel';
+    }
+
+    public function get_description() {
+        return 'Display your latest blog posts, case studies, or custom post types in a touch-friendly responsive carousel with custom design and navigation controls.';
     }
 
     public function get_icon() {
-        return 'eicon-post-list';
+        return 'eicon-post-slider';
     }
 
     public function get_categories() {

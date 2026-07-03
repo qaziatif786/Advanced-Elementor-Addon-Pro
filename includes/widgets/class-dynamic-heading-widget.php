@@ -12,11 +12,15 @@ class Dynamic_Heading_Widget extends \Elementor\Widget_Base {
     }
 
     public function get_title() {
-        return 'Heading';
+        return 'Fancy Multi-Color Headline';
+    }
+
+    public function get_description() {
+        return 'Create eye-catching headings with dual/triple colors, custom text-gradients, text-stroke, outlines, and background-clip mask effects.';
     }
 
     public function get_icon() {
-        return 'eicon-heading';
+        return 'eicon-animated-headline';
     }
 
     public function get_categories() {

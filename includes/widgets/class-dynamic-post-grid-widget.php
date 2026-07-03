@@ -12,11 +12,15 @@ class Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
     }
 
     public function get_title() {
-        return 'Dynamic Post Grid';
+        return 'Post Grid & Masonry';
+    }
+
+    public function get_description() {
+        return 'Display blog posts, portfolios, or products in a clean grid or masonry layout with customizable columns, styles, and AJAX Load More pagination.';
     }
 
     public function get_icon() {
-        return 'eicon-post-list';
+        return 'eicon-gallery-grid';
     }
 
     public function get_categories() {

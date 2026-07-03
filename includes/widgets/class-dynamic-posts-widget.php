@@ -12,7 +12,11 @@ class Dynamic_Posts_Widget extends \Elementor\Widget_Base {
     }
 
     public function get_title() {
-        return 'Dynamic Posts';
+        return 'Hybrid Post List Builder';
+    }
+
+    public function get_description() {
+        return 'A flexible widget to query any content types and instantly toggle layouts between Grid and Carousel styles depending on your page needs.';
     }
 
     public function get_icon() {

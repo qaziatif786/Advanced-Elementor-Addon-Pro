@@ -15,7 +15,11 @@ class Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
     }
 
     public function get_title() {
-        return 'Advanced Dynamic Carousel';
+        return 'Slide Builder (Drag & Drop)';
+    }
+
+    public function get_description() {
+        return 'Create custom sliders by dragging and dropping any Elementor widgets directly inside each slide. Perfect for testimonials or custom layouts.';
     }
 
     public function get_icon() {

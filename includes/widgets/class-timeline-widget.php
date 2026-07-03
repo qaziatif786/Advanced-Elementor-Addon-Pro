@@ -12,7 +12,11 @@ class Timeline_Widget extends \Elementor\Widget_Base {
     }
 
     public function get_title() {
-        return 'Timeline';
+        return 'Roadmap & History Timeline';
+    }
+
+    public function get_description() {
+        return 'Showcase your company milestones, project history, or product roadmap in a beautiful vertical timeline with custom icons, images, and text.';
     }
 
     public function get_icon() {

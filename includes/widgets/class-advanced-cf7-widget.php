@@ -12,7 +12,11 @@ class Advanced_CF7_Widget extends \Elementor\Widget_Base {
     }
 
     public function get_title() {
-        return 'Advanced Contact Form 7';
+        return 'Contact Form 7 Customizer';
+    }
+
+    public function get_description() {
+        return 'Design and style any Contact Form 7 form directly inside Elementor with full layout, typography, and button customization.';
     }
 
     public function get_icon() {
