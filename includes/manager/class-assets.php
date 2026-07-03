@@ -214,28 +214,28 @@ class Assets {
             'aeo-core-dynamic-posts',
             AEO_CORE_URL . 'assets/css/widget.css',
             ['swiper'],
-            time()
+            AEO_CORE_VERSION
         );
 
         wp_register_style(
             'aeo-core-cf7-widget',
             AEO_CORE_URL . 'assets/css/cf7-widget.css',
             [],
-            time()
+            AEO_CORE_VERSION
         );
 
         wp_register_style(
             'aeo-core-dynamic-heading',
             AEO_CORE_URL . 'assets/css/dynamic-heading.css',
             [],
-            time()
+            AEO_CORE_VERSION
         );
 
         wp_register_style(
             'aeo-core-timeline',
             AEO_CORE_URL . 'assets/css/timeline.css',
             [],
-            time()
+            AEO_CORE_VERSION
         );
 
         /*
@@ -247,7 +247,7 @@ class Assets {
             'aeo-core-widget',
             AEO_CORE_URL . 'assets/js/widget.js',
             ['jquery', 'swiper'],
-            time(),
+            AEO_CORE_VERSION,
             true
         );
 
@@ -255,7 +255,7 @@ class Assets {
             'aeo-core-cf7-widget',
             AEO_CORE_URL . 'assets/js/cf7-widget.js',
             ['jquery', 'elementor-frontend'],
-            time(),
+            AEO_CORE_VERSION,
             true
         );
 
@@ -263,7 +263,7 @@ class Assets {
             'aeo-core-timeline',
             AEO_CORE_URL . 'assets/js/timeline.js',
             ['jquery', 'elementor-frontend'],
-            time(),
+            AEO_CORE_VERSION,
             true
         );
     }

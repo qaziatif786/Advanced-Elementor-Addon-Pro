@@ -13,6 +13,7 @@ if (!defined('ABSPATH')) exit;
 
 define('AEO_CORE_PATH', plugin_dir_path(__FILE__));
 define('AEO_CORE_URL', plugin_dir_url(__FILE__));
+define('AEO_CORE_VERSION', '1.0.0');
 
 /**
  * Class Core
