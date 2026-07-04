@@ -2166,9 +2166,10 @@ class Advanced_Dynamic_Carousel_Widget extends Widget_Nested_Base {
                 'label' => 'Fade Edges (Shadow Effect)',
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'default' => 'no',
+                'prefix_class' => 'aeo-fade-edges-',
                 'render_type' => 'template',
                 'selectors' => [
-                    '{{WRAPPER}} .aeo-advanced-swiper' => '-webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,1) var(--aeo-fade-width, 10%), rgba(0,0,0,1) calc(100% - var(--aeo-fade-width, 10%)), rgba(0,0,0,0)); mask-image: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,1) var(--aeo-fade-width, 10%), rgba(0,0,0,1) calc(100% - var(--aeo-fade-width, 10%)), rgba(0,0,0,0));',
+                    '{{WRAPPER}}.aeo-fade-edges-yes .aeo-advanced-swiper' => '-webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,1) var(--aeo-fade-width, 10%), rgba(0,0,0,1) calc(100% - var(--aeo-fade-width, 10%)), rgba(0,0,0,0)); mask-image: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,1) var(--aeo-fade-width, 10%), rgba(0,0,0,1) calc(100% - var(--aeo-fade-width, 10%)), rgba(0,0,0,0));',
                 ],
             ]
         );

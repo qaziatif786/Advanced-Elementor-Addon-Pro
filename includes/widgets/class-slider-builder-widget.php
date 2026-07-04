@@ -464,22 +464,6 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
             ]
         );
 
-        $this->add_control(
-            'direction',
-            [
-                'label' => 'Direction',
-                'type' => \Elementor\Controls_Manager::SELECT,
-                'default' => 'horizontal',
-                'render_type' => 'template',
-                'options' => [
-                    'horizontal' => 'Horizontal',
-                    'vertical' => 'Vertical',
-                ],
-                'condition' => [
-                    'carousel_type!' => 'fade',
-                ],
-            ]
-        );
 
         $this->add_responsive_control(
             'slides_per_view',
@@ -568,9 +552,6 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'default' => 'no',
                 'render_type' => 'template',
-                'condition' => [
-                    'direction' => 'horizontal',
-                ],
             ]
         );
 
@@ -2228,9 +2209,10 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                 'label' => 'Fade Edges (Shadow Effect)',
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'default' => 'no',
+                'prefix_class' => 'aeo-fade-edges-',
                 'render_type' => 'template',
                 'selectors' => [
-                    '{{WRAPPER}} .aeo-advanced-swiper' => '-webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,1) var(--aeo-fade-width, 10%), rgba(0,0,0,1) calc(100% - var(--aeo-fade-width, 10%)), rgba(0,0,0,0)); mask-image: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,1) var(--aeo-fade-width, 10%), rgba(0,0,0,1) calc(100% - var(--aeo-fade-width, 10%)), rgba(0,0,0,0));',
+                    '{{WRAPPER}}.aeo-fade-edges-yes .aeo-advanced-swiper' => '-webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,1) var(--aeo-fade-width, 10%), rgba(0,0,0,1) calc(100% - var(--aeo-fade-width, 10%)), rgba(0,0,0,0)); mask-image: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,1) var(--aeo-fade-width, 10%), rgba(0,0,0,1) calc(100% - var(--aeo-fade-width, 10%)), rgba(0,0,0,0));',
                 ],
             ]
         );
@@ -2335,7 +2317,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
         // Prepare Swiper Attributes
         $swiper_attrs = [];
         $swiper_attrs['data-type'] = esc_attr($settings['carousel_type']);
-        $swiper_attrs['data-direction'] = esc_attr($settings['direction']);
+        $swiper_attrs['data-direction'] = esc_attr(!empty($settings['direction']) ? $settings['direction'] : 'horizontal');
         $swiper_attrs['data-speed'] = esc_attr($settings['transition_speed']);
         $swiper_attrs['data-easing'] = esc_attr($settings['easing']);
         $swiper_attrs['data-loop'] = esc_attr($settings['loop']);
