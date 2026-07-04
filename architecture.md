@@ -62,7 +62,8 @@ graph TD
     Includes --> Widgets[widgets/]
     Widgets --> GridW[class-dynamic-post-grid-widget.php]
     Widgets --> CaroW[class-dynamic-post-carousel-widget.php]
-    Widgets --> SliderB[class-advanced-dynamic-carousel-widget.php]
+    Widgets --> CarouselB[class-advanced-dynamic-carousel-widget.php]
+    Widgets --> SliderB[class-slider-builder-widget.php]
     Widgets --> CF7W[class-advanced-cf7-widget.php]
     Widgets --> HeadW[class-dynamic-heading-widget.php]
     Widgets --> TimeW[class-timeline-widget.php]
@@ -129,8 +130,15 @@ classDiagram
         +aeo_core_get_query(settings)
     }
 
-    class Slider_Builder_Widget {
+    class Carousel_Builder_Widget {
         +get_name() -- aeo_advanced_dynamic_carousel
+        +get_title() -- Carousel Builder
+        +register_controls()
+        +render()
+    }
+
+    class Slider_Builder_Widget {
+        +get_name() -- aeo_slider_builder
         +get_title() -- Slider Builder (Drag & Drop)
         +register_controls()
         +render()
@@ -142,6 +150,7 @@ classDiagram
     
     Widget_Loader --> Style_Controls : Loads style registers
     Widget_Loader --> Render_Helper : Loads output formatters
+    Widget_Loader --> Carousel_Builder_Widget : Registers to Elementor
     Widget_Loader --> Slider_Builder_Widget : Registers to Elementor
 ```
 
