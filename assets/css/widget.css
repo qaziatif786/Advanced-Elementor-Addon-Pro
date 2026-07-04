@@ -848,6 +848,11 @@
     box-sizing: border-box !important;
 }
 
+/* Slider Builder specific editor layout - default to 1 slide per view to avoid layout flash on load */
+.elementor-editor-active .elementor-widget-aeo_slider_builder .aeo-advanced-swiper-wrapper > .elementor-element {
+    width: calc((100% - (var(--aeo-editor-spv, 1) - 1) * var(--aeo-editor-gap, 0px)) / var(--aeo-editor-spv, 1)) !important;
+}
+
 /* Slide container visual defaults with zero specificity so Elementor per-element CSS can override */
 :where(.elementor-editor-active .aeo-advanced-swiper-wrapper > .elementor-element) {
     min-height: 150px;
