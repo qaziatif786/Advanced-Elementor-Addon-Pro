@@ -84,50 +84,57 @@ class Position_Extender {
                 'type' => \Elementor\Controls_Manager::SELECT,
                 'default' => isset( $existing['default'] ) ? $existing['default'] : '',
                 'options' => $new_options,
-                'prefix_class' => 'elementor%s-position-',
+                'prefix_class' => 'elementor%s-',
                 'frontend_available' => true,
             ]
         );
 
         // Modify the controls array using Closure binding to insert the new controls exactly where the original control was!
-        $reorder_controls = function() use ( $position_control_id, $controls ) {
-            $current_controls = $this->_controls;
-            $new_controls = [];
+        $stack_id = $element->get_unique_name();
+        $reorder_controls = \Closure::bind(
+            function() use ( $stack_id, $position_control_id, $controls ) {
+                if ( isset( $this->stacks[ $stack_id ]['controls'] ) ) {
+                    $current_controls = $this->stacks[ $stack_id ]['controls'];
+                    $new_controls = [];
 
-            // We iterate over the ORIGINAL controls list to keep the exact original order
-            foreach ( $controls as $key => $val ) {
-                if ( $key === $position_control_id ) {
-                    // Grab the newly registered responsive controls from $current_controls
-                    foreach ( [ $position_control_id, $position_control_id . '_tablet', $position_control_id . '_mobile' ] as $pk ) {
-                        if ( isset( $current_controls[ $pk ] ) ) {
-                            $new_controls[ $pk ] = $current_controls[ $pk ];
+                    // We iterate over the ORIGINAL controls list to keep the exact original order
+                    foreach ( $controls as $key => $val ) {
+                        if ( $key === $position_control_id ) {
+                            // Grab the newly registered responsive controls from $current_controls
+                            foreach ( [ $position_control_id, $position_control_id . '_tablet', $position_control_id . '_mobile' ] as $pk ) {
+                                if ( isset( $current_controls[ $pk ] ) ) {
+                                    $new_controls[ $pk ] = $current_controls[ $pk ];
+                                }
+                            }
+                            continue;
+                        }
+                        
+                        // Skip the new responsive keys if they are encountered elsewhere in the loop
+                        if ( $key === $position_control_id . '_tablet' || $key === $position_control_id . '_mobile' ) {
+                            continue;
+                        }
+
+                        // If the key is in current_controls, copy it
+                        if ( isset( $current_controls[ $key ] ) ) {
+                            $new_controls[ $key ] = $current_controls[ $key ];
                         }
                     }
-                    continue;
-                }
-                
-                // Skip the new responsive keys if they are encountered elsewhere in the loop
-                if ( $key === $position_control_id . '_tablet' || $key === $position_control_id . '_mobile' ) {
-                    continue;
-                }
 
-                // If the key is in current_controls, copy it
-                if ( isset( $current_controls[ $key ] ) ) {
-                    $new_controls[ $key ] = $current_controls[ $key ];
+                    // Also copy any controls that were added after $controls was captured
+                    foreach ( $current_controls as $key => $val ) {
+                        if ( ! isset( $new_controls[ $key ] ) ) {
+                            $new_controls[ $key ] = $val;
+                        }
+                    }
+
+                    $this->stacks[ $stack_id ]['controls'] = $new_controls;
                 }
-            }
+            },
+            \Elementor\Plugin::$instance->controls_manager,
+            'Elementor\Controls_Manager'
+        );
 
-            // Also copy any controls that were added after $controls was captured
-            foreach ( $current_controls as $key => $val ) {
-                if ( ! isset( $new_controls[ $key ] ) ) {
-                    $new_controls[ $key ] = $val;
-                }
-            }
-
-            $this->_controls = $new_controls;
-        };
-
-        $reorder_controls->call( $element );
+        $reorder_controls();
 
         $element->__amna_position_replaced = true;
 
