@@ -38,9 +38,23 @@ class Hover_Binder {
             1
         );
 
-        // Inject hover CSS rules into the post stylesheet at parse time
+        // Inject hover CSS rules into the stylesheet at parse time
         add_action(
             'elementor/css-file/post/parse',
+            [$this, 'inject_hover_css'],
+            10,
+            1
+        );
+
+        add_action(
+            'elementor/css-file/preview/parse',
+            [$this, 'inject_hover_css'],
+            10,
+            1
+        );
+
+        add_action(
+            'elementor/css-file/document/parse',
             [$this, 'inject_hover_css'],
             10,
             1
