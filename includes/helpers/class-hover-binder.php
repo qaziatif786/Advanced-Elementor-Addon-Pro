@@ -73,6 +73,7 @@ class Hover_Binder {
                 'label_off'    => esc_html__('Off', 'advanced-elementor-addon'),
                 'return_value' => 'yes',
                 'default'      => '',
+                'description'  => esc_html__('Enable this to coordinate animations and sync hover effects between this container and any child widget. When enabled, copying this container\'s Interaction ID and choosing it from the widget\'s Hover Interaction dropdown will link their hover states.', 'advanced-elementor-addon'),
                 'frontend_available' => true,
             ]
         );
