@@ -196,11 +196,21 @@ class Hover_Binder {
 
                     if (empty($properties)) continue;
 
-                    $new_selector = preg_replace(
-                        '/' . $escaped_child . '(.*?):hover(.*)/i',
-                        $parent_selector . ':hover ' . $child_selector . '$1$2',
-                        $original_selector
-                    );
+                    $selectors = explode(',', $original_selector);
+                    $new_selectors = [];
+                    foreach ($selectors as $sel) {
+                        $sel = trim($sel);
+                        if (strpos($sel, $child_selector) !== false && strpos($sel, ':hover') !== false) {
+                            $new_selectors[] = preg_replace(
+                                '/' . $escaped_child . '(.*?):hover(.*)/i',
+                                $parent_selector . ':hover ' . $child_selector . '$1$2',
+                                $sel
+                            );
+                        } else {
+                            $new_selectors[] = $sel;
+                        }
+                    }
+                    $new_selector = implode(', ', $new_selectors);
 
                     $raw_css .= "\n{$new_selector} {{$properties}}";
                 }
