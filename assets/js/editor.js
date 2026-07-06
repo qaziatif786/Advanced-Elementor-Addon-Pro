@@ -309,7 +309,7 @@
             });
         }
  
-        // Hook into panel render to inject the element ID
+        // Hook into panel render and preview events
         if (window.elementor) {
             elementor.on('panel:open', function() {
                 setTimeout(updateContainerIdDisplay, 200);
@@ -319,12 +319,19 @@
             elementor.on('preview:loaded', function() {
                 setTimeout(updateEditorHoverBindStyles, 1000);
             });
- 
+
+            // Bind to element models collection changes to ensure styles are updated instantly on load/edit
+            if (elementor.elements) {
+                elementor.elements.on('change add remove reset', function() {
+                    setTimeout(updateEditorHoverBindStyles, 200);
+                });
+            }
+
             jQuery(document).on('click', '.elementor-panel-navigation-tab', function() {
                 setTimeout(updateContainerIdDisplay, 200);
                 setTimeout(updateEditorHoverBindStyles, 300);
             });
- 
+
             jQuery(document).on('click', '.elementor-control-section__toggle', function() {
                 setTimeout(updateContainerIdDisplay, 150);
                 setTimeout(updateEditorHoverBindStyles, 350);
