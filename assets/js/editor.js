@@ -72,27 +72,78 @@
         };
 
         /**
-         * Rebuild options of the hover-bind dropdown for widgets
+        /**
+         * Rebuild options of the hover-bind dropdown for widgets (only show parent containers)
          */
         jQuery(document).on('focus mousedown', 'select[data-setting="aeo_element_hover_bind_to"]', function() {
             var $select      = jQuery(this);
             var currentValue = $select.val();
-            var containers   = getEnabledHoverContainers();
+
+            // Find currently edited element model
+            var editedElement = elementor.getPanelView &&
+                                elementor.getPanelView().getCurrentPageView &&
+                                elementor.getPanelView().getCurrentPageView().getOption &&
+                                elementor.getPanelView().getCurrentPageView().getOption('editedElementView');
+
+            var parentContainers = [];
+            if (editedElement && editedElement.model) {
+                var currentModel = editedElement.model;
+                var visited = new Set();
+                while (currentModel) {
+                    var parentModel = currentModel.get('parent');
+                    if (!parentModel) {
+                        var container = currentModel.getContainer && currentModel.getContainer();
+                        var parentContainer = container && container.parent;
+                        parentModel = parentContainer && parentContainer.model;
+                    }
+                    if (parentModel && !visited.has(parentModel.get('id'))) {
+                        visited.add(parentModel.get('id'));
+                        var elType = parentModel.get('elType');
+                        var elId = parentModel.get('id');
+                        var settings = parentModel.get('settings');
+                        if (elType === 'container' && settings) {
+                            var enabled = typeof settings.get === 'function'
+                                ? settings.get('aeo_hover_bind_enabled')
+                                : settings.aeo_hover_bind_enabled;
+                            if (enabled === 'yes' && elId) {
+                                parentContainers.push({ id: elId, label: elId });
+                            }
+                        }
+                        currentModel = parentModel;
+                    } else {
+                        break;
+                    }
+                }
+            }
 
             $select.empty();
             $select.append(jQuery('<option>').val('').text('Select Container...'));
 
-            containers.forEach(function(c) {
+            // Always allow retaining the current value if set
+            if (currentValue && !parentContainers.find(function(c){ return c.id === currentValue; })) {
+                parentContainers.push({ id: currentValue, label: currentValue });
+            }
+
+            parentContainers.forEach(function(c) {
                 var $opt = jQuery('<option>').val(c.id).text(c.label);
                 if (c.id === currentValue) $opt.prop('selected', true);
                 $select.append($opt);
             });
-
-            // If saved value not in list, add it so it's retained
-            if (currentValue && !containers.find(function(c){ return c.id === currentValue; })) {
-                $select.prepend(jQuery('<option>').val(currentValue).text(currentValue).prop('selected', true));
-            }
         });
+
+        // Toggle .aeo-hovered class on hover inside the Elementor editor preview iframe
+        if (window.elementor) {
+            elementor.on('preview:loaded', function() {
+                if (!elementor.$previewContents) return;
+
+                elementor.$previewContents.off('mouseenter mouseleave', '.elementor-element');
+                elementor.$previewContents.on('mouseenter', '.elementor-element', function(e) {
+                    jQuery(this).addClass('aeo-hovered');
+                }).on('mouseleave', '.elementor-element', function(e) {
+                    jQuery(this).removeClass('aeo-hovered');
+                });
+            });
+        }
 
         /**
          * Show the container's element ID inside the "Hover Bind" info box
@@ -195,9 +246,25 @@
                                 var childSel = '.elementor-element-' + m.childId;
                                 var parentSel = '.elementor-element-' + m.parentId;
                                 
-                                if (selector.indexOf(childSel) !== -1 && selector.indexOf(':hover') !== -1) {
-                                    // Replace child:hover with parent:hover child
-                                    var newSelector = selector.replace(childSel + ':hover', parentSel + ':hover ' + childSel);
+                                var parts = selector.split(',');
+                                var newParts = [];
+                                var matched = false;
+                                
+                                parts.forEach(function(part) {
+                                    part = part.trim();
+                                    if (part.indexOf(childSel) !== -1 && part.indexOf(':hover') !== -1) {
+                                        var escapedChild = childSel.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+                                        var regex = new RegExp(escapedChild + '(.*?):hover(.*)', 'i');
+                                        var newPart = part.replace(regex, parentSel + ':hover ' + childSel + '$1$2, ' + parentSel + '.aeo-hovered ' + childSel + '$1$2');
+                                        newParts.push(newPart);
+                                        matched = true;
+                                    } else {
+                                        newParts.push(part);
+                                    }
+                                });
+                                
+                                if (matched) {
+                                    var newSelector = newParts.join(', ');
                                     customCss += newSelector + ' { ' + rule.style.cssText + ' }\n';
                                 }
                             });

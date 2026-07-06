@@ -217,7 +217,7 @@ class Hover_Binder {
                         if (strpos($sel, $child_selector) !== false && strpos($sel, ':hover') !== false) {
                             $new_selectors[] = preg_replace(
                                 '/' . $escaped_child . '(.*?):hover(.*)/i',
-                                $parent_selector . ':hover ' . $child_selector . '$1$2',
+                                $parent_selector . ':hover ' . $child_selector . '$1$2, ' . $parent_selector . '.aeo-hovered ' . $child_selector . '$1$2',
                                 $sel
                             );
                         } else {
