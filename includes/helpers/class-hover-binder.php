@@ -58,7 +58,7 @@ class Hover_Binder {
         $element->start_controls_section(
             'section_aeo_hover_bind',
             [
-                'label' => esc_html__('Hover Bind', 'advanced-elementor-addon'),
+                'label' => esc_html__('Hover Interaction', 'advanced-elementor-addon'),
                 'tab'   => \Elementor\Controls_Manager::TAB_ADVANCED,
             ]
         );
@@ -67,7 +67,7 @@ class Hover_Binder {
         $element->add_control(
             'aeo_hover_bind_enabled',
             [
-                'label'        => esc_html__('Enable Hover Bind', 'advanced-elementor-addon'),
+                'label'        => esc_html__('Enable Hover Interaction', 'advanced-elementor-addon'),
                 'type'         => \Elementor\Controls_Manager::SWITCHER,
                 'label_on'     => esc_html__('On', 'advanced-elementor-addon'),
                 'label_off'    => esc_html__('Off', 'advanced-elementor-addon'),
@@ -85,11 +85,11 @@ class Hover_Binder {
                 'raw'  => '
                     <div class="aeo-hover-bind-info">
                         <div class="aeo-hover-id-box">
-                            <span class="aeo-hover-id-label">' . esc_html__('Container Bind ID', 'advanced-elementor-addon') . '</span>
+                            <span class="aeo-hover-id-label">' . esc_html__('Container Interaction ID', 'advanced-elementor-addon') . '</span>
                             <code class="aeo-container-element-id">—</code>
                         </div>
                         <p class="aeo-hover-id-desc">' .
-                            esc_html__('Copy the ID above. Then select each child element, go to its Advanced → Hover Bind tab, and choose this ID from the "Bind Hover to Container ID" dropdown to link its hover effects to this container.', 'advanced-elementor-addon') .
+                            esc_html__('Copy this unique Interaction ID. You can link any other widgets (like buttons, headings, info boxes, or custom widgets) to this container by going to their Advanced → Hover Interaction tab and choosing this ID from the dropdown. When a user hovers over this container, all linked widgets will simultaneously trigger their hover effects!', 'advanced-elementor-addon') .
                         '</p>
                     </div>',
                 'condition' => [
@@ -119,7 +119,7 @@ class Hover_Binder {
         $element->start_controls_section(
             'section_aeo_hover_bind',
             [
-                'label' => esc_html__('Hover Bind', 'advanced-elementor-addon'),
+                'label' => esc_html__('Hover Interaction', 'advanced-elementor-addon'),
                 'tab'   => \Elementor\Controls_Manager::TAB_ADVANCED,
             ]
         );
@@ -130,7 +130,7 @@ class Hover_Binder {
                 'label'       => esc_html__('Bind Hover to Container ID', 'advanced-elementor-addon'),
                 'type'        => \Elementor\Controls_Manager::SELECT,
                 'options'     => $options,
-                'description' => esc_html__('Select the parent container whose hover will trigger this element\'s hover styles.', 'advanced-elementor-addon'),
+                'description' => esc_html__('Select the parent container whose hover will trigger this widget\'s hover styles. This lets you coordinate animations and sync hover effects between any widget and container.', 'advanced-elementor-addon'),
                 'frontend_available' => true,
             ]
         );
