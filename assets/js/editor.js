@@ -79,37 +79,44 @@
             var $select      = jQuery(this);
             var currentValue = $select.val();
 
-            // Find currently edited element model
+            // Find currently edited element view
             var editedElement = elementor.getPanelView &&
                                 elementor.getPanelView().getCurrentPageView &&
                                 elementor.getPanelView().getCurrentPageView().getOption &&
                                 elementor.getPanelView().getCurrentPageView().getOption('editedElementView');
 
+            var container = editedElement && editedElement.getContainer && editedElement.getContainer();
+            if (!container && elementor.getPanelView && elementor.getPanelView().getCurrentPageView) {
+                var currentPageView = elementor.getPanelView().getCurrentPageView();
+                container = currentPageView.getContainer && currentPageView.getContainer();
+            }
+
             var parentContainers = [];
-            if (editedElement && editedElement.model) {
-                var currentModel = editedElement.model;
+            if (container) {
+                var currentContainer = container.parent;
                 var visited = new Set();
-                while (currentModel) {
-                    var parentModel = currentModel.get('parent');
-                    if (!parentModel) {
-                        var container = currentModel.getContainer && currentModel.getContainer();
-                        var parentContainer = container && container.parent;
-                        parentModel = parentContainer && parentContainer.model;
-                    }
-                    if (parentModel && !visited.has(parentModel.get('id'))) {
-                        visited.add(parentModel.get('id'));
-                        var elType = parentModel.get('elType');
-                        var elId = parentModel.get('id');
-                        var settings = parentModel.get('settings');
-                        if (elType === 'container' && settings) {
-                            var enabled = typeof settings.get === 'function'
+                while (currentContainer) {
+                    var elId = currentContainer.id;
+                    var elType = currentContainer.model ? currentContainer.model.get('elType') : '';
+                    if (!elType && currentContainer.get) elType = currentContainer.get('elType');
+                    
+                    if (elId && !visited.has(elId)) {
+                        visited.add(elId);
+                        
+                        var settings = currentContainer.model ? currentContainer.model.get('settings') : null;
+                        var enabled = "no";
+                        if (settings) {
+                            enabled = typeof settings.get === 'function'
                                 ? settings.get('aeo_hover_bind_enabled')
                                 : settings.aeo_hover_bind_enabled;
+                        }
+                        
+                        if (elType === 'container' && settings) {
                             if (enabled === 'yes' && elId) {
                                 parentContainers.push({ id: elId, label: elId });
                             }
                         }
-                        currentModel = parentModel;
+                        currentContainer = currentContainer.parent;
                     } else {
                         break;
                     }
