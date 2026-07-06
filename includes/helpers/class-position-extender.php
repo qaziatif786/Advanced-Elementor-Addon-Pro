@@ -51,38 +51,85 @@ class Position_Extender {
             return;
         }
 
-        // Check if this stack type has already been modified in the global Controls Manager
-        $controls_manager = \Elementor\Plugin::$instance->controls_manager;
-        $stack_id = $element->get_unique_name();
-        $stack = $controls_manager->get_element_stack( $element );
-        
-        if ( is_array( $stack ) && isset( $stack['controls'][ $position_control_id . '_tablet' ] ) ) {
-            return; // Already modified globally for this element type!
+        // Prevent double replacement
+        if ( isset( $element->__amna_position_replaced ) ) {
+            return;
         }
 
         $existing = $controls[ $position_control_id ];
 
+        // If it is already responsive, skip
+        if ( ! empty( $existing['responsive'] ) ) {
+            return;
+        }
+
         // Define our updated options and prefix class
         $new_options = [
             '' => esc_html__( 'Default', 'elementor' ),
-            'static' => esc_html__( 'Static', 'advanced-elementor-addon' ),
-            'relative' => esc_html__( 'Relative', 'advanced-elementor-addon' ),
+            'static' => esc_html__( 'Static', 'amna-core' ),
+            'relative' => esc_html__( 'Relative', 'amna-core' ),
             'absolute' => esc_html__( 'Absolute', 'elementor' ),
             'fixed'    => esc_html__( 'Fixed', 'elementor' ),
-            'sticky'   => esc_html__( 'Sticky', 'advanced-elementor-addon' ),
+            'sticky'   => esc_html__( 'Sticky', 'amna-core' ),
         ];
 
-        // ONLY update the options — do NOT override prefix_class.
-        // Elementor's own prefix_class already generates:
-        //   absolute → elementor-absolute  (Elementor native CSS handles position:absolute)
-        //   fixed    → elementor-fixed     (Elementor native CSS handles position:fixed)
-        // Our CSS in class-assets.php handles the new options: static, relative, sticky.
-        $element->update_control( $position_control_id, [
-            'options' => $new_options,
-        ] );
+        // Call native remove_control to clear standard control
+        $element->remove_control( $position_control_id );
 
+        // Call native add_responsive_control to register them correctly with Elementor's responsive framework
+        $element->add_responsive_control(
+            $position_control_id,
+            [
+                'label' => isset( $existing['label'] ) ? $existing['label'] : esc_html__( 'Position', 'elementor' ),
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'default' => isset( $existing['default'] ) ? $existing['default'] : '',
+                'options' => $new_options,
+                'prefix_class' => 'elementor%s-position-',
+                'frontend_available' => true,
+            ]
+        );
 
-        $element->__aeo_position_replaced = true;
+        // Modify the controls array using Closure binding to insert the new controls exactly where the original control was!
+        $reorder_controls = function() use ( $position_control_id, $controls ) {
+            $current_controls = $this->_controls;
+            $new_controls = [];
+
+            // We iterate over the ORIGINAL controls list to keep the exact original order
+            foreach ( $controls as $key => $val ) {
+                if ( $key === $position_control_id ) {
+                    // Grab the newly registered responsive controls from $current_controls
+                    foreach ( [ $position_control_id, $position_control_id . '_tablet', $position_control_id . '_mobile' ] as $pk ) {
+                        if ( isset( $current_controls[ $pk ] ) ) {
+                            $new_controls[ $pk ] = $current_controls[ $pk ];
+                        }
+                    }
+                    continue;
+                }
+                
+                // Skip the new responsive keys if they are encountered elsewhere in the loop
+                if ( $key === $position_control_id . '_tablet' || $key === $position_control_id . '_mobile' ) {
+                    continue;
+                }
+
+                // If the key is in current_controls, copy it
+                if ( isset( $current_controls[ $key ] ) ) {
+                    $new_controls[ $key ] = $current_controls[ $key ];
+                }
+            }
+
+            // Also copy any controls that were added after $controls was captured
+            foreach ( $current_controls as $key => $val ) {
+                if ( ! isset( $new_controls[ $key ] ) ) {
+                    $new_controls[ $key ] = $val;
+                }
+            }
+
+            $this->_controls = $new_controls;
+        };
+
+        $reorder_controls->call( $element );
+
+        $element->__amna_position_replaced = true;
 
         /*
         |----------------------------------------------------------------------

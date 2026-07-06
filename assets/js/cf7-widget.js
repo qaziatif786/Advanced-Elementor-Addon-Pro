@@ -63,12 +63,14 @@
             // 2. Initialize Label Text Wrapping & Floating Labels
             $form.find('label').each(function() {
                 var $label = $(this);
-                var $input = $label.find('input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="url"], input[type="password"], textarea, select');
+                var $input = $label.find('input, textarea, select').not('input[type="hidden"], input[type="submit"]');
                 
                 if ($input.length) {
                     if ($label.hasClass('aeo-label-wrapped') || $label.hasClass('aeo-floated-processed')) {
                         return;
                     }
+
+                    var isFloatable = $input.filter('input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="url"], input[type="password"], textarea, select').length > 0;
 
                     var $formControl = $label.find('.wpcf7-form-control-wrap, input, select, textarea').first();
                     if ($formControl.length) {
@@ -93,7 +95,7 @@
                             
                             if (beforeNodes.length) {
                                 var $span;
-                                if ($container.hasClass('aeo-cf7-floating-labels')) {
+                                if (isFloatable && $container.hasClass('aeo-cf7-floating-labels')) {
                                     $span = $('<span class="aeo-cf7-floating-label-active"></span>');
                                 } else {
                                     $span = $('<span class="aeo-cf7-label-text"></span>');
@@ -102,19 +104,21 @@
                                 controlDirectChild.before($span);
                                 $(beforeNodes).appendTo($span);
                                 
-                                if ($container.hasClass('aeo-cf7-floating-labels')) {
+                                if (isFloatable && $container.hasClass('aeo-cf7-floating-labels')) {
                                     $label.addClass('aeo-floated-processed');
                                     $label.css('position', 'relative');
                                     
-                                    $input.on('focus', function() {
+                                    var $floatInput = $input.filter('input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="url"], input[type="password"], textarea, select').first();
+                                    
+                                    $floatInput.on('focus', function() {
                                         $span.addClass('floated');
                                     }).on('blur', function() {
-                                        if ($input.val() === '') {
+                                        if ($floatInput.val() === '') {
                                             $span.removeClass('floated');
                                         }
                                     });
 
-                                    if ($input.val() !== '') {
+                                    if ($floatInput.val() !== '') {
                                         $span.addClass('floated');
                                     }
                                 } else {
@@ -126,23 +130,26 @@
                 } else {
                     // Non-nested label handling
                     var labelFor = $label.attr('for');
-                    var $targetInput = labelFor ? $form.find('#' + labelFor) : $label.next().find('input, textarea, select');
+                    var $targetInput = labelFor ? $form.find('#' + labelFor) : $label.next().find('input, textarea, select').not('input[type="hidden"], input[type="submit"]');
                     
                     if ($targetInput.length && !$label.hasClass('aeo-label-wrapped') && !$label.hasClass('aeo-floated-processed')) {
-                        if ($container.hasClass('aeo-cf7-floating-labels')) {
+                        var isFloatable = $targetInput.filter('input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="url"], input[type="password"], textarea, select').length > 0;
+                        
+                        if (isFloatable && $container.hasClass('aeo-cf7-floating-labels')) {
                             $label.addClass('aeo-cf7-floating-label-active');
                             $label.parent().css('position', 'relative');
                             $label.addClass('aeo-floated-processed');
 
-                            $targetInput.on('focus', function() {
+                            var $floatTarget = $targetInput.first();
+                            $floatTarget.on('focus', function() {
                                 $label.addClass('floated');
                             }).on('blur', function() {
-                                if ($targetInput.val() === '') {
+                                if ($floatTarget.val() === '') {
                                     $label.removeClass('floated');
                                 }
                             });
 
-                            if ($targetInput.val() !== '') {
+                            if ($floatTarget.val() !== '') {
                                 $label.addClass('floated');
                             }
                         } else {
