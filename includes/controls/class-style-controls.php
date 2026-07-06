@@ -73,6 +73,10 @@ class Style_Controls {
 				'label' => 'Column Gap',
 				'type' => \Elementor\Controls_Manager::SLIDER,
 				'size_units' => ['px'],
+				'default' => [
+					'size' => 20,
+					'unit' => 'px',
+				],
 
 				'range' => [
 					'px' => [
@@ -161,6 +165,7 @@ class Style_Controls {
             [
                 'label' => 'Background',
                 'type' => \Elementor\Controls_Manager::COLOR,
+                'default' => '#FFFFFF',
 
                 'selectors' => [
                     '{{WRAPPER}} .aeo-core-card' =>
@@ -368,6 +373,23 @@ class Style_Controls {
             [
                 'name' => 'card_border',
                 'selector' => '{{WRAPPER}} .aeo-core-card',
+                'fields_options' => [
+                    'border' => [
+                        'default' => 'solid',
+                    ],
+                    'width' => [
+                        'default' => [
+                            'top' => '1',
+                            'right' => '1',
+                            'bottom' => '1',
+                            'left' => '1',
+                            'isLinked' => true,
+                        ],
+                    ],
+                    'color' => [
+                        'default' => '#DADADA',
+                    ],
+                ],
             ]
         );
 
@@ -382,6 +404,7 @@ class Style_Controls {
             [
                 'label' => 'Hover Border Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
+                'default' => '#041C7B4D',
 
                 'selectors' => [
                     '{{WRAPPER}} .aeo-core-card:hover' =>
@@ -420,6 +443,14 @@ class Style_Controls {
             [
                 'label' => 'Border Radius',
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'default' => [
+                    'top' => '15',
+                    'right' => '15',
+                    'bottom' => '15',
+                    'left' => '15',
+                    'unit' => 'px',
+                    'isLinked' => true,
+                ],
 
                 'selectors' => [
                     '{{WRAPPER}} .aeo-core-card' =>
@@ -462,6 +493,20 @@ class Style_Controls {
             [
                 'name' => 'card_hover_shadow',
                 'selector' => '{{WRAPPER}} .aeo-core-card:hover',
+                'fields_options' => [
+                    'box_shadow_type' => [
+                        'default' => 'yes',
+                    ],
+                    'box_shadow' => [
+                        'default' => [
+                            'horizontal' => 0,
+                            'vertical' => 5,
+                            'blur' => 10,
+                            'spread' => 0,
+                            'color' => 'rgba(0, 0, 0, 0.16)',
+                        ],
+                    ],
+                ],
             ]
         );
 
@@ -571,6 +616,10 @@ class Style_Controls {
             [
                 'label' => 'Width',
                 'type' => \Elementor\Controls_Manager::SLIDER,
+                'default' => [
+                    'size' => 100,
+                    'unit' => '%',
+                ],
 
                 'size_units' => ['px', '%'],
 
@@ -586,6 +635,10 @@ class Style_Controls {
             [
                 'label' => 'Height',
                 'type' => \Elementor\Controls_Manager::SLIDER,
+                'default' => [
+                    'size' => 250,
+                    'unit' => 'px',
+                ],
 
                 'size_units' => ['px'],
 
@@ -776,6 +829,7 @@ class Style_Controls {
             [
                 'label' => 'Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
+                'default' => '#050D24',
 
                 'selectors' => [
                     '{{WRAPPER}} .aeo-core-title' =>
@@ -789,6 +843,7 @@ class Style_Controls {
             [
                 'label' => 'Hover Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
+                'default' => '#041C7B',
 
                 'selectors' => [
                     '{{WRAPPER}} .aeo-core-title:hover' =>
@@ -802,6 +857,29 @@ class Style_Controls {
             [
                 'name' => 'title_typography',
                 'selector' => '{{WRAPPER}} .aeo-core-title',
+                'fields_options' => [
+                    'typography' => [
+                        'default' => 'custom',
+                    ],
+                    'font_family' => [
+                        'default' => 'Plus Jakarta Sans',
+                    ],
+                    'font_size' => [
+                        'default' => [
+                            'size' => 20,
+                            'unit' => 'px',
+                        ],
+                    ],
+                    'font_weight' => [
+                        'default' => '400',
+                    ],
+                    'letter_spacing' => [
+                        'default' => [
+                            'size' => -0.5,
+                            'unit' => 'px',
+                        ],
+                    ],
+                ],
             ]
         );
 		
@@ -855,6 +933,7 @@ class Style_Controls {
             [
                 'label' => 'Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
+                'default' => '#6B7280',
 
                 'selectors' => [
                     '{{WRAPPER}} .aeo-core-excerpt' =>
@@ -881,6 +960,29 @@ class Style_Controls {
             [
                 'name' => 'excerpt_typography',
                 'selector' => '{{WRAPPER}} .aeo-core-excerpt',
+                'fields_options' => [
+                    'typography' => [
+                        'default' => 'custom',
+                    ],
+                    'font_family' => [
+                        'default' => 'Inter',
+                    ],
+                    'font_size' => [
+                        'default' => [
+                            'size' => 14,
+                            'unit' => 'px',
+                        ],
+                    ],
+                    'font_weight' => [
+                        'default' => '400',
+                    ],
+                    'line_height' => [
+                        'default' => [
+                            'size' => 1.65,
+                            'unit' => 'em',
+                        ],
+                    ],
+                ],
             ]
         );
 		
@@ -897,6 +999,10 @@ class Style_Controls {
 				'type' => \Elementor\Controls_Manager::SLIDER,
 				
 				'size_units' => ['px'],
+				'default' => [
+					'size' => 20,
+					'unit' => 'px',
+				],
 
 				'range' => [
 					'px' => [
@@ -1089,6 +1195,26 @@ class Style_Controls {
 			[
 				'name' => 'date_typography',
 				'selector' => '{{WRAPPER}} .aeo-core-date',
+                'fields_options' => [
+                    'typography' => [
+                        'default' => 'custom',
+                    ],
+                    'font_family' => [
+                        'default' => 'Inter',
+                    ],
+                    'font_size' => [
+                        'default' => [
+                            'size' => 12,
+                            'unit' => 'px',
+                        ],
+                    ],
+                    'font_weight' => [
+                        'default' => '300',
+                    ],
+                    'text_transform' => [
+                        'default' => 'uppercase',
+                    ],
+                ],
 			]
 		);
 
@@ -1097,6 +1223,7 @@ class Style_Controls {
 			[
 				'label' => 'Color',
 				'type' => \Elementor\Controls_Manager::COLOR,
+				'default' => '#6B7280',
 
 				'selectors' => [
 					'{{WRAPPER}} .aeo-core-date' => 'color: {{VALUE}};',
@@ -1155,6 +1282,23 @@ class Style_Controls {
 			[
 				'name' => 'reading_time_typography',
 				'selector' => '{{WRAPPER}} .aeo-core-reading-time',
+                'fields_options' => [
+                    'typography' => [
+                        'default' => 'custom',
+                    ],
+                    'font_size' => [
+                        'default' => [
+                            'size' => 12,
+                            'unit' => 'px',
+                        ],
+                    ],
+                    'font_weight' => [
+                        'default' => '300',
+                    ],
+                    'text_transform' => [
+                        'default' => 'uppercase',
+                    ],
+                ],
 			]
 		);
 
@@ -1163,6 +1307,7 @@ class Style_Controls {
 			[
 				'label' => 'Color',
 				'type' => \Elementor\Controls_Manager::COLOR,
+				'default' => '#6B7280',
 
 				'selectors' => [
 					'{{WRAPPER}} .aeo-core-reading-time' => 'color: {{VALUE}};',
@@ -2318,6 +2463,26 @@ public static function register_category_controls($widget) {
 			[
 				'name' => 'load_more_typography',
 				'selector' => '{{WRAPPER}} .aeo-core-load-more-btn',
+                'fields_options' => [
+                    'typography' => [
+                        'default' => 'custom',
+                    ],
+                    'font_size' => [
+                        'default' => [
+                            'size' => 14,
+                            'unit' => 'px',
+                        ],
+                    ],
+                    'font_weight' => [
+                        'default' => '300',
+                    ],
+                    'letter_spacing' => [
+                        'default' => [
+                            'size' => 1,
+                            'unit' => 'px',
+                        ],
+                    ],
+                ],
 			]
 		);
 
@@ -2335,6 +2500,7 @@ public static function register_category_controls($widget) {
 			[
 				'label' => 'Text Color',
 				'type' => \Elementor\Controls_Manager::COLOR,
+				'default' => '#041C7B',
 				'selectors' => [
 					'{{WRAPPER}} .aeo-core-load-more-btn' => 'color: {{VALUE}};',
 				],
@@ -2346,6 +2512,7 @@ public static function register_category_controls($widget) {
 			[
 				'label' => 'Background Color',
 				'type' => \Elementor\Controls_Manager::COLOR,
+				'default' => '#FFFFFF00',
 				'selectors' => [
 					'{{WRAPPER}} .aeo-core-load-more-btn' => 'background-color: {{VALUE}};',
 				],
@@ -2366,6 +2533,7 @@ public static function register_category_controls($widget) {
 			[
 				'label' => 'Text Color',
 				'type' => \Elementor\Controls_Manager::COLOR,
+				'default' => '#FFFFFF',
 				'selectors' => [
 					'{{WRAPPER}} .aeo-core-load-more-btn:hover' => 'color: {{VALUE}};',
 				],
@@ -2377,6 +2545,7 @@ public static function register_category_controls($widget) {
 			[
 				'label' => 'Background Color',
 				'type' => \Elementor\Controls_Manager::COLOR,
+				'default' => '#041C7B',
 				'selectors' => [
 					'{{WRAPPER}} .aeo-core-load-more-btn:hover' => 'background-color: {{VALUE}};',
 				],
@@ -2388,6 +2557,7 @@ public static function register_category_controls($widget) {
 			[
 				'label' => 'Border Color',
 				'type' => \Elementor\Controls_Manager::COLOR,
+				'default' => '#041C7B',
 				'selectors' => [
 					'{{WRAPPER}} .aeo-core-load-more-btn:hover' => 'border-color: {{VALUE}};',
 				],
@@ -2404,6 +2574,20 @@ public static function register_category_controls($widget) {
 				'name' => 'load_more_border',
 				'selector' => '{{WRAPPER}} .aeo-core-load-more-btn',
 				'separator' => 'before',
+				'fields_options' => [
+					'border' => [
+						'default' => 'solid',
+					],
+					'width' => [
+						'default' => [
+							'top' => '1',
+							'right' => '1',
+							'bottom' => '1',
+							'left' => '1',
+							'isLinked' => true,
+						],
+					],
+				],
 			]
 		);
 
@@ -2412,6 +2596,14 @@ public static function register_category_controls($widget) {
 			[
 				'label' => 'Border Radius',
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'default' => [
+					'top' => '999',
+					'right' => '999',
+					'bottom' => '999',
+					'left' => '999',
+					'unit' => 'px',
+					'isLinked' => true,
+				],
 				'size_units' => ['px', '%'],
 				'selectors' => [
 					'{{WRAPPER}} .aeo-core-load-more-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',

@@ -93,12 +93,14 @@ class Assets {
             .elementor-element-aeo-dynamic-post-carousel,
             .elementor-element-aeo_advanced_cf7,
             .elementor-element-aeo_timeline,
+            .elementor-element-aeo_advanced_button,
             .elementor-widget-aeo_dynamic_post_grid,
             .elementor-widget-aeo-dynamic-post-grid,
             .elementor-widget-aeo_dynamic_post_carousel,
             .elementor-widget-aeo-dynamic-post-carousel,
             .elementor-widget-aeo_advanced_cf7,
             .elementor-widget-aeo_timeline,
+            .elementor-widget-aeo_advanced_button,
             .aeo_dynamic_post_grid,
             .aeo-dynamic-post-grid,
             .aeo_dynamic_post_carousel,
@@ -107,6 +109,7 @@ class Assets {
             .aeo_dynamic_heading,
             .aeo-dynamic-heading,
             .aeo_timeline,
+            .aeo_advanced_button,
             .elementor-element[data-element_type="aeo_dynamic_post_grid"],
             .elementor-element[data-element_type="aeo_dynamic_post_carousel"],
             .elementor-element[data-element_type="aeo_advanced_dynamic_carousel"],
@@ -114,13 +117,15 @@ class Assets {
             .elementor-element[data-element_type="aeo_advanced_cf7"],
             .elementor-element[data-element_type="aeo_dynamic_heading"],
             .elementor-element[data-element_type="aeo_timeline"],
+            .elementor-element[data-element_type="aeo_advanced_button"],
             .elementor-element[data-library-element-type="aeo_dynamic_post_grid"],
             .elementor-element[data-library-element-type="aeo_dynamic_post_carousel"],
             .elementor-element[data-library-element-type="aeo_advanced_dynamic_carousel"],
             .elementor-element[data-library-element-type="aeo_slider_builder"],
             .elementor-element[data-library-element-type="aeo_advanced_cf7"],
             .elementor-element[data-library-element-type="aeo_dynamic_heading"],
-            .elementor-element[data-library-element-type="aeo_timeline"] {
+            .elementor-element[data-library-element-type="aeo_timeline"],
+            .elementor-element[data-library-element-type="aeo_advanced_button"] {
                 position: relative !important;
             }
 
@@ -130,12 +135,14 @@ class Assets {
             .elementor-element-aeo-dynamic-post-carousel::after,
             .elementor-element-aeo_advanced_cf7::after,
             .elementor-element-aeo_timeline::after,
+            .elementor-element-aeo_advanced_button::after,
             .elementor-widget-aeo_dynamic_post_grid::after,
             .elementor-widget-aeo-dynamic-post-grid::after,
             .elementor-widget-aeo_dynamic_post_carousel::after,
             .elementor-widget-aeo-dynamic-post-carousel::after,
             .elementor-widget-aeo_advanced_cf7::after,
             .elementor-widget-aeo_timeline::after,
+            .elementor-widget-aeo_advanced_button::after,
             .aeo_dynamic_post_grid::after,
             .aeo-dynamic-post-grid::after,
             .aeo_dynamic_post_carousel::after,
@@ -144,6 +151,7 @@ class Assets {
             .aeo_dynamic_heading::after,
             .aeo-dynamic-heading::after,
             .aeo_timeline::after,
+            .aeo_advanced_button::after,
             .elementor-element[data-element_type="aeo_dynamic_post_grid"]::after,
             .elementor-element[data-element_type="aeo_dynamic_post_carousel"]::after,
             .elementor-element[data-element_type="aeo_advanced_dynamic_carousel"]::after,
@@ -151,13 +159,15 @@ class Assets {
             .elementor-element[data-element_type="aeo_advanced_cf7"]::after,
             .elementor-element[data-element_type="aeo_dynamic_heading"]::after,
             .elementor-element[data-element_type="aeo_timeline"]::after,
+            .elementor-element[data-element_type="aeo_advanced_button"]::after,
             .elementor-element[data-library-element-type="aeo_dynamic_post_grid"]::after,
             .elementor-element[data-library-element-type="aeo_dynamic_post_carousel"]::after,
             .elementor-element[data-library-element-type="aeo_advanced_dynamic_carousel"]::after,
             .elementor-element[data-library-element-type="aeo_slider_builder"]::after,
             .elementor-element[data-library-element-type="aeo_advanced_cf7"]::after,
             .elementor-element[data-library-element-type="aeo_dynamic_heading"]::after,
-            .elementor-element[data-library-element-type="aeo_timeline"]::after {
+            .elementor-element[data-library-element-type="aeo_timeline"]::after,
+            .elementor-element[data-library-element-type="aeo_advanced_button"]::after {
                 content: "AEO" !important;
                 position: absolute !important;
                 top: 5px !important;
@@ -217,6 +227,13 @@ class Assets {
             AEO_CORE_VERSION
         );
 
+        wp_register_style(
+            'aeo-core-button',
+            AEO_CORE_URL . 'assets/css/advanced-button.css',
+            [],
+            time()
+        );
+
         /*
         |--------------------------------------------------------------------------
         | WIDGET JS
@@ -243,6 +260,14 @@ class Assets {
             AEO_CORE_URL . 'assets/js/timeline.js',
             ['jquery', 'elementor-frontend'],
             AEO_CORE_VERSION,
+            true
+        );
+
+        wp_register_script(
+            'aeo-core-button',
+            AEO_CORE_URL . 'assets/js/advanced-button.js',
+            ['jquery', 'elementor-frontend'],
+            time(),
             true
         );
     }

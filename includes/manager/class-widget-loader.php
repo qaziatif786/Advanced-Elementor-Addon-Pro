@@ -66,6 +66,7 @@ class Widget_Loader {
         require_once AEO_CORE_PATH . 'includes/widgets/class-advanced-cf7-widget.php';
         require_once AEO_CORE_PATH . 'includes/widgets/class-dynamic-heading-widget.php';
         require_once AEO_CORE_PATH . 'includes/widgets/class-timeline-widget.php';
+        require_once AEO_CORE_PATH . 'includes/widgets/class-advanced-button-widget.php';
 
         $widgets_manager->register(
             new Dynamic_Post_Grid_Widget()
@@ -93,6 +94,10 @@ class Widget_Loader {
 
         $widgets_manager->register(
             new Timeline_Widget()
+        );
+
+        $widgets_manager->register(
+            new Advanced_Button_Widget()
         );
     }
 }

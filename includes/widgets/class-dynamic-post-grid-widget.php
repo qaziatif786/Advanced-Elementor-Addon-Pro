@@ -302,7 +302,7 @@ class Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
             [
                 'label' => 'Posts Count',
                 'type' => \Elementor\Controls_Manager::NUMBER,
-                'default' => 6,
+                'default' => 18,
             ]
         );
 
@@ -333,7 +333,7 @@ class Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
 				'label' => 'Link Whole Card',
 				'type' => \Elementor\Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
-				'default' => 'no',
+				'default' => 'yes',
 			]
 		);
 
@@ -351,6 +351,7 @@ class Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
 				'label' => 'Enable Pagination',
 				'type' => \Elementor\Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
+				'default' => 'yes',
 			]
 		);
 
@@ -359,7 +360,7 @@ class Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => 'Pagination Type',
 				'type' => \Elementor\Controls_Manager::SELECT,
-				'default' => 'numbers',
+				'default' => 'load_more',
 				'options' => [
 					'numbers' => 'Page Numbers',
 					'load_more' => 'Load More Button',
@@ -375,7 +376,7 @@ class Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => 'Load More Button Text',
 				'type' => \Elementor\Controls_Manager::TEXT,
-				'default' => 'Load More',
+				'default' => 'Load more articles',
 				'placeholder' => 'Load More',
 				'condition' => [
 					'enable_pagination' => 'yes',
@@ -966,6 +967,90 @@ class Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::REPEATER,
                 'fields' => $repeater->get_controls(),
                 'title_field' => '<span class="aeo-repeater-title-{{{ item_type }}}">{{{ item_type }}}</span>',
+				'default' => [
+					[
+						'item_type' => 'container_start',
+						'container_direction' => 'column',
+						'container_align' => 'stretch',
+						'container_justify' => 'flex-start',
+						'container_gap' => 10,
+						'position' => 'static',
+					],
+					[
+						'item_type' => 'image',
+						'position' => 'static',
+					],
+					[
+						'item_type' => 'container_end',
+					],
+					[
+						'item_type' => 'container_start',
+						'container_padding' => [
+							'top' => '20',
+							'right' => '20',
+							'bottom' => '20',
+							'left' => '20',
+							'isLinked' => true,
+						],
+						'position' => 'static',
+					],
+					[
+						'item_type' => 'title',
+						'position' => 'static',
+					],
+					[
+						'item_type' => 'excerpt',
+						'excerpt_length' => 15,
+						'position' => 'static',
+					],
+					[
+						'item_type' => 'container_end',
+					],
+					[
+						'item_type' => 'container_start',
+						'container_direction' => 'row',
+						'container_justify' => 'space-between',
+						'container_padding' => [
+							'top' => '20',
+							'right' => '20',
+							'bottom' => '20',
+							'left' => '20',
+							'isLinked' => false,
+						],
+						'container_border_style' => 'solid',
+						'container_border_width' => [
+							'top' => '1',
+							'right' => '0',
+							'bottom' => '0',
+							'left' => '0',
+							'isLinked' => false,
+						],
+						'container_border_color' => '#EDEDED',
+						'position' => 'static',
+					],
+					[
+						'item_type' => 'date',
+						'date_icon' => [
+							'value' => 'far fa-calendar-alt',
+							'library' => 'fa-regular',
+							'isLinked' => true,
+						],
+						'position' => 'static',
+					],
+					[
+						'item_type' => 'reading_time',
+						'reading_time_suffix' => ' min read',
+						'reading_time_icon' => [
+							'value' => 'far fa-clock',
+							'library' => 'fa-regular',
+							'isLinked' => true,
+						],
+						'position' => 'static',
+					],
+					[
+						'item_type' => 'container_end',
+					],
+				],
             ]
         );
 

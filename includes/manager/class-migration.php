@@ -61,7 +61,19 @@ class Migration {
 
         // 2. Clear Elementor CSS Cache so new styles generate on first render
         if (class_exists('\Elementor\Plugin')) {
-            \Elementor\Plugin::$instance->files_manager->clear_cache();
+            $elementor = \Elementor\Plugin::instance();
+            if ($elementor && !empty($elementor->files_manager)) {
+                $elementor->files_manager->clear_cache();
+            } else {
+                add_action('init', function() {
+                    if (class_exists('\Elementor\Plugin')) {
+                        $elementor = \Elementor\Plugin::instance();
+                        if ($elementor && !empty($elementor->files_manager)) {
+                            $elementor->files_manager->clear_cache();
+                        }
+                    }
+                }, 999);
+            }
         }
 
         // Mark migration as completed successfully
