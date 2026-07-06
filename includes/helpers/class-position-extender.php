@@ -95,35 +95,40 @@ class Position_Extender {
             function() use ( $stack_id, $position_control_id, $controls ) {
                 if ( isset( $this->stacks[ $stack_id ]['controls'] ) ) {
                     $current_controls = $this->stacks[ $stack_id ]['controls'];
-                    $new_controls = [];
-
-                    // We iterate over the ORIGINAL controls list to keep the exact original order
-                    foreach ( $controls as $key => $val ) {
-                        if ( $key === $position_control_id ) {
-                            // Grab the newly registered responsive controls from $current_controls
-                            foreach ( [ $position_control_id, $position_control_id . '_tablet', $position_control_id . '_mobile' ] as $pk ) {
-                                if ( isset( $current_controls[ $pk ] ) ) {
-                                    $new_controls[ $pk ] = $current_controls[ $pk ];
-                                }
-                            }
-                            continue;
-                        }
-                        
-                        // Skip the new responsive keys if they are encountered elsewhere in the loop
-                        if ( $key === $position_control_id . '_tablet' || $key === $position_control_id . '_mobile' ) {
-                            continue;
-                        }
-
-                        // If the key is in current_controls, copy it
+                    
+                    // Find a target control to insert before (offset or z-index controls)
+                    $target_key = '';
+                    foreach ( [ '_z_index', 'z_index', '_offset_x', 'offset_x', '_offset_y', 'offset_y', '_position_width', 'position_width' ] as $key ) {
                         if ( isset( $current_controls[ $key ] ) ) {
-                            $new_controls[ $key ] = $current_controls[ $key ];
+                            $target_key = $key;
+                            break;
                         }
                     }
 
-                    // Also copy any controls that were added after $controls was captured
+                    $new_controls = [];
+
                     foreach ( $current_controls as $key => $val ) {
-                        if ( ! isset( $new_controls[ $key ] ) ) {
-                            $new_controls[ $key ] = $val;
+                        // If we reach the target key, insert our position controls first
+                        if ( $target_key && $key === $target_key ) {
+                            foreach ( [ $position_control_id, $position_control_id . '_tablet', $position_control_id . '_mobile' ] as $pk ) {
+                                if ( isset( $current_controls[ $pk ] ) && ! isset( $new_controls[ $pk ] ) ) {
+                                    $new_controls[ $pk ] = $current_controls[ $pk ];
+                                }
+                            }
+                        }
+
+                        // Skip the position keys at their original position
+                        if ( in_array( $key, [ $position_control_id, $position_control_id . '_tablet', $position_control_id . '_mobile' ], true ) ) {
+                            continue;
+                        }
+
+                        $new_controls[ $key ] = $val;
+                    }
+
+                    // In case target_key was not found, append position controls at the end
+                    foreach ( [ $position_control_id, $position_control_id . '_tablet', $position_control_id . '_mobile' ] as $pk ) {
+                        if ( isset( $current_controls[ $pk ] ) && ! isset( $new_controls[ $pk ] ) ) {
+                            $new_controls[ $pk ] = $current_controls[ $pk ];
                         }
                     }
 
