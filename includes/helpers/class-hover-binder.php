@@ -196,9 +196,9 @@ class Hover_Binder {
 
                     if (empty($properties)) continue;
 
-                    $new_selector = str_replace(
-                        $child_selector . ':hover',
-                        $parent_selector . ':hover ' . $child_selector,
+                    $new_selector = preg_replace(
+                        '/' . $escaped_child . '([^:\s]*):hover/i',
+                        $parent_selector . ':hover ' . $child_selector . '$1',
                         $original_selector
                     );
 
