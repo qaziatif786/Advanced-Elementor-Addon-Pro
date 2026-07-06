@@ -338,22 +338,10 @@
             });
         }
  
-        // Startup runner: wait until Elementor is fully loaded and elements are available, then run once
-        var startupTries = 0;
-        var runStartupHoverBind = function() {
-            startupTries++;
-            if (window.elementor && elementor.elements && elementor.elements.models && elementor.$preview && elementor.$preview[0]) {
-                var iframe = elementor.$preview[0].contentWindow;
-                if (iframe && iframe.document && (iframe.document.readyState === 'complete' || iframe.document.readyState === 'interactive')) {
-                    updateEditorHoverBindStyles();
-                    return;
-                }
-            }
-            if (startupTries < 150) { // Try for up to 7.5 seconds
-                setTimeout(runStartupHoverBind, 50);
-            }
-        };
-        runStartupHoverBind();
+        // Startup runner: run with staggered delays to capture dynamically injected editor stylesheets
+        [500, 1500, 3000, 5000].forEach(function(delay) {
+            setTimeout(updateEditorHoverBindStyles, delay);
+        });
     };
 
     // Helper to patch elementsManager
