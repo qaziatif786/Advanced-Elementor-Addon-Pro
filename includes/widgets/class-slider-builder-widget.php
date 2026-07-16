@@ -1264,7 +1264,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
         $this->start_controls_section(
             'section_style_arrows',
             [
-                'label' => 'Arrow/Navigation Style',
+                'label' => 'Navigation Arrows',
                 'tab' => \Elementor\Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'carousel_type!' => 'marquee',
@@ -1486,7 +1486,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
         $this->start_controls_section(
             'section_style_pagination',
             [
-                'label' => 'Pagination Style',
+                'label' => 'Pagination',
                 'tab' => \Elementor\Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'pagination_type!' => 'none',
@@ -1873,7 +1873,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
         $this->start_controls_section(
             'section_style_slide_container',
             [
-                'label' => 'Slide Container Style',
+                'label' => 'Slider Container',
                 'tab' => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
@@ -2110,7 +2110,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
         $this->start_controls_section(
             'section_style_carousel_container',
             [
-                'label' => 'Carousel Container Style',
+                'label' => 'Slider Container',
                 'tab' => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
