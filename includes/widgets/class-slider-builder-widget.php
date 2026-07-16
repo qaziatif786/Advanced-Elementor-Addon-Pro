@@ -1257,6 +1257,431 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
 
         /*
         |--------------------------------------------------------------------------
+        | STYLE SECTION - CAROUSEL CONTAINER
+        |--------------------------------------------------------------------------
+        */
+
+        $this->start_controls_section(
+            'section_style_carousel_container',
+            [
+                'label' => 'Slider Container',
+                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        $this->add_responsive_control(
+            'carousel_width',
+            [
+                'label' => 'Width',
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', '%', 'vw'],
+                'range' => [
+                    'px' => [
+                        'min' => 100,
+                        'max' => 1600,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .aeo-advanced-carousel-wrapper' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'carousel_max_width',
+            [
+                'label' => 'Max Width',
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', '%', 'vw'],
+                'range' => [
+                    'px' => [
+                        'min' => 100,
+                        'max' => 1600,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .aeo-advanced-carousel-wrapper' => 'max-width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'carousel_height',
+            [
+                'label' => 'Height',
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'vh'],
+                'range' => [
+                    'px' => [
+                        'min' => 100,
+                        'max' => 1000,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'min-height: {{SIZE}}{{UNIT}}; display: flex; flex-direction: column;',
+                ],
+            ]
+        );
+
+
+        $this->add_control(
+            'carousel_overflow',
+            [
+                'label' => 'Container Overflow',
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'default' => 'hidden',
+                'options' => [
+                    'hidden' => 'Hidden',
+                    'visible' => 'Visible',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .aeo-advanced-swiper' => 'overflow: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'enable_fade_edges',
+            [
+                'label' => 'Fade Edges (Shadow Effect)',
+                'type' => \Elementor\Controls_Manager::SWITCHER,
+                'default' => 'no',
+                'prefix_class' => 'aeo-fade-edges-',
+                'render_type' => 'template',
+                'selectors' => [
+                    '{{WRAPPER}}.aeo-fade-edges-yes .aeo-advanced-swiper' => '-webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,1) var(--aeo-fade-width, 10%), rgba(0,0,0,1) calc(100% - var(--aeo-fade-width, 10%)), rgba(0,0,0,0)); mask-image: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,1) var(--aeo-fade-width, 10%), rgba(0,0,0,1) calc(100% - var(--aeo-fade-width, 10%)), rgba(0,0,0,0));',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'fade_width',
+            [
+                'label' => 'Fade Width (%)',
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['%'],
+                'range' => [
+                    '%' => [
+                        'min' => 0,
+                        'max' => 50,
+                    ],
+                ],
+                'default' => [
+                    'unit' => '%',
+                    'size' => 10,
+                ],
+                'render_type' => 'template',
+                'condition' => [
+                    'enable_fade_edges' => 'yes',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .aeo-advanced-swiper' => '--aeo-fade-width: {{SIZE}}%;',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
+            [
+                'name' => 'carousel_background',
+                'types' => ['classic', 'gradient'],
+                'selector' => '{{WRAPPER}} .aeo-advanced-carousel-wrapper',
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name' => 'carousel_border',
+                'selector' => '{{WRAPPER}} .aeo-advanced-carousel-wrapper',
+            ]
+        );
+
+        $this->add_control(
+            'carousel_border_radius',
+            [
+                'label' => 'Border Radius',
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%'],
+                'selectors' => [
+                    '{{WRAPPER}} .aeo-advanced-carousel-wrapper' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'carousel_padding',
+            [
+                'label' => 'Padding',
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
+                'selectors' => [
+                    '{{WRAPPER}} .aeo-advanced-carousel-wrapper' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'carousel_margin',
+            [
+                'label' => 'Margin',
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
+                'selectors' => [
+                    '{{WRAPPER}} .aeo-advanced-carousel-wrapper' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'carousel_box_shadow',
+                'selector' => '{{WRAPPER}} .aeo-advanced-carousel-wrapper',
+            ]
+        );
+
+        $this->end_controls_section();
+
+        /*
+        |--------------------------------------------------------------------------
+        | STYLE SECTION - SLIDE CONTAINER
+        |--------------------------------------------------------------------------
+        */
+
+        $this->start_controls_section(
+            'section_style_slide_container',
+            [
+                'label' => 'Slide',
+                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        $this->add_responsive_control(
+            'slide_max_width',
+            [
+                'label' => 'Max Width (px)',
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range' => [
+                    'px' => [
+                        'min' => 100,
+                        'max' => 1200,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'max-width: {{SIZE}}{{UNIT}}; margin-left: auto; margin-right: auto;',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'slide_padding',
+            [
+                'label' => 'Padding',
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
+                'selectors' => [
+                    '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'slide_margin',
+            [
+                'label' => 'Margin',
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
+                'selectors' => [
+                    '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
+            [
+                'name' => 'slide_background',
+                'types' => ['classic', 'gradient'],
+                'selector' => '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element',
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name' => 'slide_border',
+                'selector' => '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element',
+            ]
+        );
+
+        $this->add_control(
+            'slide_border_radius',
+            [
+                'label' => 'Border Radius',
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%'],
+                'selectors' => [
+                    '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'slide_box_shadow',
+                'selector' => '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element',
+            ]
+        );
+
+        /* Active vs Inactive slide styles */
+        $this->add_control(
+            'heading_active_effects',
+            [
+                'label' => 'Active Slide Visual Effects',
+                'type' => \Elementor\Controls_Manager::HEADING,
+                'separator' => 'before',
+            ]
+        );
+
+        $this->add_control(
+            'active_scale',
+            [
+                'label' => 'Active Scale',
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 0.5,
+                        'max' => 1.5,
+                        'step' => 0.05,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .swiper-slide-active .aeo-advanced-swiper-slide' => 'transform: scale({{SIZE}}); transition: transform 0.5s ease;',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'active_opacity',
+            [
+                'label' => 'Active Opacity',
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 1,
+                        'step' => 0.1,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .swiper-slide-active .aeo-advanced-swiper-slide' => 'opacity: {{SIZE}}; transition: opacity 0.5s ease;',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'active_blur',
+            [
+                'label' => 'Active Blur (px)',
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 20,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .swiper-slide-active .aeo-advanced-swiper-slide' => 'filter: blur({{SIZE}}px); transition: filter 0.5s ease;',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'heading_inactive_effects',
+            [
+                'label' => 'Inactive Slide Visual Effects',
+                'type' => \Elementor\Controls_Manager::HEADING,
+                'separator' => 'before',
+            ]
+        );
+
+        $this->add_control(
+            'inactive_scale',
+            [
+                'label' => 'Inactive Scale',
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 0.5,
+                        'max' => 1.5,
+                        'step' => 0.05,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .swiper-slide:not(.swiper-slide-active) .aeo-advanced-swiper-slide' => 'transform: scale({{SIZE}}); transition: transform 0.5s ease;',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'inactive_opacity',
+            [
+                'label' => 'Inactive Opacity',
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 1,
+                        'step' => 0.1,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .swiper-slide:not(.swiper-slide-active) .aeo-advanced-swiper-slide' => 'opacity: {{SIZE}}; transition: opacity 0.5s ease;',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'inactive_blur',
+            [
+                'label' => 'Inactive Blur (px)',
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 20,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .swiper-slide:not(.swiper-slide-active) .aeo-advanced-swiper-slide' => 'filter: blur({{SIZE}}px); transition: filter 0.5s ease;',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'inactive_grayscale',
+            [
+                'label' => 'Inactive Grayscale (%)',
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .swiper-slide:not(.swiper-slide-active) .aeo-advanced-swiper-slide' => 'filter: grayscale({{SIZE}}%); transition: filter 0.5s ease;',
+                ],
+            ]
+        );
+
+        $this->end_controls_section();
+
+        /*
+        |--------------------------------------------------------------------------
         | STYLE SECTION - ARROWS
         |--------------------------------------------------------------------------
         */
@@ -1859,431 +2284,6 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
             [
                 'name' => 'numbers_box_shadow',
                 'selector' => '{{WRAPPER}} .aeo-carousel-numbers',
-            ]
-        );
-
-        $this->end_controls_section();
-
-        /*
-        |--------------------------------------------------------------------------
-        | STYLE SECTION - SLIDE CONTAINER
-        |--------------------------------------------------------------------------
-        */
-
-        $this->start_controls_section(
-            'section_style_slide_container',
-            [
-                'label' => 'Slide',
-                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
-            ]
-        );
-
-        $this->add_responsive_control(
-            'slide_max_width',
-            [
-                'label' => 'Max Width (px)',
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'size_units' => ['px', '%'],
-                'range' => [
-                    'px' => [
-                        'min' => 100,
-                        'max' => 1200,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'max-width: {{SIZE}}{{UNIT}}; margin-left: auto; margin-right: auto;',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'slide_padding',
-            [
-                'label' => 'Padding',
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', 'em', '%'],
-                'selectors' => [
-                    '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'slide_margin',
-            [
-                'label' => 'Margin',
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', 'em', '%'],
-                'selectors' => [
-                    '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_group_control(
-            \Elementor\Group_Control_Background::get_type(),
-            [
-                'name' => 'slide_background',
-                'types' => ['classic', 'gradient'],
-                'selector' => '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element',
-            ]
-        );
-
-        $this->add_group_control(
-            \Elementor\Group_Control_Border::get_type(),
-            [
-                'name' => 'slide_border',
-                'selector' => '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element',
-            ]
-        );
-
-        $this->add_control(
-            'slide_border_radius',
-            [
-                'label' => 'Border Radius',
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', '%'],
-                'selectors' => [
-                    '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_group_control(
-            \Elementor\Group_Control_Box_Shadow::get_type(),
-            [
-                'name' => 'slide_box_shadow',
-                'selector' => '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element',
-            ]
-        );
-
-        /* Active vs Inactive slide styles */
-        $this->add_control(
-            'heading_active_effects',
-            [
-                'label' => 'Active Slide Visual Effects',
-                'type' => \Elementor\Controls_Manager::HEADING,
-                'separator' => 'before',
-            ]
-        );
-
-        $this->add_control(
-            'active_scale',
-            [
-                'label' => 'Active Scale',
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'range' => [
-                    'px' => [
-                        'min' => 0.5,
-                        'max' => 1.5,
-                        'step' => 0.05,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .swiper-slide-active .aeo-advanced-swiper-slide' => 'transform: scale({{SIZE}}); transition: transform 0.5s ease;',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'active_opacity',
-            [
-                'label' => 'Active Opacity',
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 1,
-                        'step' => 0.1,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .swiper-slide-active .aeo-advanced-swiper-slide' => 'opacity: {{SIZE}}; transition: opacity 0.5s ease;',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'active_blur',
-            [
-                'label' => 'Active Blur (px)',
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 20,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .swiper-slide-active .aeo-advanced-swiper-slide' => 'filter: blur({{SIZE}}px); transition: filter 0.5s ease;',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'heading_inactive_effects',
-            [
-                'label' => 'Inactive Slide Visual Effects',
-                'type' => \Elementor\Controls_Manager::HEADING,
-                'separator' => 'before',
-            ]
-        );
-
-        $this->add_control(
-            'inactive_scale',
-            [
-                'label' => 'Inactive Scale',
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'range' => [
-                    'px' => [
-                        'min' => 0.5,
-                        'max' => 1.5,
-                        'step' => 0.05,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .swiper-slide:not(.swiper-slide-active) .aeo-advanced-swiper-slide' => 'transform: scale({{SIZE}}); transition: transform 0.5s ease;',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'inactive_opacity',
-            [
-                'label' => 'Inactive Opacity',
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 1,
-                        'step' => 0.1,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .swiper-slide:not(.swiper-slide-active) .aeo-advanced-swiper-slide' => 'opacity: {{SIZE}}; transition: opacity 0.5s ease;',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'inactive_blur',
-            [
-                'label' => 'Inactive Blur (px)',
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 20,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .swiper-slide:not(.swiper-slide-active) .aeo-advanced-swiper-slide' => 'filter: blur({{SIZE}}px); transition: filter 0.5s ease;',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'inactive_grayscale',
-            [
-                'label' => 'Inactive Grayscale (%)',
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 100,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .swiper-slide:not(.swiper-slide-active) .aeo-advanced-swiper-slide' => 'filter: grayscale({{SIZE}}%); transition: filter 0.5s ease;',
-                ],
-            ]
-        );
-
-        $this->end_controls_section();
-
-        /*
-        |--------------------------------------------------------------------------
-        | STYLE SECTION - CAROUSEL CONTAINER
-        |--------------------------------------------------------------------------
-        */
-
-        $this->start_controls_section(
-            'section_style_carousel_container',
-            [
-                'label' => 'Slider Container',
-                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
-            ]
-        );
-
-        $this->add_responsive_control(
-            'carousel_width',
-            [
-                'label' => 'Width',
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'size_units' => ['px', '%', 'vw'],
-                'range' => [
-                    'px' => [
-                        'min' => 100,
-                        'max' => 1600,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .aeo-advanced-carousel-wrapper' => 'width: {{SIZE}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'carousel_max_width',
-            [
-                'label' => 'Max Width',
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'size_units' => ['px', '%', 'vw'],
-                'range' => [
-                    'px' => [
-                        'min' => 100,
-                        'max' => 1600,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .aeo-advanced-carousel-wrapper' => 'max-width: {{SIZE}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'carousel_height',
-            [
-                'label' => 'Height',
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'size_units' => ['px', 'vh'],
-                'range' => [
-                    'px' => [
-                        'min' => 100,
-                        'max' => 1000,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'min-height: {{SIZE}}{{UNIT}}; display: flex; flex-direction: column;',
-                ],
-            ]
-        );
-
-
-        $this->add_control(
-            'carousel_overflow',
-            [
-                'label' => 'Container Overflow',
-                'type' => \Elementor\Controls_Manager::SELECT,
-                'default' => 'hidden',
-                'options' => [
-                    'hidden' => 'Hidden',
-                    'visible' => 'Visible',
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .aeo-advanced-swiper' => 'overflow: {{VALUE}};',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'enable_fade_edges',
-            [
-                'label' => 'Fade Edges (Shadow Effect)',
-                'type' => \Elementor\Controls_Manager::SWITCHER,
-                'default' => 'no',
-                'prefix_class' => 'aeo-fade-edges-',
-                'render_type' => 'template',
-                'selectors' => [
-                    '{{WRAPPER}}.aeo-fade-edges-yes .aeo-advanced-swiper' => '-webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,1) var(--aeo-fade-width, 10%), rgba(0,0,0,1) calc(100% - var(--aeo-fade-width, 10%)), rgba(0,0,0,0)); mask-image: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,1) var(--aeo-fade-width, 10%), rgba(0,0,0,1) calc(100% - var(--aeo-fade-width, 10%)), rgba(0,0,0,0));',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'fade_width',
-            [
-                'label' => 'Fade Width (%)',
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'size_units' => ['%'],
-                'range' => [
-                    '%' => [
-                        'min' => 0,
-                        'max' => 50,
-                    ],
-                ],
-                'default' => [
-                    'unit' => '%',
-                    'size' => 10,
-                ],
-                'render_type' => 'template',
-                'condition' => [
-                    'enable_fade_edges' => 'yes',
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .aeo-advanced-swiper' => '--aeo-fade-width: {{SIZE}}%;',
-                ],
-            ]
-        );
-
-        $this->add_group_control(
-            \Elementor\Group_Control_Background::get_type(),
-            [
-                'name' => 'carousel_background',
-                'types' => ['classic', 'gradient'],
-                'selector' => '{{WRAPPER}} .aeo-advanced-carousel-wrapper',
-            ]
-        );
-
-        $this->add_group_control(
-            \Elementor\Group_Control_Border::get_type(),
-            [
-                'name' => 'carousel_border',
-                'selector' => '{{WRAPPER}} .aeo-advanced-carousel-wrapper',
-            ]
-        );
-
-        $this->add_control(
-            'carousel_border_radius',
-            [
-                'label' => 'Border Radius',
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', '%'],
-                'selectors' => [
-                    '{{WRAPPER}} .aeo-advanced-carousel-wrapper' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'carousel_padding',
-            [
-                'label' => 'Padding',
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', 'em', '%'],
-                'selectors' => [
-                    '{{WRAPPER}} .aeo-advanced-carousel-wrapper' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'carousel_margin',
-            [
-                'label' => 'Margin',
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', 'em', '%'],
-                'selectors' => [
-                    '{{WRAPPER}} .aeo-advanced-carousel-wrapper' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_group_control(
-            \Elementor\Group_Control_Box_Shadow::get_type(),
-            [
-                'name' => 'carousel_box_shadow',
-                'selector' => '{{WRAPPER}} .aeo-advanced-carousel-wrapper',
             ]
         );
 
