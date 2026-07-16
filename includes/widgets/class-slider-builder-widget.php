@@ -1891,7 +1891,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .aeo-advanced-swiper-slide, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'min-height: {{SIZE}}{{UNIT}}; display: flex; flex-direction: column;',
+                    '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'min-height: {{SIZE}}{{UNIT}}; display: flex; flex-direction: column;',
                 ],
             ]
         );
@@ -1909,7 +1909,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .aeo-advanced-swiper-slide, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'max-width: {{SIZE}}{{UNIT}}; margin-left: auto; margin-right: auto;',
+                    '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'max-width: {{SIZE}}{{UNIT}}; margin-left: auto; margin-right: auto;',
                 ],
             ]
         );
@@ -1921,7 +1921,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .aeo-advanced-swiper-slide, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1933,7 +1933,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .aeo-advanced-swiper-slide, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1943,7 +1943,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
             [
                 'name' => 'slide_background',
                 'types' => ['classic', 'gradient'],
-                'selector' => '{{WRAPPER}} .aeo-advanced-swiper-slide, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element',
+                'selector' => '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element',
             ]
         );
 
@@ -1951,7 +1951,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name' => 'slide_border',
-                'selector' => '{{WRAPPER}} .aeo-advanced-swiper-slide, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element',
+                'selector' => '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element',
             ]
         );
 
@@ -1962,7 +1962,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .aeo-advanced-swiper-slide, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1971,7 +1971,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'slide_box_shadow',
-                'selector' => '{{WRAPPER}} .aeo-advanced-swiper-slide, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element',
+                'selector' => '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element',
             ]
         );
 
@@ -2169,23 +2169,6 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
             ]
         );
 
-        $this->add_responsive_control(
-            'carousel_height',
-            [
-                'label' => 'Fixed Height (px)',
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'size_units' => ['px', 'vh'],
-                'range' => [
-                    'px' => [
-                        'min' => 100,
-                        'max' => 1000,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .aeo-advanced-swiper' => 'height: {{SIZE}}{{UNIT}};',
-                ],
-            ]
-        );
 
         $this->add_control(
             'carousel_overflow',
