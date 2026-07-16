@@ -1873,7 +1873,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
         $this->start_controls_section(
             'section_style_slide_container',
             [
-                'label' => 'Slider Container',
+                'label' => 'Slide',
                 'tab' => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
