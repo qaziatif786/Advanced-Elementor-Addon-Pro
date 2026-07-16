@@ -2325,8 +2325,6 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
         $swiper_attrs['data-gap-mobile'] = esc_attr( $gap_mobile );
 
         // Height Settings
-        $id = $this->get_id();
-        $carousel_height = !empty($settings['carousel_height']['size']) ? $settings['carousel_height']['size'] . $settings['carousel_height']['unit'] : '';
         $swiper_attrs['data-equal-height'] = esc_attr($settings['equal_height']);
         $swiper_attrs['data-adaptive-height'] = esc_attr($settings['adaptive_height']);
 
@@ -2379,14 +2377,6 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
         
         ?>
         <div class="<?php echo esc_attr(implode(' ', $wrapper_classes)); ?>">
-            <?php if (!empty($carousel_height)) : ?>
-                <style>
-                    .elementor-element-<?php echo esc_attr($id); ?> .aeo-advanced-swiper-slide > .elementor-element,
-                    .elementor-element-<?php echo esc_attr($id); ?> .aeo-advanced-swiper-wrapper > .elementor-element {
-                        min-height: <?php echo esc_html($carousel_height); ?> !important;
-                    }
-                </style>
-            <?php endif; ?>
             
             <div class="swiper aeo-advanced-swiper"<?php echo $attributes_string; ?>>
                 
@@ -2463,14 +2453,6 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
     protected function content_template() {
         ?>
         <div class="aeo-advanced-carousel-wrapper arrow-align-{{ settings.arrow_alignment }} arrow-pos-{{ settings.arrow_position_preset || 'middle-left' }} pag-pos-{{ settings.pagination_position_preset || 'bottom-center' }} num-pos-{{ settings.number_position_preset || 'top-right' }} {{ settings.equal_height === 'yes' ? 'aeo-carousel-equal-height' : '' }}">
-            <# if ( settings.carousel_height && settings.carousel_height.size ) { #>
-                <style>
-                    .elementor-element-{{ id }} .aeo-advanced-swiper-slide > .elementor-element,
-                    .elementor-element-{{ id }} .aeo-advanced-swiper-wrapper > .elementor-element {
-                        min-height: {{ settings.carousel_height.size }}{{ settings.carousel_height.unit }} !important;
-                    }
-                </style>
-            <# } #>
             <div class="swiper aeo-advanced-swiper"
                 data-spv="{{ settings.slides_per_view || '1' }}"
                 data-spv-tablet="{{ settings.slides_per_view_tablet || settings.slides_per_view || '2' }}"
