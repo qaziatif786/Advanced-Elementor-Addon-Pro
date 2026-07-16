@@ -2151,6 +2151,24 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
             ]
         );
 
+        $this->add_responsive_control(
+            'carousel_height',
+            [
+                'label' => 'Height',
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'vh'],
+                'range' => [
+                    'px' => [
+                        'min' => 100,
+                        'max' => 1000,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'min-height: {{SIZE}}{{UNIT}}; display: flex; flex-direction: column;',
+                ],
+            ]
+        );
+
 
         $this->add_control(
             'carousel_overflow',
