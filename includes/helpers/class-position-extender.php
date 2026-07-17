@@ -38,6 +38,11 @@ class Position_Extender {
      * @return void
      */
     public function extend_position_control($element, $section_id, $args): void {
+        // Only run for layout/advanced sections to avoid intercepting other controls like Icon Box's position
+        if ( ! in_array( $section_id, [ '_section_style', 'section_layout', 'section_advanced' ], true ) ) {
+            return;
+        }
+
         // Find the active position control (could be '_position' or 'position')
         $position_control_id = '';
         $controls = $element->get_controls();

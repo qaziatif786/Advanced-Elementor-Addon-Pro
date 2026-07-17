@@ -6,12 +6,15 @@
 
 /* Shared badge style */
 .elementor-control.elementor-control-section_aeo_hover_bind .elementor-panel-heading-title::after,
-.elementor-control.elementor-control-_position:not(.elementor-control-type-repeater *) .elementor-control-title::after,
-.elementor-control.elementor-control-_position_tablet:not(.elementor-control-type-repeater *) .elementor-control-title::after,
-.elementor-control.elementor-control-_position_mobile:not(.elementor-control-type-repeater *) .elementor-control-title::after,
-.elementor-control.elementor-control-position:not(.elementor-control-type-repeater *) .elementor-control-title::after,
-.elementor-control.elementor-control-position_tablet:not(.elementor-control-type-repeater *) .elementor-control-title::after,
-.elementor-control.elementor-control-position_mobile:not(.elementor-control-type-repeater *) .elementor-control-title::after,
+.elementor-control-section_layout .elementor-control-position:not(.elementor-control-type-repeater *) .elementor-control-title::after,
+.elementor-control-section_layout .elementor-control-position_tablet:not(.elementor-control-type-repeater *) .elementor-control-title::after,
+.elementor-control-section_layout .elementor-control-position_mobile:not(.elementor-control-type-repeater *) .elementor-control-title::after,
+.elementor-control-_section_style .elementor-control-_position:not(.elementor-control-type-repeater *) .elementor-control-title::after,
+.elementor-control-_section_style .elementor-control-_position_tablet:not(.elementor-control-type-repeater *) .elementor-control-title::after,
+.elementor-control-_section_style .elementor-control-_position_mobile:not(.elementor-control-type-repeater *) .elementor-control-title::after,
+.elementor-control-section_advanced .elementor-control-_position:not(.elementor-control-type-repeater *) .elementor-control-title::after,
+.elementor-control-section_advanced .elementor-control-_position_tablet:not(.elementor-control-type-repeater *) .elementor-control-title::after,
+.elementor-control-section_advanced .elementor-control-_position_mobile:not(.elementor-control-type-repeater *) .elementor-control-title::after,
 .elementor-control.elementor-control-aeo_custom_css_section .elementor-panel-heading-title::after,
 .elementor-control.elementor-control-aeo_icon_list_item_style_section .elementor-panel-heading-title::after {
     content: "AEO";
