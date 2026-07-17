@@ -399,7 +399,7 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
         $this->add_control(
             'slides',
             [
-                'label' => 'Carousel Slides',
+                'label' => 'Slides',
                 'type' => Control_Nested_Repeater::CONTROL_TYPE,
                 'fields' => $repeater->get_controls(),
                 'default' => [
@@ -438,12 +438,12 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
         $this->add_control(
             'carousel_type',
             [
-                'label' => 'Carousel Type',
+                'label' => 'Slider Type',
                 'type' => \Elementor\Controls_Manager::SELECT,
                 'default' => 'standard',
                 'render_type' => 'template',
                 'options' => [
-                    'standard' => 'Standard Carousel',
+                    'standard' => 'Standard Slider',
                     'center' => 'Center Mode',
                     'coverflow' => 'Coverflow',
                     'fade' => 'Fade',
