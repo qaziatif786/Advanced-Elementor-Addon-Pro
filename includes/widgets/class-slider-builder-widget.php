@@ -46,10 +46,6 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                 'settings' => [
                     '_title' => esc_html__( 'Slide #1', 'aeo-core' ),
                     'content_width' => 'full',
-                    'min_height' => [
-                        'size' => 600,
-                        'unit' => 'px',
-                    ],
                     'flex_direction' => 'column',
                     'flex_justify_content' => 'center',
                     'flex_align_items' => 'flex-start',
@@ -156,10 +152,6 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                 'settings' => [
                     '_title' => esc_html__( 'Slide #2', 'aeo-core' ),
                     'content_width' => 'full',
-                    'min_height' => [
-                        'size' => 600,
-                        'unit' => 'px',
-                    ],
                     'flex_direction' => 'column',
                     'flex_justify_content' => 'center',
                     'flex_align_items' => 'flex-start',
@@ -266,10 +258,6 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                 'settings' => [
                     '_title' => esc_html__( 'Slide #3', 'aeo-core' ),
                     'content_width' => 'full',
-                    'min_height' => [
-                        'size' => 600,
-                        'unit' => 'px',
-                    ],
                     'flex_direction' => 'column',
                     'flex_justify_content' => 'center',
                     'flex_align_items' => 'flex-start',
@@ -1316,6 +1304,10 @@ class Slider_Builder_Widget extends Widget_Nested_Base {
                         'min' => 100,
                         'max' => 1000,
                     ],
+                ],
+                'default' => [
+                    'size' => 600,
+                    'unit' => 'px',
                 ],
                 'selectors' => [
                     '{{WRAPPER}} .aeo-advanced-swiper-slide > .elementor-element, {{WRAPPER}} .aeo-advanced-swiper-wrapper > .elementor-element' => 'min-height: {{SIZE}}{{UNIT}}; display: flex; flex-direction: column;',
