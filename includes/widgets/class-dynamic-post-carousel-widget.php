@@ -1393,9 +1393,31 @@ class Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 
 		$query = new \WP_Query($query_args);
 
-
 		if (!$query->have_posts()) {
-			return;
+			if (\Elementor\Plugin::$instance->editor->is_edit_mode()) {
+				$dummy_posts = [];
+				for ($i = 1; $i <= 3; $i++) {
+					$dummy_post = new \stdClass();
+					$dummy_post->ID = -100 - $i;
+					$dummy_post->post_author = 1;
+					$dummy_post->post_date = current_time('mysql');
+					$dummy_post->post_date_gmt = current_time('mysql', 1);
+					$dummy_post->post_content = 'This is dummy content for previewing the Dynamic Post Carousel layout in Elementor editor mode when no posts are available.';
+					$dummy_post->post_title = 'Sample Post Preview #' . $i;
+					$dummy_post->post_excerpt = 'This is a sample post excerpt for previewing the Dynamic Post Carousel layout in Elementor editor mode.';
+					$dummy_post->post_status = 'publish';
+					$dummy_post->comment_status = 'closed';
+					$dummy_post->ping_status = 'closed';
+					$dummy_post->post_name = 'sample-post-preview-' . $i;
+					$dummy_post->post_type = 'post';
+					$dummy_post->filter = 'raw';
+					$dummy_posts[] = new \WP_Post($dummy_post);
+				}
+				$query->posts = $dummy_posts;
+				$query->post_count = count($dummy_posts);
+			} else {
+				return;
+			}
 		}
 
 		/*
@@ -1530,7 +1552,7 @@ class Dynamic_Post_Carousel_Widget extends \Elementor\Widget_Base {
 
 				if (!empty($item['enable_link'])) {
 
-					$link_start = '<a href="' . get_permalink() . '">';
+					$link_start = '<a href="' . esc_url(get_permalink()) . '">';
 					$link_end = '</a>';
 				}
 

@@ -1208,6 +1208,48 @@ class Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
 
 
 		if (!$query->have_posts()) {
+			if (\Elementor\Plugin::$instance->editor->is_edit_mode()) {
+				global $post;
+				$original_post = $post;
+
+				$dummy_posts = [
+					[
+						'ID' => -101,
+						'post_title' => 'Sample Post Title 1',
+						'post_excerpt' => 'This is a sample excerpt for the dynamic post grid preview in Elementor editor.',
+						'post_content' => 'Sample post content for preview.',
+						'post_date' => current_time('mysql'),
+						'post_type' => 'post',
+					],
+					[
+						'ID' => -102,
+						'post_title' => 'Sample Post Title 2',
+						'post_excerpt' => 'This is a sample excerpt for the dynamic post grid preview in Elementor editor.',
+						'post_content' => 'Sample post content for preview.',
+						'post_date' => current_time('mysql'),
+						'post_type' => 'post',
+					],
+					[
+						'ID' => -103,
+						'post_title' => 'Sample Post Title 3',
+						'post_excerpt' => 'This is a sample excerpt for the dynamic post grid preview in Elementor editor.',
+						'post_content' => 'Sample post content for preview.',
+						'post_date' => current_time('mysql'),
+						'post_type' => 'post',
+					],
+				];
+
+				echo '<div class="aeo-core-grid columns-' . esc_attr($settings['columns']) . '">';
+				foreach ($dummy_posts as $dummy) {
+					$post = new \WP_Post((object) $dummy);
+					setup_postdata($post);
+					$this->render_post_card($settings);
+				}
+				echo '</div>';
+
+				$post = $original_post;
+				wp_reset_postdata();
+			}
 			return;
 		}
 
@@ -1302,17 +1344,17 @@ class Dynamic_Post_Grid_Widget extends \Elementor\Widget_Base {
 			$item_style = '';
 			if (!empty($item['position']) && $item['position'] !== 'static') {
 				$item_style .= 'position: ' . esc_attr($item['position']) . ';';
-				if (isset($item['position_top']) && $item['position_top'] !== '') {
-					$item_style .= 'top: ' . esc_attr($item['position_top'] . $item['position_top_unit']) . ';';
+				if (isset($item['pos_top']) && $item['pos_top'] !== '') {
+					$item_style .= 'top: ' . esc_attr($item['pos_top']) . ';';
 				}
-				if (isset($item['position_right']) && $item['position_right'] !== '') {
-					$item_style .= 'right: ' . esc_attr($item['position_right'] . $item['position_right_unit']) . ';';
+				if (isset($item['pos_right']) && $item['pos_right'] !== '') {
+					$item_style .= 'right: ' . esc_attr($item['pos_right']) . ';';
 				}
-				if (isset($item['position_bottom']) && $item['position_bottom'] !== '') {
-					$item_style .= 'bottom: ' . esc_attr($item['position_bottom'] . $item['position_bottom_unit']) . ';';
+				if (isset($item['pos_bottom']) && $item['pos_bottom'] !== '') {
+					$item_style .= 'bottom: ' . esc_attr($item['pos_bottom']) . ';';
 				}
-				if (isset($item['position_left']) && $item['position_left'] !== '') {
-					$item_style .= 'left: ' . esc_attr($item['position_left'] . $item['position_left_unit']) . ';';
+				if (isset($item['pos_left']) && $item['pos_left'] !== '') {
+					$item_style .= 'left: ' . esc_attr($item['pos_left']) . ';';
 				}
 				if (isset($item['z_index']) && $item['z_index'] !== '') {
 					$item_style .= 'z-index: ' . intval($item['z_index']) . ';';

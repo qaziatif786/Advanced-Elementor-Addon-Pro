@@ -83,12 +83,17 @@ ADVANCED BUTTON STYLES
     align-items: center;
     justify-content: center;
     line-height: 1;
+    flex-shrink: 0;
 }
 
 .aeo-button-icon,
 .aeo-button-icon svg,
 .aeo-button-icon img {
-    transition: transform var(--aeo-transition-duration, 0.3s) ease, color var(--aeo-transition-duration, 0.3s) ease, margin var(--aeo-transition-duration, 0.3s) ease;
+    transition: transform var(--aeo-transition-duration, 0.3s) ease, color var(--aeo-transition-duration, 0.3s) ease, margin var(--aeo-transition-duration, 0.3s) ease, background-color var(--aeo-transition-duration, 0.3s) ease;
+}
+
+.aeo-button-link:hover .aeo-align-icon-right {
+    transform: translateX(4px);
 }
 
 .aeo-button-text {

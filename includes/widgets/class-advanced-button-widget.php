@@ -1144,6 +1144,47 @@ class Advanced_Button_Widget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .aeo-button-icon' => 'color: {{VALUE}};',
                     '{{WRAPPER}} .aeo-button-icon svg' => 'fill: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-button-icon i' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'icon_background_color',
+            [
+                'label' => esc_html__('Background Color', 'advanced-elementor-addon'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .aeo-button-icon' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'icon_box_size',
+            [
+                'label' => esc_html__('Box Size', 'advanced-elementor-addon'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 10,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .aeo-button-icon' => 'width: {{SIZE}}{{UNIT}} !important; height: {{SIZE}}{{UNIT}} !important; min-width: {{SIZE}}{{UNIT}} !important; min-height: {{SIZE}}{{UNIT}} !important; display: inline-flex !important; align-items: center !important; justify-content: center !important;',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'icon_border_radius',
+            [
+                'label' => esc_html__('Border Radius', 'advanced-elementor-addon'),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%'],
+                'selectors' => [
+                    '{{WRAPPER}} .aeo-button-icon' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1185,9 +1226,10 @@ class Advanced_Button_Widget extends \Elementor\Widget_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .aeo-button-icon' => 'font-size: {{SIZE}}{{UNIT}}; width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-button-icon' => 'font-size: {{SIZE}}{{UNIT}};',
                     '{{WRAPPER}} .aeo-button-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
                     '{{WRAPPER}} .aeo-button-icon img' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .aeo-button-icon i' => 'font-size: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -1231,6 +1273,18 @@ class Advanced_Button_Widget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .aeo-button-link:hover .aeo-button-icon' => 'color: {{VALUE}};',
                     '{{WRAPPER}} .aeo-button-link:hover .aeo-button-icon svg' => 'fill: {{VALUE}};',
+                    '{{WRAPPER}} .aeo-button-link:hover .aeo-button-icon i' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'icon_background_color_hover',
+            [
+                'label' => esc_html__('Background Color', 'advanced-elementor-addon'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .aeo-button-link:hover .aeo-button-icon' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
