@@ -1,0 +1,25 @@
+.aeo-blog-updated-date-wrap {
+    display: flex;
+    align-items: center;
+}
+
+.aeo-blog-updated-date {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.aeo-bud-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.aeo-bud-icon svg {
+    display: block;
+}

@@ -1,0 +1,48 @@
+.aeo-blog-read-more-wrap {
+    display: flex;
+    align-items: center;
+}
+
+.aeo-blog-read-more-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aeo-brm-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.aeo-brm-icon svg {
+    display: block;
+}
+
+.aeo-brm-align-stretch .aeo-blog-read-more-btn {
+    width: 100%;
+    justify-content: center;
+}
+
+@media (max-width: 1024px) {
+    .aeo-brm-align-tablet-stretch .aeo-blog-read-more-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 767px) {
+    .aeo-brm-align-mobile-stretch .aeo-blog-read-more-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

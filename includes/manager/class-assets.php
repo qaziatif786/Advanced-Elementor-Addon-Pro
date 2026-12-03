@@ -251,6 +251,34 @@ class Assets {
             AEO_CORE_VERSION
         );
 
+        $blog_style_widgets = [
+            'aeo-blog-featured-image'    => 'blog-featured-image',
+            'aeo-blog-post-title'        => 'blog-post-title',
+            'aeo-blog-post-author'       => 'blog-post-author',
+            'aeo-blog-author-box'        => 'blog-author-box',
+            'aeo-blog-post-category'     => 'blog-post-category',
+            'aeo-blog-publish-date'      => 'blog-publish-date',
+            'aeo-blog-updated-date'      => 'blog-updated-date',
+            'aeo-blog-post-content'      => 'blog-post-content',
+            'aeo-blog-reading-time'      => 'blog-reading-time',
+            'aeo-blog-table-of-contents' => 'blog-table-of-contents',
+            'aeo-blog-read-more'         => 'blog-read-more',
+            'aeo-blog-social-share'      => 'blog-social-share',
+        ];
+
+        foreach ($blog_style_widgets as $handle => $folder) {
+            $rel_path = 'includes/widgets/' . $folder . '/style.css';
+            $abs_path = AEO_CORE_PATH . $rel_path;
+            $version  = file_exists($abs_path) ? (string) filemtime($abs_path) : AEO_CORE_VERSION;
+
+            wp_register_style(
+                $handle,
+                AEO_CORE_URL . $rel_path,
+                [],
+                $version
+            );
+        }
+
         /*
         |--------------------------------------------------------------------------
         | WIDGET JS
@@ -295,6 +323,25 @@ class Assets {
             AEO_CORE_VERSION,
             true
         );
+
+        $blog_script_widgets = [
+            'aeo-blog-table-of-contents' => 'blog-table-of-contents',
+            'aeo-blog-social-share'      => 'blog-social-share',
+        ];
+
+        foreach ($blog_script_widgets as $handle => $folder) {
+            $rel_path = 'includes/widgets/' . $folder . '/script.js';
+            $abs_path = AEO_CORE_PATH . $rel_path;
+            $version  = file_exists($abs_path) ? (string) filemtime($abs_path) : AEO_CORE_VERSION;
+
+            wp_register_script(
+                $handle,
+                AEO_CORE_URL . $rel_path,
+                ['jquery', 'elementor-frontend'],
+                $version,
+                true
+            );
+        }
     }
 
     /**

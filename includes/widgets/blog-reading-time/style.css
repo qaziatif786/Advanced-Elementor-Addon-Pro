@@ -1,0 +1,24 @@
+.aeo-blog-reading-time-wrap {
+    display: flex;
+    align-items: center;
+}
+
+.aeo-blog-reading-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.aeo-brt-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.aeo-brt-icon svg {
+    display: block;
+}

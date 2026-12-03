@@ -1,0 +1,122 @@
+.aeo-bab-card {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 28px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.aeo-bab-avatar-wrap {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.aeo-bab-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 50%;
+}
+
+.aeo-bab-initials {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #4f46e5;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: 0.04em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    user-select: none;
+}
+
+.aeo-bab-initials-icon svg {
+    width: 1em;
+    height: 1em;
+    display: block;
+}
+
+.aeo-bab-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.aeo-bab-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6b7280;
+    margin: 0 0 6px;
+}
+
+.aeo-bab-name {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #111827;
+    margin: 0 0 10px;
+}
+
+.aeo-bab-name-link {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.aeo-bab-bio {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #4b5563;
+    margin: 0 0 16px;
+}
+
+.aeo-bab-bio p {
+    margin: 0 0 8px;
+}
+
+.aeo-bab-bio p:last-child {
+    margin-bottom: 0;
+}
+
+.aeo-bab-btn-wrap {
+    margin: 0;
+}
+
+.aeo-bab-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4f46e5;
+    text-decoration: none;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.aeo-bab-btn-icon {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+}
+
+.aeo-bab-btn-icon svg {
+    width: 1em;
+    height: 1em;
+    display: block;
+}

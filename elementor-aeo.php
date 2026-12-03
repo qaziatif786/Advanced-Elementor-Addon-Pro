@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Advanced Elementor Addon Pro
  * Description: Advanced Elementor Addons for WordPress.
- * Version: 2.1.0
+ * Version: 2.2.2
  * Author: Atif Aqeel
  * Text Domain: advanced-elementor-addon
  */
@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) exit;
 
 define('AEO_CORE_PATH', plugin_dir_path(__FILE__));
 define('AEO_CORE_URL', plugin_dir_url(__FILE__));
-define('AEO_CORE_VERSION', '2.1.0');
+define('AEO_CORE_VERSION', '2.2.2');
 
 /**
  * Class Core

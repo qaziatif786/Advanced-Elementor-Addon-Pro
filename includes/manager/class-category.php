@@ -35,18 +35,26 @@ class Category {
             ]
         );
 
+        $manager->add_category(
+            'aeo-blog',
+            [
+                'title' => 'AEO Loop & Post',
+                'icon' => 'fa fa-newspaper-o',
+            ]
+        );
+
         $reorder_cats = function() {
             $new_categories = [];
             
             // Identify target categories to move
-            $targets = ['aeo-core'];
+            $targets = ['aeo-core', 'aeo-blog'];
             
             $atomic_element_key = '';
             $atomic_form_key = '';
             $custom_widget_key = '';
             
             foreach ($this->categories as $key => $value) {
-                if ($key === 'aeo-core') {
+                if ($key === 'aeo-core' || $key === 'aeo-blog') {
                     continue;
                 }
                 if (isset($value['title'])) {

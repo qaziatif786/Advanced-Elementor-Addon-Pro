@@ -1,0 +1,108 @@
+.aeo-social-share-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.aeo-social-share-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.aeo-social-share-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.aeo-social-share-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+}
+
+.aeo-social-share-btn:hover {
+    transform: translateY(-1px);
+}
+
+.aeo-social-share-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.aeo-social-share-icon svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+}
+
+/* View: Icon Only */
+.aeo-social-share-view-icon .aeo-social-share-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+}
+
+/* Shapes */
+.aeo-social-share-shape-square .aeo-social-share-btn {
+    border-radius: 0;
+}
+
+.aeo-social-share-shape-rounded .aeo-social-share-btn {
+    border-radius: 8px;
+}
+
+.aeo-social-share-shape-circle .aeo-social-share-btn {
+    border-radius: 9999px;
+}
+
+/* Official Brand Colors */
+.aeo-social-share-official .aeo-social-share-btn {
+    color: #ffffff;
+}
+
+.aeo-social-share-official .aeo-social-share-btn:hover {
+    opacity: 0.9;
+}
+
+.aeo-social-share-official .aeo-social-platform-facebook { background-color: #1877f2; }
+.aeo-social-share-official .aeo-social-platform-twitter { background-color: #0f1419; }
+.aeo-social-share-official .aeo-social-platform-linkedin { background-color: #0a66c2; }
+.aeo-social-share-official .aeo-social-platform-whatsapp { background-color: #25d366; }
+.aeo-social-share-official .aeo-social-platform-pinterest { background-color: #e60023; }
+.aeo-social-share-official .aeo-social-platform-telegram { background-color: #26a5e4; }
+.aeo-social-share-official .aeo-social-platform-reddit { background-color: #ff4500; }
+.aeo-social-share-official .aeo-social-platform-email { background-color: #475569; }
+.aeo-social-share-official .aeo-social-platform-copy_link { background-color: #334155; }
+
+/* Custom Color Defaults */
+.aeo-social-share-custom .aeo-social-share-btn {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    border-color: #e2e8f0;
+}
+
+.aeo-social-share-custom .aeo-social-share-btn:hover {
+    background-color: #0f172a;
+    color: #ffffff;
+}
+
+.aeo-social-share-wrapper .aeo-social-share-btn.is-copied {
+    background-color: #16a34a;
+    color: #ffffff;
+}

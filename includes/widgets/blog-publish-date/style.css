@@ -1,0 +1,30 @@
+.aeo-blog-publish-date-wrap {
+    display: flex;
+    align-items: center;
+}
+
+.aeo-blog-publish-date {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.aeo-blog-publish-date a {
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.aeo-bpd-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.aeo-bpd-icon svg {
+    display: block;
+}

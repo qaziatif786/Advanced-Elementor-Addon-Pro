@@ -46,6 +46,7 @@ class Widget_Loader {
         |-------------------------------------
         */
         require_once AEO_CORE_PATH . 'includes/helpers/class-render-helper.php';
+        require_once AEO_CORE_PATH . 'includes/helpers/class-loop-post-helper.php';
 
         /*
         |-------------------------------------
@@ -68,6 +69,18 @@ class Widget_Loader {
         require_once AEO_CORE_PATH . 'includes/widgets/class-timeline-widget.php';
         require_once AEO_CORE_PATH . 'includes/widgets/class-advanced-button-widget.php';
         require_once AEO_CORE_PATH . 'includes/widgets/class-our-process-widget.php';
+        require_once AEO_CORE_PATH . 'includes/widgets/blog-featured-image/class-blog-featured-image-widget.php';
+        require_once AEO_CORE_PATH . 'includes/widgets/blog-post-title/class-blog-post-title-widget.php';
+        require_once AEO_CORE_PATH . 'includes/widgets/blog-post-author/class-blog-post-author-widget.php';
+        require_once AEO_CORE_PATH . 'includes/widgets/blog-author-box/class-blog-author-box-widget.php';
+        require_once AEO_CORE_PATH . 'includes/widgets/blog-post-category/class-blog-post-category-widget.php';
+        require_once AEO_CORE_PATH . 'includes/widgets/blog-publish-date/class-blog-publish-date-widget.php';
+        require_once AEO_CORE_PATH . 'includes/widgets/blog-updated-date/class-blog-updated-date-widget.php';
+        require_once AEO_CORE_PATH . 'includes/widgets/blog-post-content/class-blog-post-content-widget.php';
+        require_once AEO_CORE_PATH . 'includes/widgets/blog-reading-time/class-blog-reading-time-widget.php';
+        require_once AEO_CORE_PATH . 'includes/widgets/blog-table-of-contents/class-blog-table-of-contents-widget.php';
+        require_once AEO_CORE_PATH . 'includes/widgets/blog-read-more/class-blog-read-more-widget.php';
+        require_once AEO_CORE_PATH . 'includes/widgets/blog-social-share/class-blog-social-share-widget.php';
 
         $widgets_manager->register(
             new Dynamic_Post_Grid_Widget()
@@ -103,6 +116,54 @@ class Widget_Loader {
 
         $widgets_manager->register(
             new Our_Process_Widget()
+        );
+
+        $widgets_manager->register(
+            new Blog_Featured_Image_Widget()
+        );
+
+        $widgets_manager->register(
+            new Blog_Post_Title_Widget()
+        );
+
+        $widgets_manager->register(
+            new Blog_Post_Author_Widget()
+        );
+
+        $widgets_manager->register(
+            new Blog_Author_Box_Widget()
+        );
+
+        $widgets_manager->register(
+            new Blog_Post_Category_Widget()
+        );
+
+        $widgets_manager->register(
+            new Blog_Publish_Date_Widget()
+        );
+
+        $widgets_manager->register(
+            new Blog_Updated_Date_Widget()
+        );
+
+        $widgets_manager->register(
+            new Blog_Post_Content_Widget()
+        );
+
+        $widgets_manager->register(
+            new Blog_Reading_Time_Widget()
+        );
+
+        $widgets_manager->register(
+            new Blog_Table_Of_Contents_Widget()
+        );
+
+        $widgets_manager->register(
+            new Blog_Read_More_Widget()
+        );
+
+        $widgets_manager->register(
+            new Blog_Social_Share_Widget()
         );
     }
 }
