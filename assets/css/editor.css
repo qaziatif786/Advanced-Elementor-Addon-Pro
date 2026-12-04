@@ -20,7 +20,7 @@
     content: "AEO";
     display: inline-block;
     font-size: 8px;
-    font-weight: 700;
+    font-weight: 500 !important;
     background-color: #d4008e;
     color: #fff;
     padding: 2px 5px;
@@ -43,23 +43,28 @@
 .elementor-element-aeo-dynamic-post-grid,
 .elementor-element-aeo_dynamic_post_carousel,
 .elementor-element-aeo-dynamic-post-carousel,
+.elementor-element-aeo_template,
 .elementor-widget-aeo_dynamic_post_grid,
 .elementor-widget-aeo-dynamic-post-grid,
 .elementor-widget-aeo_dynamic_post_carousel,
 .elementor-widget-aeo-dynamic-post-carousel,
+.elementor-widget-aeo_template,
 .aeo_dynamic_post_grid,
 .aeo-dynamic-post-grid,
 .aeo_dynamic_post_carousel,
 .aeo-dynamic-post-carousel,
+.aeo_template,
 .elementor-element[data-element_type="aeo_dynamic_post_grid"],
 .elementor-element[data-element_type="aeo_dynamic_post_carousel"],
 .elementor-element[data-element_type="aeo_advanced_dynamic_carousel"],
 .elementor-element[data-element_type="aeo_slider_builder"],
+.elementor-element[data-element_type="aeo_template"],
 .elementor-element[data-library-element-type="aeo_dynamic_post_grid"],
 .elementor-element[data-library-element-type="aeo_dynamic_post_carousel"],
 .elementor-element[data-library-element-type="aeo_dynamic_posts"],
 .elementor-element[data-library-element-type="aeo_advanced_dynamic_carousel"],
-.elementor-element[data-library-element-type="aeo_slider_builder"] {
+.elementor-element[data-library-element-type="aeo_slider_builder"],
+.elementor-element[data-library-element-type="aeo_template"] {
     position: relative;
 }
 
@@ -67,31 +72,36 @@
 .elementor-element-aeo-dynamic-post-grid::after,
 .elementor-element-aeo_dynamic_post_carousel::after,
 .elementor-element-aeo-dynamic-post-carousel::after,
+.elementor-element-aeo_template::after,
 .elementor-widget-aeo_dynamic_post_grid::after,
 .elementor-widget-aeo-dynamic-post-grid::after,
 .elementor-widget-aeo_dynamic_post_carousel::after,
 .elementor-widget-aeo-dynamic-post-carousel::after,
+.elementor-widget-aeo_template::after,
 .aeo_dynamic_post_grid::after,
 .aeo-dynamic-post-grid::after,
 .aeo_dynamic_post_carousel::after,
 .aeo-dynamic-post-carousel::after,
+.aeo_template::after,
 .elementor-element[data-element_type="aeo_dynamic_post_grid"]::after,
 .elementor-element[data-element_type="aeo_dynamic_post_carousel"]::after,
 .elementor-element[data-element_type="aeo_advanced_dynamic_carousel"]::after,
 .elementor-element[data-element_type="aeo_slider_builder"]::after,
+.elementor-element[data-element_type="aeo_template"]::after,
 .elementor-element[data-library-element-type="aeo_dynamic_post_grid"]::after,
 .elementor-element[data-library-element-type="aeo_dynamic_post_carousel"]::after,
 .elementor-element[data-library-element-type="aeo_dynamic_posts"]::after,
 .elementor-element[data-library-element-type="aeo_advanced_dynamic_carousel"]::after,
-.elementor-element[data-library-element-type="aeo_slider_builder"]::after {
+.elementor-element[data-library-element-type="aeo_slider_builder"]::after,
+.elementor-element[data-library-element-type="aeo_template"]::after {
     content: "AEO";
     position: absolute;
     top: 5px;
     right: 5px;
     font-size: 8px;
-    font-weight: 700;
-    background-color: #d4008e; /* primary brand accent color */
-    color: #fff;
+    font-weight: 500 !important;
+    background-color: #d4008e14 !important;
+    color: #d4008e !important;
     padding: 2px 4px;
     border-radius: 3px;
     line-height: 1;
@@ -159,7 +169,7 @@
 .aeo-hover-id-label {
     display: block;
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 500 !important;
     text-transform: uppercase;
     letter-spacing: 0.8px;
     color: #4338ca;

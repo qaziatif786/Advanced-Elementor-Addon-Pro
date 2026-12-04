@@ -69,6 +69,7 @@ class Widget_Loader {
         require_once AEO_CORE_PATH . 'includes/widgets/class-timeline-widget.php';
         require_once AEO_CORE_PATH . 'includes/widgets/class-advanced-button-widget.php';
         require_once AEO_CORE_PATH . 'includes/widgets/class-our-process-widget.php';
+        require_once AEO_CORE_PATH . 'includes/widgets/class-template-widget.php';
         require_once AEO_CORE_PATH . 'includes/widgets/blog-featured-image/class-blog-featured-image-widget.php';
         require_once AEO_CORE_PATH . 'includes/widgets/blog-post-title/class-blog-post-title-widget.php';
         require_once AEO_CORE_PATH . 'includes/widgets/blog-post-author/class-blog-post-author-widget.php';
@@ -77,10 +78,12 @@ class Widget_Loader {
         require_once AEO_CORE_PATH . 'includes/widgets/blog-publish-date/class-blog-publish-date-widget.php';
         require_once AEO_CORE_PATH . 'includes/widgets/blog-updated-date/class-blog-updated-date-widget.php';
         require_once AEO_CORE_PATH . 'includes/widgets/blog-post-content/class-blog-post-content-widget.php';
+        require_once AEO_CORE_PATH . 'includes/widgets/blog-post-excerpt/class-blog-post-excerpt-widget.php';
         require_once AEO_CORE_PATH . 'includes/widgets/blog-reading-time/class-blog-reading-time-widget.php';
         require_once AEO_CORE_PATH . 'includes/widgets/blog-table-of-contents/class-blog-table-of-contents-widget.php';
         require_once AEO_CORE_PATH . 'includes/widgets/blog-read-more/class-blog-read-more-widget.php';
         require_once AEO_CORE_PATH . 'includes/widgets/blog-social-share/class-blog-social-share-widget.php';
+        require_once AEO_CORE_PATH . 'includes/widgets/blog-loop-grid/class-blog-loop-grid-widget.php';
 
         $widgets_manager->register(
             new Dynamic_Post_Grid_Widget()
@@ -119,6 +122,10 @@ class Widget_Loader {
         );
 
         $widgets_manager->register(
+            new Template_Widget()
+        );
+
+        $widgets_manager->register(
             new Blog_Featured_Image_Widget()
         );
 
@@ -151,6 +158,10 @@ class Widget_Loader {
         );
 
         $widgets_manager->register(
+            new Blog_Post_Excerpt_Widget()
+        );
+
+        $widgets_manager->register(
             new Blog_Reading_Time_Widget()
         );
 
@@ -164,6 +175,10 @@ class Widget_Loader {
 
         $widgets_manager->register(
             new Blog_Social_Share_Widget()
+        );
+
+        $widgets_manager->register(
+            new Blog_Loop_Grid_Widget()
         );
     }
 }

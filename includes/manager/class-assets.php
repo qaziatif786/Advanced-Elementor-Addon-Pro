@@ -72,6 +72,18 @@ class Assets {
             time(),
             true
         );
+
+        $loop_editor_rel = 'includes/widgets/blog-loop-grid/editor.js';
+        $loop_editor_abs = AEO_CORE_PATH . $loop_editor_rel;
+        $loop_editor_ver = file_exists($loop_editor_abs) ? (string) filemtime($loop_editor_abs) : AEO_CORE_VERSION;
+
+        wp_enqueue_script(
+            'aeo-blog-loop-grid-editor',
+            set_url_scheme(AEO_CORE_URL . $loop_editor_rel),
+            ['jquery', 'elementor-editor'],
+            $loop_editor_ver,
+            true
+        );
     }
 
     /**
@@ -95,6 +107,7 @@ class Assets {
             .elementor-element-aeo_timeline,
             .elementor-element-aeo_advanced_button,
             .elementor-element-aeo_our_process,
+            .elementor-element-aeo_template,
             .elementor-widget-aeo_dynamic_post_grid,
             .elementor-widget-aeo-dynamic-post-grid,
             .elementor-widget-aeo_dynamic_post_carousel,
@@ -103,6 +116,7 @@ class Assets {
             .elementor-widget-aeo_timeline,
             .elementor-widget-aeo_advanced_button,
             .elementor-widget-aeo_our_process,
+            .elementor-widget-aeo_template,
             .aeo_dynamic_post_grid,
             .aeo-dynamic-post-grid,
             .aeo_dynamic_post_carousel,
@@ -113,6 +127,7 @@ class Assets {
             .aeo_timeline,
             .aeo_advanced_button,
             .aeo_our_process,
+            .aeo_template,
             .elementor-element[data-element_type="aeo_dynamic_post_grid"],
             .elementor-element[data-element_type="aeo_dynamic_post_carousel"],
             .elementor-element[data-element_type="aeo_advanced_dynamic_carousel"],
@@ -122,6 +137,7 @@ class Assets {
             .elementor-element[data-element_type="aeo_timeline"],
             .elementor-element[data-element_type="aeo_advanced_button"],
             .elementor-element[data-element_type="aeo_our_process"],
+            .elementor-element[data-element_type="aeo_template"],
             .elementor-element[data-library-element-type="aeo_dynamic_post_grid"],
             .elementor-element[data-library-element-type="aeo_dynamic_post_carousel"],
             .elementor-element[data-library-element-type="aeo_advanced_dynamic_carousel"],
@@ -130,7 +146,8 @@ class Assets {
             .elementor-element[data-library-element-type="aeo_dynamic_heading"],
             .elementor-element[data-library-element-type="aeo_timeline"],
             .elementor-element[data-library-element-type="aeo_advanced_button"],
-            .elementor-element[data-library-element-type="aeo_our_process"] {
+            .elementor-element[data-library-element-type="aeo_our_process"],
+            .elementor-element[data-library-element-type="aeo_template"] {
                 position: relative !important;
             }
 
@@ -142,6 +159,7 @@ class Assets {
             .elementor-element-aeo_timeline::after,
             .elementor-element-aeo_advanced_button::after,
             .elementor-element-aeo_our_process::after,
+            .elementor-element-aeo_template::after,
             .elementor-widget-aeo_dynamic_post_grid::after,
             .elementor-widget-aeo-dynamic-post-grid::after,
             .elementor-widget-aeo_dynamic_post_carousel::after,
@@ -150,6 +168,7 @@ class Assets {
             .elementor-widget-aeo_timeline::after,
             .elementor-widget-aeo_advanced_button::after,
             .elementor-widget-aeo_our_process::after,
+            .elementor-widget-aeo_template::after,
             .aeo_dynamic_post_grid::after,
             .aeo-dynamic-post-grid::after,
             .aeo_dynamic_post_carousel::after,
@@ -160,6 +179,7 @@ class Assets {
             .aeo_timeline::after,
             .aeo_advanced_button::after,
             .aeo_our_process::after,
+            .aeo_template::after,
             .elementor-element[data-element_type="aeo_dynamic_post_grid"]::after,
             .elementor-element[data-element_type="aeo_dynamic_post_carousel"]::after,
             .elementor-element[data-element_type="aeo_advanced_dynamic_carousel"]::after,
@@ -169,6 +189,7 @@ class Assets {
             .elementor-element[data-element_type="aeo_timeline"]::after,
             .elementor-element[data-element_type="aeo_advanced_button"]::after,
             .elementor-element[data-element_type="aeo_our_process"]::after,
+            .elementor-element[data-element_type="aeo_template"]::after,
             .elementor-element[data-library-element-type="aeo_dynamic_post_grid"]::after,
             .elementor-element[data-library-element-type="aeo_dynamic_post_carousel"]::after,
             .elementor-element[data-library-element-type="aeo_advanced_dynamic_carousel"]::after,
@@ -177,15 +198,16 @@ class Assets {
             .elementor-element[data-library-element-type="aeo_dynamic_heading"]::after,
             .elementor-element[data-library-element-type="aeo_timeline"]::after,
             .elementor-element[data-library-element-type="aeo_advanced_button"]::after,
-            .elementor-element[data-library-element-type="aeo_our_process"]::after {
+            .elementor-element[data-library-element-type="aeo_our_process"]::after,
+            .elementor-element[data-library-element-type="aeo_template"]::after {
                 content: "AEO" !important;
                 position: absolute !important;
                 top: 5px !important;
                 right: 5px !important;
                 font-size: 8px !important;
-                font-weight: 700 !important;
-                background-color: #d4008e !important;
-                color: #fff !important;
+                font-weight: 500 !important;
+                background-color: #d4008e14 !important;
+                color: #d4008e !important;
                 padding: 2px 4px !important;
                 border-radius: 3px !important;
                 line-height: 1 !important;
@@ -260,10 +282,12 @@ class Assets {
             'aeo-blog-publish-date'      => 'blog-publish-date',
             'aeo-blog-updated-date'      => 'blog-updated-date',
             'aeo-blog-post-content'      => 'blog-post-content',
+            'aeo-blog-post-excerpt'      => 'blog-post-excerpt',
             'aeo-blog-reading-time'      => 'blog-reading-time',
             'aeo-blog-table-of-contents' => 'blog-table-of-contents',
             'aeo-blog-read-more'         => 'blog-read-more',
             'aeo-blog-social-share'      => 'blog-social-share',
+            'aeo-blog-loop-grid'         => 'blog-loop-grid',
         ];
 
         foreach ($blog_style_widgets as $handle => $folder) {
@@ -327,6 +351,7 @@ class Assets {
         $blog_script_widgets = [
             'aeo-blog-table-of-contents' => 'blog-table-of-contents',
             'aeo-blog-social-share'      => 'blog-social-share',
+            'aeo-blog-loop-grid'         => 'blog-loop-grid',
         ];
 
         foreach ($blog_script_widgets as $handle => $folder) {
@@ -342,6 +367,15 @@ class Assets {
                 true
             );
         }
+
+        wp_localize_script(
+            'aeo-blog-loop-grid',
+            'aeoCoreLoopGrid',
+            [
+                'ajaxUrl' => admin_url('admin-ajax.php'),
+                'nonce'   => wp_create_nonce('aeo-core-load-more-nonce'),
+            ]
+        );
     }
 
     /**
